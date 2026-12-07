@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+<div class="wrap page">
+  <h1>{{ section.title }}</h1>
+  {% if section.description %}<p class="lead">{{ section.description }}</p>{% endif %}
+  <div class="prose">{{ section.content | safe }}</div>
+  {% if section.pages %}
+  <div class="list">
+    {% for page in section.pages %}
+    <a href="{{ page.permalink }}"><b>{{ page.title }}</b><span>{{ page.description }}</span></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock content %}

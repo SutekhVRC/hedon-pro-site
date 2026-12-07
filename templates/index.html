@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+{% set features = get_section(path="features/_index.md") %}
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="soon"><span class="pulse"></span>Coming soon</div>
+      <h1>{{ section.extra.headline }}</h1>
+      <p class="lead">{{ section.description }}</p>
+      <div class="buttons">
+        <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
+        <a class="button quiet" href="#features">See what it does ↓</a>
+      </div>
+      <p class="hint">{{ section.extra.discord_hint }}</p>
+      <div class="badges">{% for b in section.extra.badges %}<span>{{ b }}</span>{% endfor %}</div>
+    </div>
+    <img class="shot" src="{{ get_url(path=section.extra.image) }}" alt="{{ section.extra.image_alt }}">
+  </section>
+</div>
+
+<section class="band" id="features"><div class="wrap">
+  <h2>What Pro adds</h2>
+  <p class="sub">{{ features.description }}</p>
+  <div class="features">
+    {% for page in features.pages %}
+    <div class="feature">
+  <div class="text">
+    <h3><span class="tile">{{ page.extra.icon | safe }}</span>{{ page.title }}</h3>
+    <p>{{ page.description }}</p>
+    {% if page.extra.points %}<ul class="points">{% for p in page.extra.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+    <a class="more" href="{{ page.permalink }}">Read more →</a>
+  </div>
+  <img class="shot" src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}">
+</div>
+    {% endfor %}
+  </div>
+  <h3 class="also-title">And</h3>
+  <div class="also">
+    {% for item in section.extra.also %}<div><b>{{ item.title }}</b><span>{{ item.text }}</span></div>{% endfor %}
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Free stays free</h2>
+  <p class="sub">{{ section.extra.free_text }}</p>
+  <div class="compare">
+    <div><h3>VibeCheck</h3><ul>{% for i in section.extra.free %}<li>{{ i }}</li>{% endfor %}</ul>
+      <a class="more" href="{{ config.extra.free_app }}">Get the free app →</a></div>
+    <div class="pro"><h3>VibeCheck Pro</h3><ul>{% for i in section.extra.pro %}<li>{{ i }}</li>{% endfor %}</ul></div>
+  </div>
+</div></section>
+
+<section class="band get"><div class="wrap">
+  <div class="soon"><span class="pulse"></span>Coming soon</div>
+  <h2>Be there when it's out</h2>
+  <p class="sub">{{ section.extra.get_text }}</p>
+  <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
+</div></section>
+{% endblock content %}

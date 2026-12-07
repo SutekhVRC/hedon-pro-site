@@ -1,0 +1,23 @@
+# The site's address; GitHub Pages' build sets it (see .github/workflows)
+base_url = "https://sutekhvrc.github.io/vibecheck-pro-site"
+title = "VibeCheck Pro"
+description = "VibeCheck Pro for VRChat: graphs, templates, shockers, your body in VR and a stream overlay, on your own PC. Coming soon."
+default_language = "en"
+compile_sass = true
+minify_html = true
+build_search_index = false
+generate_feeds = false
+
+[markdown]
+smart_punctuation = true
+external_links_target_blank = true
+external_links_no_referrer = true
+
+[markdown.highlighting]
+theme = "github-dark"
+
+[extra]
+discord = "https://discord.gg/C8ACSGSyfq"
+vrchat_group = "https://vrc.group/VIBE.9503"
+github = "https://github.com/SutekhVRC/VibeCheck"
+free_app = "https://github.com/SutekhVRC/VibeCheck/releases"
