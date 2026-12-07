@@ -31,17 +31,18 @@ the toy's settings while you use the graph. The graph still drives it.
 
 | Templates | Set up |
 |---|---|
-| SPS | Nothing, if your avatar has SPS. For TPS, change it in the **SPS / TPS** box, where you can also filter which zones count |
-| Headpats, Roulette, One more touch | Pick a parameter in the **Avatar parameter** box, e.g. a contact on your head. It has to be on your avatar |
+| SPS, Arousal meter, Denied | Nothing, if your avatar has SPS. For TPS, change it in the **SPS / TPS** box, where you can also filter which zones count |
+| Headpats, Roulette, One more touch, Good pet | Pick a parameter in the **Avatar parameter** box, e.g. a contact on your head. It has to be on your avatar |
 | On a leash, Tail tease | Pick the PhysBone in the **PhysBone** box. Your avatar has to send its parameters |
-| You | Nothing: every avatar has these |
+| You, Composure, Beg for it | Nothing: every avatar has these |
 | Loading tease | Nothing, but it reads VRChat's log, so VRChat's logging has to be on |
-| Shocker | Pick your shocker in every **Shocker action** box, check the strength, and arm it |
+| Shocker, Three strikes | Pick your shocker in every **Shocker action** box, check the strength, and arm it |
 | Kneel in time, Four strikes | Also a parameter, as for Headpats |
 | Drop to your knees | Also the parameter that starts it, e.g. a button or a contact, in the **Avatar parameter** box |
 | Kneel or else | Also the parameter that starts it, and one that lets you go (your safe word), in the two **Avatar parameter** boxes |
 | Freeze, Silenced | Also the toggle that turns them on, in the **Avatar parameter** box |
 | Stay down | Also a parameter that lets you up again, in the **Avatar parameter** box |
+| Stream | Turn on **Settings > Stream overlay**, and add an overlay that shows graph nodes to OBS (see [Stream overlay](@/features/stream-overlay.md)) |
 
 ## The templates
 
@@ -240,13 +241,51 @@ off.
 Touches within 5 seconds of the last don't count.
 *Change:* the Shocker actions' **Strength**, Hold's **On after**.
 
+### Stream
+
+Each shows a bar on your stream overlay, and pops up a message when
+something happens. Their settings are in **Tune**, beside the graph.
+
+**Arousal meter.** Your Arousal bar fills while you're being used and drains
+on a break. Your toy follows each stroke, stronger the fuller the bar is, and
+near the top "On the edge!" pops up.
+*Change:* **Build up** (how long it takes to fill, and to empty), **On the
+edge at**, **Strength**.
+
+**Denied.** Edge and deny for your viewers: the Edge bar fills while they're
+deep. At 8 seconds "Denied!" pops up and your toy stops, until they've left
+you alone for 4.
+*Change:* **Deep for**, **Rest for**, **Too deep**, **Strength**.
+
+**Good pet.** A purr while you're patted, and each pat fills the Good pet
+bar. The 10th pops up "Good pet! Reward time" with 5 seconds at full.
+*Change:* **Pats for a reward**, **Reward length**, **Purr**, **Strength**.
+
+**Composure.** Hold still for 5 seconds to fill your Composure bar, and
+you're rewarded with slow waves while you stay still. Move and "Composure
+broken!" pops up. Waits while you're AFK.
+*Change:* **Still for**, **Reward speed**, **Still** (how little you may
+move), **Strength**.
+
+**Beg for it.** Keep begging to fill the Begging bar, teased a little as it
+rises. Fill it and "Begged well enough" pops up with 6 seconds at full.
+*Change:* **Beg for**, **Enough**, **Reward length**, **Talking** (how loud
+counts), **Tease**, **Strength**.
+
+**Three strikes.** Being loud is a strike: the Strikes bar fills, with a
+warning beep. The third pops up "Strike three!" with a vibration, and the
+count starts over. It doesn't shock, unless you change it to. Talking on counts as another strike
+after 10 seconds.
+*Change:* **Loud**, **Cooldown**, and under Shocker, **Strength** (up to 60%)
+and **Length**.
+
 ## Good to know
 
 - **Master intensity, panic and your safety limits apply** as everywhere.
   Set master intensity low the first time.
 - **They do nothing until VRChat sends something,** so starting VibeCheck
   doesn't start them.
-- **AFK:** Hold still, On your knees, Hush, Stay down, Freeze, Silenced and
+- **AFK:** Composure waits, and Hold still, On your knees, Hush, Stay down, Freeze, Silenced and
   Keep begging stop while you're AFK, and Kneel in time, Drop to your knees and
   Kneel or else spare you. The others go on with whatever VRChat sends.
 - **Turn Hush, Gagged, Hold still and On your knees off when you're done.**
