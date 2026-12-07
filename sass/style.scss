@@ -159,7 +159,8 @@ h1 { font-size: 46px; line-height: 1.08; margin: 16px 0; letter-spacing: -0.01em
 .points li { position: relative; padding: 3px 0 3px 18px; }
 .points li::before { content: ""; position: absolute; left: 0; top: 13px; width: 8px; height: 2px; background: $primary; }
 
-.also { margin-top: 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
+.also-title { margin: 30px 0 4px; }
+.also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; }
 .also div { padding: 14px 0; border-bottom: 1px solid $line; }
 .also b { display: block; }
 .also span { color: $muted; font-size: 14px; }
