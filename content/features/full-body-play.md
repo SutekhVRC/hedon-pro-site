@@ -1,7 +1,8 @@
 +++
-title = "In VR"
-description = "A panel on your wrist to stop, arm and switch things without leaving VR, and your body as an input."
+title = "Full-body play"
+description = "Your headset and trackers as inputs, and a panel on your wrist to stop, arm and switch things without leaving VR."
 weight = 3
+aliases = ["/features/in-vr/"]
 [extra]
 image = "images/in-vr.png"
 alt = "A graph reading where your hands are, from SteamVR"

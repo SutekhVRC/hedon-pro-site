@@ -20,7 +20,7 @@ follow along, try test builds, and hear first when it's ready.
   rewards, punishments and games, from 40 templates or built from scratch.
 - **[Shockers](https://vibecheck.sutekh.gay/features/shockers/)**:
   PiShock and OpenShock hubs over USB, with limits only you can change.
-- **[In VR](https://vibecheck.sutekh.gay/features/in-vr/)**:
+- **[Full-body play](https://vibecheck.sutekh.gay/features/full-body-play/)**:
   a panel on your wrist, and your headset, hands and trackers as inputs.
 - **[Stream overlay](https://vibecheck.sutekh.gay/features/stream-overlay/)**:
   your toys' levels, pop-ups and stats on stream.
