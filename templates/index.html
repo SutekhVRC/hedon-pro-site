@@ -34,9 +34,9 @@
 </div>
     {% endfor %}
   </div>
-  <h3 class="also-title">And</h3>
+  <div class="label">Also in Pro</div>
   <div class="also">
-    {% for item in section.extra.also %}<div><b>{{ item.title }}</b><span>{{ item.text }}</span></div>{% endfor %}
+    {% for item in section.extra.also %}<div><span class="tile">{{ item.icon | safe }}</span><b>{{ item.title }}</b><span>{{ item.text }}</span></div>{% endfor %}
   </div>
 </div></section>
 
