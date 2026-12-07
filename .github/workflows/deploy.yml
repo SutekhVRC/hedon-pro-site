@@ -37,7 +37,9 @@ jobs:
           curl -sSL "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xz
           ./zola --version
       - name: Build
-        run: ./zola build --base-url "${{ steps.pages.outputs.base_url }}"
+        # The address comes from config.toml (https), not from Pages, which
+        # says http until HTTPS is enforced
+        run: ./zola build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
