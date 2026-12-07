@@ -38,5 +38,33 @@
       <p>VibeCheck is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what VibeCheck works with.</p>
     </div>
   </footer>
+
+  <dialog class="lightbox" aria-label="Picture">
+    <img alt="">
+    <button class="close" aria-label="Close">×</button>
+  </dialog>
+  <script>
+    // Click a screenshot to see it big; a click anywhere or Esc closes it
+    (() => {
+      const box = document.querySelector(".lightbox");
+      const big = box.querySelector("img");
+      const open = (img) => {
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        box.showModal();
+      };
+      document.querySelectorAll("img.shot, .prose img").forEach((img) => {
+        img.classList.add("zoom");
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.title = "Click to see it big";
+        img.addEventListener("click", () => open(img));
+        img.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
+        });
+      });
+      box.addEventListener("click", () => box.close());
+    })();
+  </script>
 </body>
 </html>

@@ -243,3 +243,49 @@ footer p { margin: 4px 0; max-width: 760px; }
   .compare > div + div { border-left: 0; border-top: 1px solid $line; padding-left: 0; }
   h1 { font-size: 36px; }
 }
+
+// ---- Pictures, big on click ----
+img.zoom { cursor: zoom-in; transition: transform 0.2s, box-shadow 0.2s; }
+img.zoom:hover, img.zoom:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba($primary, 0.5), 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 90px rgba($primary, 0.14);
+  outline: none;
+}
+.lightbox {
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+  &[open] { display: grid; place-items: center; animation: lightbox-in 0.18s ease-out; }
+  &::backdrop { background: rgba(10, 5, 9, 0.9); backdrop-filter: blur(4px); }
+  img {
+    max-width: 96vw;
+    max-height: 92vh;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px $line, 0 30px 90px rgba(0, 0, 0, 0.7);
+  }
+  .close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: $raised;
+    color: $text;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .close:hover { background: $primary; }
+}
+@keyframes lightbox-in { from { opacity: 0; transform: scale(0.97); } }
+@media (prefers-reduced-motion: reduce) {
+  img.zoom, .lightbox[open] { transition: none; animation: none; }
+}
