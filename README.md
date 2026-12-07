@@ -6,7 +6,7 @@ to use as 40 templates, plus shockers, your body in VR, and a stream
 overlay. It runs on your own PC, needs no account, and works on Windows and
 Linux.
 
-**→ [The website](https://sutekhvrc.github.io/vibecheck-pro-site/)**: what
+**→ [The website](https://vibecheck.sutekh.gay/)**: what
 Pro does, the guide, and the changelog.
 
 ## Want it?
@@ -16,13 +16,13 @@ follow along, try test builds, and hear first when it's ready.
 
 ## What's in it
 
-- **[Graphs and templates](https://sutekhvrc.github.io/vibecheck-pro-site/features/graphs/)**:
+- **[Graphs and templates](https://vibecheck.sutekh.gay/features/graphs/)**:
   rewards, punishments and games, from 40 templates or built from scratch.
-- **[Shockers](https://sutekhvrc.github.io/vibecheck-pro-site/features/shockers/)**:
+- **[Shockers](https://vibecheck.sutekh.gay/features/shockers/)**:
   PiShock and OpenShock hubs over USB, with limits only you can change.
-- **[In VR](https://sutekhvrc.github.io/vibecheck-pro-site/features/in-vr/)**:
+- **[In VR](https://vibecheck.sutekh.gay/features/in-vr/)**:
   a panel on your wrist, and your headset, hands and trackers as inputs.
-- **[Stream overlay](https://sutekhvrc.github.io/vibecheck-pro-site/features/stream-overlay/)**:
+- **[Stream overlay](https://vibecheck.sutekh.gay/features/stream-overlay/)**:
   your toys' levels, pop-ups and stats on stream.
 - Also: patterns, avatar profiles, OSC outputs, and setup help.
 
@@ -35,7 +35,7 @@ themes. Pro replaces it without losing your settings.
 - [Download VibeCheck](https://github.com/SutekhVRC/VibeCheck/releases)
 - [VibeCheck's wiki](https://github.com/SutekhVRC/VibeCheck/wiki): setting
   up toys, avatars and VRChat
-- [Pro's guide](https://sutekhvrc.github.io/vibecheck-pro-site/guide/):
+- [Pro's guide](https://vibecheck.sutekh.gay/guide/):
   using what Pro adds
 
 ## Help and community

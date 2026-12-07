@@ -1,5 +1,5 @@
 # The site's address; GitHub Pages' build sets it (see .github/workflows)
-base_url = "https://sutekhvrc.github.io/vibecheck-pro-site"
+base_url = "https://vibecheck.sutekh.gay"
 title = "VibeCheck Pro"
 description = "VibeCheck Pro for VRChat: graphs, templates, shockers, your body in VR and a stream overlay, on your own PC. Coming soon."
 default_language = "en"
