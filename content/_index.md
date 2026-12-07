@@ -22,4 +22,12 @@ pro = [
   "Avatar profiles, OSC outputs, setup help",
 ]
 get_text = "VibeCheck Pro isn't out yet. Join the Discord to follow along, try test builds and hear first when it's ready."
+also = [
+  { title = "Patterns", text = "Record what your toy did and play it back, or draw your own" },
+  { title = "Avatar profiles", text = "Each avatar keeps its own toy settings, switched as you change" },
+  { title = "OSC outputs", text = "Send levels back to your avatar: glow, sway, blush with your toys" },
+  { title = "Setup help", text = "Finds your avatar's SPS or TPS zones for you" },
+  { title = "VRChat events", text = "A world loading, players joining, the world's name" },
+  { title = "Your theme", text = "Everything follows the app's theme, in VR and on stream" },
+]
 +++
