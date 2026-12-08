@@ -1,6 +1,6 @@
 +++
 title = "Graphs and templates"
-description = "Decide what happens when: a touch starts a toy, a word sets off a shocker, a pose earns a reward."
+description = "Create your own systems from inputs, outputs and devices: a touch starts a toy, a word sets off a shocker, a pose earns a reward."
 weight = 1
 [extra]
 image = "images/templates.png"
