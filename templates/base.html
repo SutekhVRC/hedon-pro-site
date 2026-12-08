@@ -7,9 +7,9 @@
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <meta name="rating" content="adult">
   <link rel="icon" href="{{ get_url(path='favicon.png') }}">
-  {# Link previews (Discord and others): the page's own title, words and picture where it has them #}
+  {# Link previews (Discord and others): the page's own title and words, and the card picture #}
   {% set og_title = config.title %}{% set og_text = config.description %}{% set og_image = "og.png" %}
-  {% if page is defined %}{% set og_title = page.title ~ " · " ~ config.title %}{% if page.description %}{% set og_text = page.description %}{% endif %}{% if page.extra.image %}{% set og_image = page.extra.image %}{% endif %}
+  {% if page is defined %}{% set og_title = page.title ~ " · " ~ config.title %}{% if page.description %}{% set og_text = page.description %}{% endif %}
   {% elif section is defined and section.path != "/" %}{% set og_title = section.title ~ " · " ~ config.title %}{% if section.description %}{% set og_text = section.description %}{% endif %}{% endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.title }}">
