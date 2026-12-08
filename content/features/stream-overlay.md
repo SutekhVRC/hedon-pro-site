@@ -1,7 +1,7 @@
 +++
 title = "Stream overlay"
 description = "Show your viewers what your toys are doing: levels, pop-ups when a shocker fires, messages from your graphs, and stats."
-weight = 4
+weight = 3
 [extra]
 image = "images/stream-overlay.png"
 alt = "The Stream overlay page, with a live preview"

@@ -56,13 +56,13 @@ starting gently. It builds up slowly and dies away slowly.
 *Change:* Smooth's **Window** (slower or faster), Curve's **Shape** (higher
 starts gentler).
 
-**Edge and deny.** The motor follows the touch. Stay deeper than 60% for 8
+**Edge and deny.** The motor follows the touch. Stay above 60% for 8
 seconds without a break and it stops. It only comes back once you haven't
 been touched (under 5%) for 4 seconds.
 *Change:* the **Level** of the Compare that's on above 0.6, and **On after**
 of the two Holds (8 s until denied, 4 s of rest).
 
-**Earn it.** Counts strokes: going past 60%, then back under about 35%. Each
+**Earn it.** Counts movements: going past 60%, then back under about 35%. Each
 one makes the motor a little stronger, up to just under half. The 20th is 8
 seconds at full, then it starts over. No touch for 30 seconds loses the count.
 *Change:* Counter's **Every** (up to 20), Map range's **To max** (the
@@ -246,15 +246,15 @@ Touches within 5 seconds of the last don't count.
 Each shows a bar on your stream overlay, and pops up a message when
 something happens. Their settings are in **Tune**, beside the graph.
 
-**Arousal meter.** Your Arousal bar fills while you're being used and drains
-on a break. Your toy follows each stroke, stronger the fuller the bar is, and
+**Arousal meter.** Your Arousal bar fills while SPS is active and drains
+on a break. Your toy follows the movement, stronger the fuller the bar is, and
 near the top "On the edge!" pops up.
 *Change:* **Build up** (how long it takes to fill, and to empty), **On the
 edge at**, **Strength**.
 
-**Denied.** Edge and deny for your viewers: the Edge bar fills while they're
-deep. At 8 seconds "Denied!" pops up and your toy stops, until they've left
-you alone for 4.
+**Denied.** Edge and deny for your viewers: the Edge bar fills while the level
+stays above 60%. At 8 seconds "Denied!" pops up and your toy stops, until it's
+been quiet for 4 seconds.
 *Change:* **Deep for**, **Rest for**, **Too deep**, **Strength**.
 
 **Good pet.** A purr while you're patted, and each pat fills the Good pet

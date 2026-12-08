@@ -1,7 +1,7 @@
 +++
 title = "Shockers"
 description = "PiShock and OpenShock hubs over USB, nothing over the internet: beeps, vibrations and shocks from any graph."
-weight = 2
+weight = 4
 [extra]
 image = "images/shockers.png"
 alt = "A shocker's page: its name and id, then its safety limits"

@@ -17,7 +17,7 @@ follow along, try test builds, and hear first when it's ready.
 ## What's in it
 
 - **[Graphs and templates](https://vibecheck.sutekh.gay/features/graphs/)**:
-  rewards, punishments and games, from 40 templates or built from scratch.
+  games, rewards and challenges, from 40 templates or built from scratch.
 - **[Shockers](https://vibecheck.sutekh.gay/features/shockers/)**:
   PiShock and OpenShock hubs over USB, with limits only you can change.
 - **[Full-body play](https://vibecheck.sutekh.gay/features/full-body-play/)**:
