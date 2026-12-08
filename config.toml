@@ -1,7 +1,7 @@
 # The site's address; the deploy builds with it as is
 base_url = "https://vibecheck.sutekh.gay"
 title = "VibeCheck Pro"
-description = "VibeCheck Pro for VRChat: graphs, templates, shockers, your body in VR and a stream overlay, on your own PC. Coming soon."
+description = "Create your own interaction systems for your VRChat avatar: games, rewards and challenges, on your own PC. Coming soon."
 default_language = "en"
 compile_sass = true
 minify_html = true
