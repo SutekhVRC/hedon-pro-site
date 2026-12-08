@@ -1,6 +1,6 @@
 +++
 title = "Graphs and templates"
-description = "Create your own systems from inputs, outputs and devices: a touch starts a toy, a word sets off a shocker, a pose earns a reward."
+description = "Create your own systems from inputs, outputs and devices: a touch starts a haptic device, a word sets off a shocker, a pose earns a reward."
 weight = 1
 [extra]
 image = "images/templates.png"
@@ -17,13 +17,13 @@ soon = true
 A graph is a system of logical node elements that you can wire togeher for complex interactions. On the left, what VibeCheck listens
 to: a touch, your voice, your body movements, etc. On the right, what it drives: a haptic device, a
 shocker, your avatar. In between, boxes that decide when, how strong and
-for how long. Each toy's own settings are already a small graph; Pro lets
+for how long. Each haptic device's own settings are already a small graph; Pro lets
 you make your own, or start from a template.
 
 ## Templates
 
 Pick one, choose what starts it (an avatar parameter, a PhysBone, SPS or
-TPS, your voice, your body movement or pose) and what it drives (a toy, a shocker), and it
+TPS, your voice, your body movement or pose) and what it drives (a haptic device, a shocker), and it
 runs. The rest is tucked into one box with a few knobs: how long, how
 strong, how often.
 
@@ -41,7 +41,7 @@ strong, how often.
 
 Sources, logic (compare, and, or, gates, switches), events (counters,
 latches, delays, cooldowns, chance, sequences), patterns, math, and outputs
-to toys, shockers, your avatar and the stream overlay. Graphs can hold
+to haptic devices, shockers, your avatar and the stream overlay. Graphs can hold
 graphs, so a whole behaviour folds into one box.
 
 ## Share them

@@ -20,12 +20,12 @@ you do: kneeling, talking, keeping still.
 5. Turn it on with the switch at the top right, and turn VibeCheck on.
 
 You get your own copy: change or remove it as you like, and add the template
-again for a fresh one. Adding it twice (e.g. for two toys) is fine.
+again for a fresh one. Adding it twice (e.g. for two haptic devices) is fine.
 
-**Switch the toy's own feature off first.** If the toy's settings also drive
+**Switch the haptic device's own feature off first.** If the haptic device's settings also drive
 that motor, the two get in each other's way: with Edge and deny, for example,
-the toy would carry on while you're being denied. Switch that feature off in
-the toy's settings while you use the graph. The graph still drives it.
+the haptic device would carry on while you're being denied. Switch that feature off in
+the haptic device's settings while you use the graph. The graph still drives it.
 
 ## What a template needs
 
@@ -74,7 +74,7 @@ more ends, three pulses follow, after about 1, 2 and 4 seconds, each weaker:
 *Change:* Hold's **On after**, the Delays' **Wait**, the Constants' **Level**.
 
 **Ping-pong.** While you're touched, two motors take turns: one rises as the
-other falls, every 2 seconds. Pick two different motors (two toys, or two
+other falls, every 2 seconds. Pick two different motors (two haptic devices, or two
 motors of one).
 *Change:* both Patterns' **Length**. Keep them the same, or they drift apart.
 
@@ -227,12 +227,12 @@ silence. Stops while you're AFK.
 *Change:* the **Level** of the Compare that's on below 0.15 (how loud counts),
 the Holds' **On after** (10 s and 15 s).
 
-**Edge breaker.** Edge and deny with teeth: the moment your toy is cut off, it
+**Edge breaker.** Edge and deny with teeth: the moment your haptic device is cut off, it
 acts too. It can act again while you're denied, if they ease off and then stay
 deep for another 8 seconds.
 *Change:* as for Edge and deny.
 
-**Pleasure and pain.** Your toy follows every stroke, and each 15th sets it
+**Pleasure and pain.** Your haptic device follows every stroke, and each 15th sets it
 off.
 *Change:* Counter's **Every** (up to 20).
 
@@ -247,13 +247,13 @@ Each shows a bar on your stream overlay, and pops up a message when
 something happens. Their settings are in **Tune**, beside the graph.
 
 **Arousal meter.** Your Arousal bar fills while SPS is active and drains
-on a break. Your toy follows the movement, stronger the fuller the bar is, and
+on a break. Your haptic device follows the movement, stronger the fuller the bar is, and
 near the top "On the edge!" pops up.
 *Change:* **Build up** (how long it takes to fill, and to empty), **On the
 edge at**, **Strength**.
 
 **Denied.** Edge and deny for your viewers: the Edge bar fills while the level
-stays above 60%. At 8 seconds "Denied!" pops up and your toy stops, until it's
+stays above 60%. At 8 seconds "Denied!" pops up and your haptic device stops, until it's
 been quiet for 4 seconds.
 *Change:* **Deep for**, **Rest for**, **Too deep**, **Strength**.
 
@@ -290,21 +290,21 @@ and **Length**.
   Kneel or else spare you. The others go on with whatever VRChat sends.
 - **Turn Hush, Gagged, Hold still and On your knees off when you're done.**
   They run by themselves, without anyone touching you.
-- **When VRChat closes,** toys stop and every graph starts over.
+- **When VRChat closes,** haptic devices stop and every graph starts over.
 - **Others can set some of these off:** anyone who can touch your avatar or
   grab its bones. VRChat's interaction settings decide who that is.
 - **Loading tease runs through the load screen,** where VibeCheck otherwise
-  stops your toys.
+  stops your haptic devices.
 - **Counts start over** when a graph restarts: turning VibeCheck or the graph
   off and on, changing avatar, or saving a change to any of your graphs.
 
 ## If nothing happens
 
 1. Is VibeCheck on, and the graph's switch on?
-2. Is the toy connected, and is it the one in the **Toy motor** box?
+2. Is the haptic device connected, and is it the one in the **Toy motor** box?
 3. With the graph open, are values moving? If the first box stays at 0,
    VRChat isn't sending that: check the parameter, PhysBone or SPS on your
-   avatar. If the last box moves but the toy doesn't, check master intensity
+   avatar. If the last box moves but the haptic device doesn't, check master intensity
    and panic.
 4. **Shockers:** armed, and connected? Open **Diagnostics > OSC log**, type
    pishock in the filter, and keep it open while you try: every command is
@@ -317,6 +317,6 @@ and **Length**.
 ## Sharing
 
 A template you've changed is an ordinary graph: **Share** copies it or saves
-it to a file, and **Import graph** adds one. The shared file names your toy
+it to a file, and **Import graph** adds one. The shared file names your haptic device
 and your parameters, so whoever imports it picks their own. Imported graphs
 come in switched off.
