@@ -57,7 +57,7 @@ On every page:
 ### Panic
 
 The tall red button down the right edge, on every page. It stops every
-haptic device and shocker the moment you press the trigger, and your controller
+toy and shocker the moment you press the trigger, and your controller
 buzzes.
 
 To **resume**, hold the trigger on the button (now "Stopped, Hold to
@@ -70,10 +70,10 @@ Switch with the buttons down the left, or from Home's tiles:
 
 - **Home:** master intensity (drag the slider, or use − and + for 5 %
   steps), and a tile for Toys, Shockers and Graphs with how each is doing
-  (how many haptic devices and whether one is low, how many shockers are armed, how
+  (how many toys and whether one is low, how many shockers are armed, how
   many graphs are on). Click a tile to open its page.
-- **Toys:** each connected haptic device with its battery. **Scan** at the top looks
-  for haptic devices (like the window's scan button); while it's looking, the button
+- **Toys:** each connected toy with its battery. **Scan** at the top looks
+  for toys (like the window's scan button); while it's looking, the button
   says **Stop**. Scanning needs VibeCheck on: the button is greyed out
   while it's off. A scan stops by itself after the scan length set in
   Settings.

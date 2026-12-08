@@ -1,6 +1,6 @@
 +++
 title = "Stream overlay"
-description = "Show your viewers what your haptic devices are doing: levels, pop-ups when a shocker fires, messages from your graphs, and stats."
+description = "Show your viewers what your toys are doing: levels, pop-ups when a shocker fires, messages from your graphs, and stats."
 weight = 3
 [extra]
 image = "images/stream-overlay.png"
@@ -18,10 +18,10 @@ A page for OBS: add it as a Browser Source, and your viewers see what's
 going on, on a see-through background.
 
 - **Levels** as bars, round meters, a beating heart or plain text: your
-  haptic devices, each motor, graphs and patterns playing.
+  toys, each motor, graphs and patterns playing.
 - **Pop-ups** when a shocker beeps, vibrates or shocks, and messages your
   graphs send.
-- **Stats** since you started: how long the haptic devices ran, the peak, shocks and
+- **Stats** since you started: how long the toys ran, the peak, shocks and
   events.
 
 Make an overlay per Browser Source and place them apart. The link never
