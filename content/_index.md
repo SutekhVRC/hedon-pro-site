@@ -1,6 +1,6 @@
 +++
 title = "VibeCheck Pro"
-description = "Everything in VibeCheck, plus graphs: create your own interaction systems for your avatar. Games, rewards and challenges, from ready-made templates or from scratch."
+description = "Create your own interaction systems for your avatar, or start from 40 ready-made templates. Plus shockers, full-body tracking data, a stream overlay and more."
 
 [extra]
 headline = "Level up your interactions."
