@@ -162,7 +162,7 @@ instead, and the count starts over. At most once every 10 seconds, again for
 as long as you stay loud (up to 20 times without a break).
 *Change:* Compare's **Level** (how loud counts; watch the value on the wire
 while you talk), Repeat's **Every** (the 10 seconds), Sequence's **Steps**
-(which time acts: wire that output to the action).
+(which time acts: connect that output to the action).
 
 **Kneel in time.** A touch starts a countdown: beeps straight away and after
 1.5 and 3 seconds. If you aren't kneeling at 4.5 seconds, it acts. Kneeling,

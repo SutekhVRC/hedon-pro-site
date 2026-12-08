@@ -1,8 +1,8 @@
 # VibeCheck Pro
 
 **Coming soon.** VibeCheck Pro is VibeCheck for VRChat with more in it:
-graphs that wire your avatar, your body and your shockers together, ready
-to use as 40 templates, plus shockers, your body in VR, and a stream
+graphs, rules for how your devices react to your avatar and your body,
+ready to use as 40 templates, plus shockers, full-body play, and a stream
 overlay. It runs on your own PC, needs no account, and works on Windows and
 Linux.
 

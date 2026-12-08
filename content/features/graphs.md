@@ -1,6 +1,6 @@
 +++
 title = "Graphs and templates"
-description = "Wire what happens to what it does: a touch to a toy, a word to a shocker, a pose to a reward."
+description = "Decide what happens when: a touch starts a toy, a word sets off a shocker, a pose earns a reward."
 weight = 1
 [extra]
 image = "images/templates.png"
@@ -14,9 +14,11 @@ points = [
 soon = true
 +++
 
-A graph is what VibeCheck does, drawn out: what it listens to on the left,
-what it drives on the right, and what happens in between. Your toys' own
-settings already make one each. Pro lets you build your own.
+A graph is a set of rules you can see. On the left, what VibeCheck listens
+to: a touch, your voice, your body. On the right, what it drives: a toy, a
+shocker, your avatar. In between, boxes that decide when, how strong and
+for how long. Each toy's own settings are already a small graph; Pro lets
+you make your own, or start from a template.
 
 ## Templates
 
