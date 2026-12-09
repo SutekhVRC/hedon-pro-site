@@ -14,7 +14,7 @@ points = [
 soon = true
 +++
 
-VibeCheck talks to a shocker hub plugged into your computer with a USB
+Hedon talks to a shocker hub plugged into your computer with a USB
 cable: one running PiShock's firmware (a PiShock hub as it comes) or
 OpenShock's. It doesn't use your PiShock or OpenShock account, and needs no
 internet for this.

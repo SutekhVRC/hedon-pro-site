@@ -17,7 +17,7 @@ you do: kneeling, talking, keeping still.
    that for the graph's **Toy motor** box.
 3. Click **Add to my graphs**. It opens switched off.
 4. Set up what's left, if it needs anything (see below).
-5. Turn it on with the switch at the top right, and turn VibeCheck on.
+5. Turn it on with the switch at the top right, and turn Hedon on.
 
 You get your own copy: change or remove it as you like, and add the template
 again for a fresh one. Adding it twice (e.g. for two toys) is fine.
@@ -150,7 +150,7 @@ allow. They only act while the shocker is armed, within its limits. Below,
 **Read before arming.** Others can set off Kneel in time, Drop to your knees,
 Kneel or else, Freeze, Silenced, Edge breaker, Pleasure and pain and Four
 strikes. Use parameters only people you trust can reach, and VRChat's
-interaction settings. Panic disarms everything, and so does turning VibeCheck
+interaction settings. Panic disarms everything, and so does turning Hedon
 off.
 
 *Change,* for all of them: the Shocker actions' **Action**, **Strength** and
@@ -283,7 +283,7 @@ and **Length**.
 
 - **Master intensity, panic and your safety limits apply** as everywhere.
   Set master intensity low the first time.
-- **They do nothing until VRChat sends something,** so starting VibeCheck
+- **They do nothing until VRChat sends something,** so starting Hedon
   doesn't start them.
 - **AFK:** Composure waits, and Hold still, On your knees, Hush, Stay down, Freeze, Silenced and
   Keep begging stop while you're AFK, and Kneel in time, Drop to your knees and
@@ -293,14 +293,14 @@ and **Length**.
 - **When VRChat closes,** toys stop and every graph starts over.
 - **Others can set some of these off:** anyone who can touch your avatar or
   grab its bones. VRChat's interaction settings decide who that is.
-- **Loading tease runs through the load screen,** where VibeCheck otherwise
+- **Loading tease runs through the load screen,** where Hedon otherwise
   stops your toys.
-- **Counts start over** when a graph restarts: turning VibeCheck or the graph
+- **Counts start over** when a graph restarts: turning Hedon or the graph
   off and on, changing avatar, or saving a change to any of your graphs.
 
 ## If nothing happens
 
-1. Is VibeCheck on, and the graph's switch on?
+1. Is Hedon on, and the graph's switch on?
 2. Is the toy connected, and is it the one in the **Toy motor** box?
 3. With the graph open, are values moving? If the first box stays at 0,
    VRChat isn't sending that: check the parameter, PhysBone or SPS on your

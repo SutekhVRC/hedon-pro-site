@@ -6,7 +6,7 @@ weight = 4
 soon = true
 +++
 
-VibeCheck Pro can keep your toys' settings **per avatar**: what each toy
+Hedon Pro can keep your toys' settings **per avatar**: what each toy
 listens to, its processors, filters and levels. Switch avatars in VRChat
 and your toys switch to that avatar's settings straight away.
 
@@ -16,11 +16,11 @@ its own.
 ## Giving an avatar its own settings
 
 1. Load the avatar in VRChat.
-2. In VibeCheck, either:
+2. In Hedon, either:
    - open **Settings > Avatar profiles**, or
    - open a toy, click **Default** at the top of its page, and choose
      **Separate settings for this avatar**.
-3. Give the settings a name (VibeCheck fills in the avatar's name from
+3. Give the settings a name (Hedon fills in the avatar's name from
    VRChat once it knows it) and click **Create**.
 
 The avatar starts with a copy of your Default settings. From then on, any
@@ -56,7 +56,7 @@ avatar, **Call it** (its VRChat name) renames it in one click.
 **Delete** (click twice) forgets that avatar's settings; it uses Default
 again.
 
-VibeCheck reads avatar names from the files VRChat writes for OSC, so a
+Hedon reads avatar names from the files VRChat writes for OSC, so a
 name can take a moment to appear after an avatar loads. If VRChat's OSC
 is off, there's no name: type one.
 
@@ -64,7 +64,7 @@ is off, there's no name: type one.
 
 - Switching avatars stops your toys for a moment, as before, and they pick
   up the new avatar's settings before anything starts again.
-- While VRChat is closed, VibeCheck keeps using the last avatar's settings.
-- Removing a toy from VibeCheck also removes it from every avatar's
-  settings (the next time VibeCheck starts or you open Avatar profiles).
-- VibeCheck stores a scrambled key for each avatar, never the avatar's id.
+- While VRChat is closed, Hedon keeps using the last avatar's settings.
+- Removing a toy from Hedon also removes it from every avatar's
+  settings (the next time Hedon starts or you open Avatar profiles).
+- Hedon stores a scrambled key for each avatar, never the avatar's id.

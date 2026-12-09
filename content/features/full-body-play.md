@@ -19,7 +19,7 @@ Pro works with SteamVR on Windows and Linux.
 
 ## On your wrist
 
-A panel on your wrist: stop everything, turn VibeCheck on and off, set the
+A panel on your wrist: stop everything, turn Hedon on and off, set the
 intensity, look for toys, arm shockers and switch graphs, without taking
 the headset off. It wakes when you look at it, fades when you don't, and
 can shrink to a small tab. Grab it to put it anywhere.

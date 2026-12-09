@@ -6,11 +6,11 @@ weight = 3
 soon = true
 +++
 
-VibeCheck Pro puts a small panel on your wrist in VR, so you can stop
-everything, turn VibeCheck on or off and change the intensity without
+Hedon Pro puts a small panel on your wrist in VR, so you can stop
+everything, turn Hedon on or off and change the intensity without
 taking your headset off.
 
-It only shows while SteamVR is running. VibeCheck never starts SteamVR by
+It only shows while SteamVR is running. Hedon never starts SteamVR by
 itself.
 
 ## Turning it on and off
@@ -50,7 +50,7 @@ Fading in takes about a quarter of a second, fading out a little longer.
 On every page:
 
 - **At the top:** the title (grab it to move the panel), the **On / Off**
-  switch, whether VibeCheck sees VRChat, and the resize and **−** buttons.
+  switch, whether Hedon sees VRChat, and the resize and **−** buttons.
 - **Down the left:** a button for each page.
 - **Down the right:** Panic.
 
@@ -74,7 +74,7 @@ Switch with the buttons down the left, or from Home's tiles:
   many graphs are on). Click a tile to open its page.
 - **Toys:** each connected toy with its battery. **Scan** at the top looks
   for toys (like the window's scan button); while it's looking, the button
-  says **Stop**. Scanning needs VibeCheck on: the button is greyed out
+  says **Stop**. Scanning needs Hedon on: the button is greyed out
   while it's off. A scan stops by itself after the scan length set in
   Settings.
 - **Shockers:** the hub, and each shocker. **Arm** by holding the trigger
@@ -84,7 +84,7 @@ Switch with the buttons down the left, or from Home's tiles:
   it on or off. With more than twelve, press the trigger on the tiles and
   move up or down to scroll.
 
-**On / Off**, the switch at the top, turns VibeCheck on or off, as in
+**On / Off**, the switch at the top, turns Hedon on or off, as in
 the window. Turning off can take a moment; it shows three dots until it's
 done.
 
@@ -99,7 +99,7 @@ the panel follows your hand. Let go:
   exactly where you let go, and moves with that hand;
 - **anywhere else:** it stays where you left it in the room.
 
-VibeCheck remembers where you put it **for each avatar**. A new avatar
+Hedon remembers where you put it **for each avatar**. A new avatar
 keeps the panel where it is until you move it.
 
 ## Resizing the panel
@@ -123,7 +123,7 @@ In **Settings > SteamVR**, under **Overlay**:
 ## Hiding it
 
 The **−** button at the top shrinks the panel to a small round **V**. It
-glows and slowly pulses while VibeCheck is on, and turns grey while it's
+glows and slowly pulses while Hedon is on, and turns grey while it's
 off.
 
 To have it start that way, turn on **Start minimized** in Settings >

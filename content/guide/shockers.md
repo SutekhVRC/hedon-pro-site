@@ -6,9 +6,9 @@ weight = 2
 soon = true
 +++
 
-VibeCheck drives shockers through a hub plugged into your computer with a
+Hedon drives shockers through a hub plugged into your computer with a
 USB cable. The hub can run PiShock's firmware (a PiShock hub as it comes) or
-OpenShock's. Everything stays on your computer: VibeCheck doesn't use your
+OpenShock's. Everything stays on your computer: Hedon doesn't use your
 PiShock or OpenShock account, and needs no internet for this.
 
 ## Connecting your hub
@@ -18,9 +18,9 @@ PiShock or OpenShock account, and needs no internet for this.
    yet. On Windows it's a COM port; on Linux usually `/dev/ttyUSB0` or
    `/dev/ttyACM0`.
 3. Pick its **Firmware**, or press **Detect** to ask the hub. Detect needs
-   the port free, so use it while VibeCheck is off.
+   the port free, so use it while Hedon is off.
 4. Add a shocker for each one paired with your hub (below), then turn
-   VibeCheck on. The hub shows **Connected** once it answers.
+   Hedon on. The hub shows **Connected** once it answers.
 
 Nothing reaches a shocker until you **arm** it on its page, and it starts
 unarmed every time. Its **safety limits** (max intensity, max duration, time

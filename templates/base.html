@@ -6,7 +6,9 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <meta name="rating" content="adult">
-  <link rel="icon" href="{{ get_url(path='favicon.png') }}">
+  <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
+  <link rel="icon" type="image/png" sizes="512x512" href="{{ get_url(path='favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ get_url(path='favicon.png') }}">
   {# Link previews (Discord and others): the page's own title and words, and the card picture #}
   {% set og_title = config.title %}{% set og_text = config.description %}{% set og_image = "og.png" %}
   {% if page is defined %}{% set og_title = page.title ~ " · " ~ config.title %}{% if page.description %}{% set og_text = page.description %}{% endif %}
@@ -25,7 +27,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","@id":{{ (home ~ "#site") | json_encode | safe }},"url":{{ home | json_encode | safe }},"name":{{ config.title | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"inLanguage":"en","publisher":{"@id":{{ (home ~ "#maker") | json_encode | safe }}}},
   {"@type":"Organization","@id":{{ (home ~ "#maker") | json_encode | safe }},"name":"SutekhVRC","url":"https://github.com/SutekhVRC","sameAs":[{{ config.extra.discord | json_encode | safe }},{{ config.extra.vrchat_group | json_encode | safe }}]},
-  {"@type":"SoftwareApplication","@id":{{ (home ~ "#app") | json_encode | safe }},"name":"VibeCheck Pro","url":{{ home | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","image":{{ get_url(path="og.png") | json_encode | safe }},"author":{"@id":{{ (home ~ "#maker") | json_encode | safe }}},"contentRating":"Adults only (18+)","isFamilyFriendly":false}
+  {"@type":"SoftwareApplication","@id":{{ (home ~ "#app") | json_encode | safe }},"name":"Hedon Pro","alternateName":"VibeCheck Pro","url":{{ home | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","image":{{ get_url(path="og.png") | json_encode | safe }},"author":{"@id":{{ (home ~ "#maker") | json_encode | safe }}},"contentRating":"Adults only (18+)","isFamilyFriendly":false}
   {% if here_url != home %},{"@type":{% if page is defined and "/guide/" in here_url %}"TechArticle"{% else %}"WebPage"{% endif %},"@id":{{ here_url | json_encode | safe }},"url":{{ here_url | json_encode | safe }},"name":{{ og_title | json_encode | safe }},"description":{{ og_text | json_encode | safe }},"inLanguage":"en","isPartOf":{"@id":{{ (home ~ "#site") | json_encode | safe }}},"about":{"@id":{{ (home ~ "#app") | json_encode | safe }}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ home | json_encode | safe }}}{% if page is defined %}{% set parent = get_section(path=page.ancestors | last) %}{% if parent.path != "/" %},{"@type":"ListItem","position":2,"name":{{ parent.title | json_encode | safe }},"item":{{ parent.permalink | json_encode | safe }}}{% endif %},{"@type":"ListItem","position":{% if parent.path != "/" %}3{% else %}2{% endif %},"name":{{ page.title | json_encode | safe }},"item":{{ here_url | json_encode | safe }}}{% elif section is defined %},{"@type":"ListItem","position":2,"name":{{ section.title | json_encode | safe }},"item":{{ here_url | json_encode | safe }}}{% endif %}]}}{% endif %}
   ]}</script>
   <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
@@ -33,7 +35,7 @@
 <body>
   <header class="top">
     <div class="wrap">
-      <a class="logo" href="{{ get_url(path='/') }}"><img src="{{ get_url(path='icon.png') }}" alt="">VibeCheck <b>Pro</b></a>
+      <a class="logo" href="{{ get_url(path='/') }}"><img src="{{ get_url(path='icon.svg') }}" alt=""><span>hedon</span> <b>Pro</b></a>
       {% set here = current_path | default(value="/") %}
       <nav>
         <a href="{{ get_url(path='@/features/_index.md') }}" {% if "/features" in here %}class="on"{% endif %}>Features</a>
@@ -50,13 +52,13 @@
   <footer>
     <div class="wrap">
       <div class="links">
-        <span>VibeCheck Pro</span>
+        <span>Hedon Pro</span>
         <a href="{{ config.extra.discord }}">Discord</a>
         <a href="{{ config.extra.vrchat_group }}">VRChat group</a>
         <a href="{{ config.extra.github }}">GitHub</a>
       </div>
       <p>For adults (18+). Shockers can hurt: start low, on vibrate, and only with consent.</p>
-      <p>VibeCheck is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what VibeCheck works with.</p>
+      <p>Hedon (formerly VibeCheck) is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what Hedon works with.</p>
     </div>
   </footer>
 

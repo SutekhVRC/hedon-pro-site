@@ -14,7 +14,7 @@ points = [
 soon = true
 +++
 
-A graph is a system of logical node elements that you can wire together for complex interactions. On the left, what VibeCheck listens
+A graph is a system of logical node elements that you can wire together for complex interactions. On the left, what Hedon listens
 to: a touch, your voice, your body movements, etc. On the right, what it drives: a toy, a
 shocker, your avatar. In between, boxes that decide when, how strong and
 for how long. Each toy's own settings are already a small graph; Pro lets

@@ -1,6 +1,6 @@
-# VibeCheck Pro
+# Hedon Pro
 
-**Coming soon.** VibeCheck Pro is VibeCheck for VRChat with more in it:
+**Coming soon.** Hedon Pro is Hedon for VRChat with more in it:
 graphs to create your own systems from inputs, outputs and devices,
 ready to use as 40 templates, plus shockers, full-body play, and a stream
 overlay. It runs on your own PC, needs no account, and works on Windows and
@@ -28,12 +28,12 @@ follow along, try test builds, and hear first when it's ready.
 
 ## The free app
 
-VibeCheck itself is open source and stays free: toys from your avatar
+Hedon itself (formerly VibeCheck) is open source and stays free: toys from your avatar
 (contacts, SPS and TPS), Bluetooth or Intiface Central, diagnostics and
 themes. Pro replaces it without losing your settings.
 
-- [Download VibeCheck](https://github.com/SutekhVRC/VibeCheck/releases)
-- [VibeCheck's wiki](https://github.com/SutekhVRC/VibeCheck/wiki): setting
+- [Download Hedon (formerly VibeCheck)](https://github.com/SutekhVRC/VibeCheck/releases)
+- [Hedon's wiki](https://github.com/SutekhVRC/VibeCheck/wiki): setting
   up toys, avatars and VRChat
 - [Pro's guide](https://vibecheck.sutekh.gay/guide/):
   using what Pro adds
@@ -50,10 +50,10 @@ themes. Pro replaces it without losing your settings.
 - For adults (18+).
 - Shockers can hurt: start low, on vibrate, and only with consent.
 - Nothing leaves your computer: no account, no tracking, no uploads.
-- VibeCheck is not affiliated with or endorsed by VRChat, Valve, PiShock,
+- Hedon is not affiliated with or endorsed by VRChat, Valve, PiShock,
   OpenShock, VRCFury or the makers of any toy or app it works with. Their
   names are trademarks of their owners, used here only to say what
-  VibeCheck works with.
+  Hedon works with.
 
 ---
 

@@ -1,14 +1,14 @@
 +++
-title = "VibeCheck Pro"
-description = "Built on top of VibeCheck core, create your own interaction systems for your avatar, or start from 40 ready-made templates. Plus shockers, full-body tracking data, a stream overlay and more."
+title = "Hedon Pro"
+description = "Built on top of Hedon core, create your own interaction systems for your avatar, or start from 40 ready-made templates. Plus shockers, full-body tracking data, a stream overlay and more."
 
 [extra]
 headline = "Level up your interactions."
 image = "images/templates.png"
-image_alt = "VibeCheck Pro's templates: a template set up without seeing its graph"
+image_alt = "Hedon Pro's templates: a template set up without seeing its graph"
 discord_hint = "The first builds go to testers there."
 badges = ["Runs on your PC only", "No account", "Windows and Linux"]
-free_text = "VibeCheck itself is open source and stays free. Pro is the same app with more in it, and replaces it without losing your settings."
+free_text = "Hedon itself (formerly VibeCheck) is open source and stays free. Pro is the same app with more in it, and replaces it without losing your settings."
 free = [
   "Your toys from your avatar: contacts, SPS and TPS",
   "Smooth, rate, constant, ranges and idle",
@@ -16,12 +16,12 @@ free = [
   "Diagnostics, themes, and a stop for everything",
 ]
 pro = [
-  "Everything in VibeCheck",
+  "Everything in Hedon",
   "Graphs, templates and patterns",
   "Shockers, the wrist panel and your body in VR, the stream overlay",
   "Avatar profiles, OSC outputs, setup help",
 ]
-get_text = "VibeCheck Pro isn't out yet. Join the Discord to follow along, try test builds and hear first when it's ready."
+get_text = "Hedon Pro isn't out yet. Join the Discord to follow along, try test builds and hear first when it's ready."
 also = [
   { title = "Patterns", icon = '<svg viewBox="0 0 24 24"><path d="M2 12c2-5 4-5 6 0s4 5 6 0 4-5 6 0"/></svg>', text = "Record what your toy did and play it back, or draw your own" },
   { title = "Avatar profiles", icon = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>', text = "Each avatar keeps its own toy settings, switched as you change" },

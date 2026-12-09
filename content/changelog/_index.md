@@ -1,9 +1,9 @@
 +++
 title = "Changelog"
-description = "What's new in each VibeCheck Pro release."
+description = "What's new in each Hedon Pro release."
 +++
 
-VibeCheck Pro isn't out yet: the first release is coming soon. Testers are
+Hedon Pro isn't out yet: the first release is coming soon. Testers are
 trying builds now; [join the Discord](https://discord.gg/C8ACSGSyfq) to
 follow along.
 

@@ -1,4 +1,4 @@
-// VibeCheck Pro's site, in the app's look: one dark surface, the pink
+// Hedon Pro's site, in the app's look: one dark surface, the pink
 // accent, sections split by lines rather than boxes inside boxes.
 
 $bg: #150c13;
@@ -34,14 +34,27 @@ img { max-width: 100%; }
   border-bottom: 1px solid $line;
   .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
 }
+// Hedon's wordmark: lowercase, in Comfortaa (SIL OFL, static/fonts)
+@font-face {
+  font-family: "Comfortaa";
+  src: url("fonts/Comfortaa-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-display: swap;
+}
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 18px;
-  img { width: 28px; height: 28px; border-radius: 7px; }
-  b { color: $primary; }
+  gap: 9px;
+  img { width: 28px; height: 28px; }
+  span { font: 700 21px/1 "Comfortaa", sans-serif; letter-spacing: 0.01em; }
+  b {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: $bg;
+    background: #fff;
+    border-radius: 5px;
+    padding: 2px 6px;
+  }
 }
 nav { display: flex; gap: 22px; color: $muted; font-size: 14.5px; }
 nav a { padding: 4px 0; transition: color 0.15s; }

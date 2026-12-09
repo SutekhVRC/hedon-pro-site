@@ -10,21 +10,22 @@
     -webkit-font-smoothing: antialiased;
   }
   .text { position: absolute; left: 80px; top: 0; bottom: 0; width: 680px; display: flex; flex-direction: column; justify-content: center; }
-  .name { font-size: 40px; font-weight: 800; }
-  .name b { color: #f2607e; }
+  @font-face { font-family: "Comfortaa"; src: url("../static/fonts/Comfortaa-Bold.otf"); font-weight: 700; }
+  .name { display: flex; align-items: center; gap: 14px; font: 700 46px/1 "Comfortaa", sans-serif; }
+  .name b { font: 800 20px/1 "Inter", sans-serif; color: #150c13; background: #fff; border-radius: 8px; padding: 6px 11px; }
   h1 { font-size: 72px; line-height: 1.02; letter-spacing: -0.02em; margin: 22px 0 26px; font-weight: 800; }
   p { margin: 0 0 34px; font-size: 25px; line-height: 1.4; color: #a8899b; }
   .soon { align-self: flex-start; display: inline-flex; align-items: center; gap: 12px; padding: 10px 20px; border: 2px solid rgba(242,96,126,.6);
           border-radius: 999px; color: #f2607e; font-weight: 700; font-size: 21px; letter-spacing: .14em; }
   .soon i { width: 11px; height: 11px; border-radius: 50%; background: #f2607e; box-shadow: 0 0 14px #f2607e; }
   .icon { position: absolute; left: 780px; top: 125px; width: 380px; height: 380px;
-          filter: drop-shadow(0 30px 50px rgba(0,0,0,.5)) drop-shadow(0 0 60px rgba(242,96,126,.35)); }
+          filter: drop-shadow(0 0 40px rgba(242,96,126,.45)); }
 </style></head><body>
   <div class="text">
-    <div class="name">VibeCheck <b>Pro</b></div>
+    <div class="name">hedon <b>Pro</b></div>
     <h1>Level up your interactions.</h1>
     <p>Create your own interaction systems for your avatar.</p>
     <div class="soon"><i></i>COMING SOON</div>
   </div>
-  <img class="icon" src="../static/icon.png" alt="">
+  <img class="icon" src="../static/icon.svg" alt="">
 </body></html>
