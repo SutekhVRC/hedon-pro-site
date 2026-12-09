@@ -6,7 +6,7 @@ ready to use as 40 templates, plus shockers, full-body play, and a stream
 overlay. It runs on your own PC, needs no account, and works on Windows and
 Linux.
 
-**→ [The website](https://vibecheck.sutekh.gay/)**: what
+**→ [The website](https://hedon.sutekh.gay/)**: what
 Pro does, the guide, and the changelog.
 
 ## Want it?
@@ -16,13 +16,13 @@ follow along, try test builds, and hear first when it's ready.
 
 ## What's in it
 
-- **[Graphs and templates](https://vibecheck.sutekh.gay/features/graphs/)**:
+- **[Graphs and templates](https://hedon.sutekh.gay/features/graphs/)**:
   games, rewards and challenges, from 40 templates or built from scratch.
-- **[Shockers](https://vibecheck.sutekh.gay/features/shockers/)**:
+- **[Shockers](https://hedon.sutekh.gay/features/shockers/)**:
   PiShock and OpenShock hubs over USB, with limits only you can change.
-- **[Full-body play](https://vibecheck.sutekh.gay/features/full-body-play/)**:
+- **[Full-body play](https://hedon.sutekh.gay/features/full-body-play/)**:
   a panel on your wrist, and your headset, hands and trackers as inputs.
-- **[Stream overlay](https://vibecheck.sutekh.gay/features/stream-overlay/)**:
+- **[Stream overlay](https://hedon.sutekh.gay/features/stream-overlay/)**:
   your toys' levels, pop-ups and stats on stream.
 - Also: patterns, avatar profiles, OSC outputs, and setup help.
 
@@ -35,7 +35,7 @@ themes. Pro replaces it without losing your settings.
 - [Download Hedon (formerly VibeCheck)](https://github.com/SutekhVRC/VibeCheck/releases)
 - [Hedon's wiki](https://github.com/SutekhVRC/VibeCheck/wiki): setting
   up toys, avatars and VRChat
-- [Pro's guide](https://vibecheck.sutekh.gay/guide/):
+- [Pro's guide](https://hedon.sutekh.gay/guide/):
   using what Pro adds
 
 ## Help and community

@@ -1,5 +1,5 @@
 # The site's address; the deploy builds with it as is
-base_url = "https://vibecheck.sutekh.gay"
+base_url = "https://hedon.sutekh.gay"
 title = "Hedon Pro"
 description = "Create your own interaction systems for your VRChat avatar: games, rewards and challenges, on your own PC. Coming soon."
 default_language = "en"
