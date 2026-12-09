@@ -8,4 +8,4 @@ trying builds now; [join the Discord](https://discord.gg/C8ACSGSyfq) to
 follow along.
 
 The free app's own releases are on
-[GitHub](https://github.com/SutekhVRC/VibeCheck/releases).
+[GitHub](https://github.com/SutekhVRC/Hedon/releases).

@@ -32,8 +32,8 @@ Hedon itself (formerly VibeCheck) is open source and stays free: toys from your 
 (contacts, SPS and TPS), Bluetooth or Intiface Central, diagnostics and
 themes. Pro replaces it without losing your settings.
 
-- [Download Hedon (formerly VibeCheck)](https://github.com/SutekhVRC/VibeCheck/releases)
-- [Hedon's wiki](https://github.com/SutekhVRC/VibeCheck/wiki): setting
+- [Download Hedon (formerly VibeCheck)](https://github.com/SutekhVRC/Hedon/releases)
+- [Hedon's wiki](https://github.com/SutekhVRC/Hedon/wiki): setting
   up toys, avatars and VRChat
 - [Pro's guide](https://hedon.sutekh.gay/guide/):
   using what Pro adds
@@ -42,7 +42,7 @@ themes. Pro replaces it without losing your settings.
 
 - [Discord](https://discord.gg/C8ACSGSyfq): questions, help, test builds
 - [VRChat group](https://vrc.group/VIBE.9503)
-- Found a bug in the free app? [Open an issue](https://github.com/SutekhVRC/VibeCheck/issues),
+- Found a bug in the free app? [Open an issue](https://github.com/SutekhVRC/Hedon/issues),
   and attach your log file (**Settings > Troubleshooting > Logs**).
 
 ## Good to know

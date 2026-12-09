@@ -309,7 +309,7 @@ and **Length**.
 4. **Shockers:** armed, and connected? Open **Diagnostics > OSC log**, type
    pishock in the filter, and keep it open while you try: every command is
    listed as sent or skipped, with why (e.g. too soon after the last shock, or
-   the shocks-per-minute limit). `VibeCheck.log` has them too. The shocker's
+   the shocks-per-minute limit). `Hedon.log` has them too. The shocker's
    own **Test** buttons say what was sent, or why nothing was. "Sent" means
    the hub was told: it doesn't say whether the collar reacted.
 5. **Edge and deny:** you may be denied. Stop for 4 seconds.

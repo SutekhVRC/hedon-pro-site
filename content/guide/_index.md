@@ -5,4 +5,4 @@ sort_by = "weight"
 +++
 
 Setting up Hedon itself (toys, avatars, VRChat) is in
-[Hedon's wiki](https://github.com/SutekhVRC/VibeCheck/wiki).
+[Hedon's wiki](https://github.com/SutekhVRC/Hedon/wiki).

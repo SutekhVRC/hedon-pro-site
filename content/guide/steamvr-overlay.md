@@ -142,7 +142,7 @@ Pointing, the trigger and the buzz work out of the box on Steam Frame,
 Valve Index, Meta Quest (Touch), Vive, Windows Mixed Reality, HP Reverb
 G2, Vive Cosmos, Pico and Vive Focus 3 controllers. If the dot or the trigger doesn't work on yours, open
 SteamVR's **Settings > Controllers > Manage Controller Bindings**, choose
-**VibeCheck**, and bind:
+**Hedon**, and bind:
 
 - **Point at the panel** to the controller's pointing pose (tip);
 - **Click on the panel** to the trigger's **Click**, and **Click on the
