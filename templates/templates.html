@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block content %}
+{% set data = load_data(path="data/templates.json") %}
+<div class="wrap page">
+  <a class="crumb" href="{{ get_url(path='@/features/graphs.md') }}">← Graphs and templates</a>
+  <h1>{{ data.templates | length }} templates</h1>
+  <p class="lead">{{ page.description }} Each one is a graph you can open, tune with a few knobs, or take apart to build your own.</p>
+
+  <div class="filters" role="group" aria-label="Show templates for">
+    <button type="button" class="on" data-group="all" aria-pressed="true">All <span>{{ data.templates | length }}</span></button>
+    {% for g in page.extra.groups %}
+    <button type="button" data-group="{{ g.id }}" aria-pressed="false">{{ g.name }} <span>{{ data.by_group[g.id] | length }}</span></button>
+    {% endfor %}
+  </div>
+
+  {% for g in page.extra.groups %}
+  <section class="tgroup" data-group="{{ g.id }}">
+    <div class="label">{{ g.name }}</div>
+    <p class="sub">{{ g.text }}</p>
+    <div class="cards">
+      {% for t in data.by_group[g.id] %}
+      <article class="card" id="{{ t.slug }}">
+        <h3>{{ t.name }}</h3>
+        <p>{{ t.about }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+
+  <p class="note">Hedon Pro is coming soon: <a href="{{ config.extra.discord }}">join the Discord</a> to hear when it's out. Want to build your own instead? See <a href="{{ get_url(path='@/features/graphs.md') }}">Graphs and templates</a>.</p>
+</div>
+<script>
+  // Show one group at a time; without this script every group shows
+  (() => {
+    const buttons = document.querySelectorAll(".filters button");
+    const groups = document.querySelectorAll(".tgroup");
+    buttons.forEach((b) => b.addEventListener("click", () => {
+      buttons.forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
+      groups.forEach((g) => { g.hidden = b.dataset.group !== "all" && g.dataset.group !== b.dataset.group; });
+    }));
+  })();
+</script>
+{% endblock content %}

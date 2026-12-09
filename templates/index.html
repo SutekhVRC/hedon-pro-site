@@ -16,7 +16,48 @@
     </div>
     <img class="shot" src="{{ get_url(path=section.extra.image) }}" alt="{{ section.extra.image_alt }}">
   </section>
+
+  <section class="chains" aria-label="What a graph can do">
+    {% for c in section.extra.chains %}
+    <div class="chain" style="--i: {{ loop.index0 }}">
+      <ol>{% for step in c.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+      <span class="from">Template: {{ c.template }}</span>
+    </div>
+    {% endfor %}
+  </section>
 </div>
+
+<section class="band" id="connects"><div class="wrap">
+  <h2>Everything connects</h2>
+  <p class="sub">Anything Hedon hears can drive anything it controls. A graph decides when, how strong and for how long.</p>
+  {% set ins = section.extra.connects_in %}{% set outs = section.extra.connects_out %}
+  {% set row_in = 340 / (ins | length) %}{% set row_out = 340 / (outs | length) %}
+  <svg class="connects" viewBox="0 0 1100 380" role="img" aria-label="Inputs on the left, your graph in the middle, what it drives on the right">
+    {% for i in ins %}{% set y = 20 + row_in * loop.index0 + row_in / 2 %}
+    <path class="wire" style="--d: {{ loop.index0 * 0.25 }}s" d="M260 {{ y }} C340 {{ y }} 340 190 420 190"/>
+    <rect class="node" x="0" y="{{ y - 24 }}" width="260" height="48" rx="12"/>
+    <circle class="port" cx="260" cy="{{ y }}" r="5"/>
+    <text x="22" y="{{ y + 6 }}">{{ i }}</text>
+    {% endfor %}
+    {% for o in outs %}{% set y = 20 + row_out * loop.index0 + row_out / 2 %}
+    <path class="wire out" style="--d: {{ loop.index0 * 0.25 + 0.6 }}s" d="M680 190 C760 190 760 {{ y }} 840 {{ y }}"/>
+    <rect class="node out" x="840" y="{{ y - 26 }}" width="260" height="52" rx="12"/>
+    <circle class="port" cx="840" cy="{{ y }}" r="5"/>
+    <text x="864" y="{{ y + 6 }}">{{ o }}</text>
+    {% endfor %}
+    <rect class="graph" x="420" y="80" width="260" height="220" rx="18"/>
+    <circle class="port" cx="420" cy="190" r="6"/><circle class="port" cx="680" cy="190" r="6"/>
+    <text class="title" x="550" y="140" text-anchor="middle">Your graph</text>
+    <text class="small" x="550" y="182" text-anchor="middle">Timers · Counters · Chance</text>
+    <text class="small" x="550" y="210" text-anchor="middle">Logic · Patterns · Math</text>
+    <text class="small hint" x="550" y="256" text-anchor="middle">or one of 40 templates</text>
+  </svg>
+  <div class="connects-list">
+    <div><b>Hedon hears</b><ul>{% for i in ins %}<li>{{ i }}</li>{% endfor %}</ul></div>
+    <div><b>Your graph</b><ul><li>Timers, counters, chance</li><li>Logic, patterns, math</li><li>or one of 40 templates</li></ul></div>
+    <div><b>And drives</b><ul>{% for o in outs %}<li>{{ o }}</li>{% endfor %}</ul></div>
+  </div>
+</div></section>
 
 <section class="band" id="features"><div class="wrap">
   <h2>What Pro adds</h2>
@@ -38,6 +79,18 @@
   <div class="also">
     {% for item in section.extra.also %}<div><span class="tile">{{ item.icon | safe }}</span><b>{{ item.title }}</b><span>{{ item.text }}</span></div>{% endfor %}
   </div>
+</div></section>
+
+{% set tdata = load_data(path="data/templates.json") %}
+<section class="band"><div class="wrap">
+  <h2>{{ tdata.templates | length }} templates, ready to play</h2>
+  <p class="sub">Pick one, choose what starts it and what it drives, and it runs. No wiring needed.</p>
+  <div class="cards">
+    {% for slug in section.extra.template_picks %}{% set t = tdata.by_slug[slug] %}
+    <a class="card" href="{{ get_url(path='@/templates.md') }}#{{ t.slug }}"><h3>{{ t.name }}</h3><p>{{ t.about }}</p></a>
+    {% endfor %}
+  </div>
+  <a class="more" href="{{ get_url(path='@/templates.md') }}">See all {{ tdata.templates | length }} templates →</a>
 </div></section>
 
 <section class="band"><div class="wrap">

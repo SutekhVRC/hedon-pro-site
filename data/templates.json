@@ -1,0 +1,751 @@
+{
+  "groups": [
+    "SPS",
+    "Touch",
+    "You",
+    "VRChat",
+    "Shocker",
+    "Stream",
+    "SteamVR"
+  ],
+  "templates": [
+    {
+      "name": "Slow burn",
+      "group": "SPS",
+      "about": "Builds up slowly and dies away slowly, however fast they go.",
+      "slug": "slow-burn"
+    },
+    {
+      "name": "Edge and deny",
+      "group": "SPS",
+      "about": "Deep for 8 seconds and it all stops. It comes back once they've left you alone for 4.",
+      "slug": "edge-and-deny"
+    },
+    {
+      "name": "Earn it",
+      "group": "SPS",
+      "about": "Every stroke teases a bit more. The 20th is 8 seconds at full. A 30 second break starts the count over.",
+      "slug": "earn-it"
+    },
+    {
+      "name": "Aftershocks",
+      "group": "SPS",
+      "about": "After 5 seconds or more, three fading pulses once they stop.",
+      "slug": "aftershocks"
+    },
+    {
+      "name": "Ping-pong",
+      "group": "SPS",
+      "about": "Two motors take turns while you're touched.",
+      "slug": "ping-pong"
+    },
+    {
+      "name": "Headpats",
+      "group": "Touch",
+      "about": "A slow purr while you're being patted.",
+      "slug": "headpats"
+    },
+    {
+      "name": "Roulette",
+      "group": "Touch",
+      "about": "Each touch is a small buzz, or, one time in five, 5 seconds at full.",
+      "slug": "roulette"
+    },
+    {
+      "name": "One more touch",
+      "group": "Touch",
+      "about": "Each touch is stronger than the last, up to full on the fourth. Then it starts over.",
+      "slug": "one-more-touch"
+    },
+    {
+      "name": "On a leash",
+      "group": "Touch",
+      "about": "A low hum while your leash is held, and more the harder it's pulled.",
+      "slug": "leash"
+    },
+    {
+      "name": "Tail tease",
+      "group": "Touch",
+      "about": "Follows how much your tail is moved while someone holds it.",
+      "slug": "tail-tease"
+    },
+    {
+      "name": "Hold still",
+      "group": "You",
+      "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
+      "slug": "hold-still"
+    },
+    {
+      "name": "On your knees",
+      "group": "You",
+      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+      "slug": "on-your-knees"
+    },
+    {
+      "name": "Hush",
+      "group": "You",
+      "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
+      "slug": "hush"
+    },
+    {
+      "name": "Loud mouth",
+      "group": "You",
+      "about": "The louder you are, the stronger it gets.",
+      "slug": "loud-mouth"
+    },
+    {
+      "name": "Gagged",
+      "group": "You",
+      "about": "A heartbeat while your mic is muted.",
+      "slug": "gagged"
+    },
+    {
+      "name": "Chased",
+      "group": "You",
+      "about": "The faster you run, the stronger it gets.",
+      "slug": "chased"
+    },
+    {
+      "name": "Loading tease",
+      "group": "VRChat",
+      "about": "Slow waves while a world loads.",
+      "slug": "loading-tease"
+    },
+    {
+      "name": "Watch your mouth",
+      "group": "Shocker",
+      "about": "Being loud is a warning beep, and every third time a vibration instead. No shocks.",
+      "slug": "watch-your-mouth"
+    },
+    {
+      "name": "Kneel in time",
+      "group": "Shocker",
+      "about": "A partner's touch starts three countdown beeps. Be on your knees 4.5 seconds after it, or else.",
+      "slug": "kneel-in-time"
+    },
+    {
+      "name": "Drop to your knees",
+      "group": "Shocker",
+      "about": "One press starts a 10 second countdown, beeping. Kneel before it ends and it stops.",
+      "slug": "drop-to-your-knees"
+    },
+    {
+      "name": "Kneel or else",
+      "group": "Shocker",
+      "about": "Drop to your knees for those who refuse: after the countdown it acts every 7 seconds, stronger and longer each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+      "slug": "kneel-or-else"
+    },
+    {
+      "name": "Stay down",
+      "group": "Shocker",
+      "about": "Kneel for 3 seconds and you're to stay there. Standing up is a warning beep; get back down within 5 seconds.",
+      "slug": "stay-down"
+    },
+    {
+      "name": "Freeze",
+      "group": "Shocker",
+      "about": "While a toggle is on, don't walk. It beeps as it comes on, and you have 2 seconds to stop.",
+      "slug": "freeze"
+    },
+    {
+      "name": "Silenced",
+      "group": "Shocker",
+      "about": "While a gag or other toggle is on, don't talk. It beeps as it comes on, and you have 2 seconds to finish.",
+      "slug": "silenced"
+    },
+    {
+      "name": "Keep begging",
+      "group": "Shocker",
+      "about": "Keep making noise. 10 seconds of silence is a warning beep, and 15 is too long.",
+      "slug": "keep-begging"
+    },
+    {
+      "name": "Edge breaker",
+      "group": "Shocker",
+      "about": "Edge and deny with teeth: deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once they've left you alone for 4.",
+      "slug": "edge-breaker"
+    },
+    {
+      "name": "Pleasure and pain",
+      "group": "Shocker",
+      "about": "Your toy follows every stroke, and each 15th sets off the shocker.",
+      "slug": "pleasure-and-pain"
+    },
+    {
+      "name": "Four strikes",
+      "group": "Shocker",
+      "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
+      "slug": "four-strikes"
+    },
+    {
+      "name": "Arousal meter",
+      "group": "Stream",
+      "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
+      "slug": "arousal-meter"
+    },
+    {
+      "name": "Denied",
+      "group": "Stream",
+      "about": "Edge and deny for your viewers: an Edge bar fills while they're deep. At 8 seconds 'Denied!' pops up and your toy stops, until they've left you alone for 4.",
+      "slug": "denied"
+    },
+    {
+      "name": "Good pet",
+      "group": "Stream",
+      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet! Reward time' with 5 seconds at full.",
+      "slug": "good-pet"
+    },
+    {
+      "name": "Composure",
+      "group": "Stream",
+      "about": "Hold still to fill your Composure bar, and you're rewarded once it's full. Move and 'Composure broken!' pops up.",
+      "slug": "composure"
+    },
+    {
+      "name": "Beg for it",
+      "group": "Stream",
+      "about": "Keep begging to fill the Begging bar, teased a little as it rises. Fill it and 'Begged well enough' pops up with 6 seconds at full.",
+      "slug": "beg-for-it"
+    },
+    {
+      "name": "Three strikes",
+      "group": "Stream",
+      "about": "Being loud is a strike: the Strikes bar fills with a warning beep, and the third pops up 'Strike three!' with a vibration. No shocks.",
+      "slug": "three-strikes"
+    },
+    {
+      "name": "Hands behind your head",
+      "group": "SteamVR",
+      "about": "Lace your hands behind your head and hold it for 2 seconds to be rewarded. Dropping them stops it.",
+      "slug": "hands-behind-your-head"
+    },
+    {
+      "name": "Bow down",
+      "group": "SteamVR",
+      "about": "On your knees, bow your head and hold it for 2 seconds to be rewarded. Raising your head or getting up stops it.",
+      "slug": "bow-down"
+    },
+    {
+      "name": "Thrust",
+      "group": "SteamVR",
+      "about": "Your toy follows how hard you thrust your hips, and every 30th thrust is 5 seconds at full. Needs a hip tracker.",
+      "slug": "thrust"
+    },
+    {
+      "name": "Bound hands",
+      "group": "SteamVR",
+      "about": "Keep your hands together, as if they're tied. Pulling them apart is a warning beep, and after 1.5 seconds a vibration, again every 5 seconds until they're back. No shocks.",
+      "slug": "bound-hands"
+    },
+    {
+      "name": "No touching",
+      "group": "SteamVR",
+      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, and after a second a vibration, again every 4 seconds. Needs a hip tracker. No shocks.",
+      "slug": "no-touching"
+    },
+    {
+      "name": "Stay put",
+      "group": "SteamVR",
+      "about": "Set your spot and stay there. Wandering more than half a metre is a warning beep, and after 2 seconds a vibration, again every 5 seconds until you're back. No shocks.",
+      "slug": "stay-put"
+    }
+  ],
+  "by_group": {
+    "SPS": [
+      {
+        "name": "Slow burn",
+        "group": "SPS",
+        "about": "Builds up slowly and dies away slowly, however fast they go.",
+        "slug": "slow-burn"
+      },
+      {
+        "name": "Edge and deny",
+        "group": "SPS",
+        "about": "Deep for 8 seconds and it all stops. It comes back once they've left you alone for 4.",
+        "slug": "edge-and-deny"
+      },
+      {
+        "name": "Earn it",
+        "group": "SPS",
+        "about": "Every stroke teases a bit more. The 20th is 8 seconds at full. A 30 second break starts the count over.",
+        "slug": "earn-it"
+      },
+      {
+        "name": "Aftershocks",
+        "group": "SPS",
+        "about": "After 5 seconds or more, three fading pulses once they stop.",
+        "slug": "aftershocks"
+      },
+      {
+        "name": "Ping-pong",
+        "group": "SPS",
+        "about": "Two motors take turns while you're touched.",
+        "slug": "ping-pong"
+      }
+    ],
+    "Touch": [
+      {
+        "name": "Headpats",
+        "group": "Touch",
+        "about": "A slow purr while you're being patted.",
+        "slug": "headpats"
+      },
+      {
+        "name": "Roulette",
+        "group": "Touch",
+        "about": "Each touch is a small buzz, or, one time in five, 5 seconds at full.",
+        "slug": "roulette"
+      },
+      {
+        "name": "One more touch",
+        "group": "Touch",
+        "about": "Each touch is stronger than the last, up to full on the fourth. Then it starts over.",
+        "slug": "one-more-touch"
+      },
+      {
+        "name": "On a leash",
+        "group": "Touch",
+        "about": "A low hum while your leash is held, and more the harder it's pulled.",
+        "slug": "leash"
+      },
+      {
+        "name": "Tail tease",
+        "group": "Touch",
+        "about": "Follows how much your tail is moved while someone holds it.",
+        "slug": "tail-tease"
+      }
+    ],
+    "You": [
+      {
+        "name": "Hold still",
+        "group": "You",
+        "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
+        "slug": "hold-still"
+      },
+      {
+        "name": "On your knees",
+        "group": "You",
+        "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+        "slug": "on-your-knees"
+      },
+      {
+        "name": "Hush",
+        "group": "You",
+        "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
+        "slug": "hush"
+      },
+      {
+        "name": "Loud mouth",
+        "group": "You",
+        "about": "The louder you are, the stronger it gets.",
+        "slug": "loud-mouth"
+      },
+      {
+        "name": "Gagged",
+        "group": "You",
+        "about": "A heartbeat while your mic is muted.",
+        "slug": "gagged"
+      },
+      {
+        "name": "Chased",
+        "group": "You",
+        "about": "The faster you run, the stronger it gets.",
+        "slug": "chased"
+      }
+    ],
+    "VRChat": [
+      {
+        "name": "Loading tease",
+        "group": "VRChat",
+        "about": "Slow waves while a world loads.",
+        "slug": "loading-tease"
+      }
+    ],
+    "Shocker": [
+      {
+        "name": "Watch your mouth",
+        "group": "Shocker",
+        "about": "Being loud is a warning beep, and every third time a vibration instead. No shocks.",
+        "slug": "watch-your-mouth"
+      },
+      {
+        "name": "Kneel in time",
+        "group": "Shocker",
+        "about": "A partner's touch starts three countdown beeps. Be on your knees 4.5 seconds after it, or else.",
+        "slug": "kneel-in-time"
+      },
+      {
+        "name": "Drop to your knees",
+        "group": "Shocker",
+        "about": "One press starts a 10 second countdown, beeping. Kneel before it ends and it stops.",
+        "slug": "drop-to-your-knees"
+      },
+      {
+        "name": "Kneel or else",
+        "group": "Shocker",
+        "about": "Drop to your knees for those who refuse: after the countdown it acts every 7 seconds, stronger and longer each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+        "slug": "kneel-or-else"
+      },
+      {
+        "name": "Stay down",
+        "group": "Shocker",
+        "about": "Kneel for 3 seconds and you're to stay there. Standing up is a warning beep; get back down within 5 seconds.",
+        "slug": "stay-down"
+      },
+      {
+        "name": "Freeze",
+        "group": "Shocker",
+        "about": "While a toggle is on, don't walk. It beeps as it comes on, and you have 2 seconds to stop.",
+        "slug": "freeze"
+      },
+      {
+        "name": "Silenced",
+        "group": "Shocker",
+        "about": "While a gag or other toggle is on, don't talk. It beeps as it comes on, and you have 2 seconds to finish.",
+        "slug": "silenced"
+      },
+      {
+        "name": "Keep begging",
+        "group": "Shocker",
+        "about": "Keep making noise. 10 seconds of silence is a warning beep, and 15 is too long.",
+        "slug": "keep-begging"
+      },
+      {
+        "name": "Edge breaker",
+        "group": "Shocker",
+        "about": "Edge and deny with teeth: deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once they've left you alone for 4.",
+        "slug": "edge-breaker"
+      },
+      {
+        "name": "Pleasure and pain",
+        "group": "Shocker",
+        "about": "Your toy follows every stroke, and each 15th sets off the shocker.",
+        "slug": "pleasure-and-pain"
+      },
+      {
+        "name": "Four strikes",
+        "group": "Shocker",
+        "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
+        "slug": "four-strikes"
+      }
+    ],
+    "Stream": [
+      {
+        "name": "Arousal meter",
+        "group": "Stream",
+        "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
+        "slug": "arousal-meter"
+      },
+      {
+        "name": "Denied",
+        "group": "Stream",
+        "about": "Edge and deny for your viewers: an Edge bar fills while they're deep. At 8 seconds 'Denied!' pops up and your toy stops, until they've left you alone for 4.",
+        "slug": "denied"
+      },
+      {
+        "name": "Good pet",
+        "group": "Stream",
+        "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet! Reward time' with 5 seconds at full.",
+        "slug": "good-pet"
+      },
+      {
+        "name": "Composure",
+        "group": "Stream",
+        "about": "Hold still to fill your Composure bar, and you're rewarded once it's full. Move and 'Composure broken!' pops up.",
+        "slug": "composure"
+      },
+      {
+        "name": "Beg for it",
+        "group": "Stream",
+        "about": "Keep begging to fill the Begging bar, teased a little as it rises. Fill it and 'Begged well enough' pops up with 6 seconds at full.",
+        "slug": "beg-for-it"
+      },
+      {
+        "name": "Three strikes",
+        "group": "Stream",
+        "about": "Being loud is a strike: the Strikes bar fills with a warning beep, and the third pops up 'Strike three!' with a vibration. No shocks.",
+        "slug": "three-strikes"
+      }
+    ],
+    "SteamVR": [
+      {
+        "name": "Hands behind your head",
+        "group": "SteamVR",
+        "about": "Lace your hands behind your head and hold it for 2 seconds to be rewarded. Dropping them stops it.",
+        "slug": "hands-behind-your-head"
+      },
+      {
+        "name": "Bow down",
+        "group": "SteamVR",
+        "about": "On your knees, bow your head and hold it for 2 seconds to be rewarded. Raising your head or getting up stops it.",
+        "slug": "bow-down"
+      },
+      {
+        "name": "Thrust",
+        "group": "SteamVR",
+        "about": "Your toy follows how hard you thrust your hips, and every 30th thrust is 5 seconds at full. Needs a hip tracker.",
+        "slug": "thrust"
+      },
+      {
+        "name": "Bound hands",
+        "group": "SteamVR",
+        "about": "Keep your hands together, as if they're tied. Pulling them apart is a warning beep, and after 1.5 seconds a vibration, again every 5 seconds until they're back. No shocks.",
+        "slug": "bound-hands"
+      },
+      {
+        "name": "No touching",
+        "group": "SteamVR",
+        "about": "Keep your hands away from your hips. A hand coming close is a warning beep, and after a second a vibration, again every 4 seconds. Needs a hip tracker. No shocks.",
+        "slug": "no-touching"
+      },
+      {
+        "name": "Stay put",
+        "group": "SteamVR",
+        "about": "Set your spot and stay there. Wandering more than half a metre is a warning beep, and after 2 seconds a vibration, again every 5 seconds until you're back. No shocks.",
+        "slug": "stay-put"
+      }
+    ]
+  },
+  "by_slug": {
+    "slow-burn": {
+      "name": "Slow burn",
+      "group": "SPS",
+      "about": "Builds up slowly and dies away slowly, however fast they go.",
+      "slug": "slow-burn"
+    },
+    "edge-and-deny": {
+      "name": "Edge and deny",
+      "group": "SPS",
+      "about": "Deep for 8 seconds and it all stops. It comes back once they've left you alone for 4.",
+      "slug": "edge-and-deny"
+    },
+    "earn-it": {
+      "name": "Earn it",
+      "group": "SPS",
+      "about": "Every stroke teases a bit more. The 20th is 8 seconds at full. A 30 second break starts the count over.",
+      "slug": "earn-it"
+    },
+    "aftershocks": {
+      "name": "Aftershocks",
+      "group": "SPS",
+      "about": "After 5 seconds or more, three fading pulses once they stop.",
+      "slug": "aftershocks"
+    },
+    "ping-pong": {
+      "name": "Ping-pong",
+      "group": "SPS",
+      "about": "Two motors take turns while you're touched.",
+      "slug": "ping-pong"
+    },
+    "headpats": {
+      "name": "Headpats",
+      "group": "Touch",
+      "about": "A slow purr while you're being patted.",
+      "slug": "headpats"
+    },
+    "roulette": {
+      "name": "Roulette",
+      "group": "Touch",
+      "about": "Each touch is a small buzz, or, one time in five, 5 seconds at full.",
+      "slug": "roulette"
+    },
+    "one-more-touch": {
+      "name": "One more touch",
+      "group": "Touch",
+      "about": "Each touch is stronger than the last, up to full on the fourth. Then it starts over.",
+      "slug": "one-more-touch"
+    },
+    "leash": {
+      "name": "On a leash",
+      "group": "Touch",
+      "about": "A low hum while your leash is held, and more the harder it's pulled.",
+      "slug": "leash"
+    },
+    "tail-tease": {
+      "name": "Tail tease",
+      "group": "Touch",
+      "about": "Follows how much your tail is moved while someone holds it.",
+      "slug": "tail-tease"
+    },
+    "hold-still": {
+      "name": "Hold still",
+      "group": "You",
+      "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
+      "slug": "hold-still"
+    },
+    "on-your-knees": {
+      "name": "On your knees",
+      "group": "You",
+      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+      "slug": "on-your-knees"
+    },
+    "hush": {
+      "name": "Hush",
+      "group": "You",
+      "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
+      "slug": "hush"
+    },
+    "loud-mouth": {
+      "name": "Loud mouth",
+      "group": "You",
+      "about": "The louder you are, the stronger it gets.",
+      "slug": "loud-mouth"
+    },
+    "gagged": {
+      "name": "Gagged",
+      "group": "You",
+      "about": "A heartbeat while your mic is muted.",
+      "slug": "gagged"
+    },
+    "chased": {
+      "name": "Chased",
+      "group": "You",
+      "about": "The faster you run, the stronger it gets.",
+      "slug": "chased"
+    },
+    "loading-tease": {
+      "name": "Loading tease",
+      "group": "VRChat",
+      "about": "Slow waves while a world loads.",
+      "slug": "loading-tease"
+    },
+    "watch-your-mouth": {
+      "name": "Watch your mouth",
+      "group": "Shocker",
+      "about": "Being loud is a warning beep, and every third time a vibration instead. No shocks.",
+      "slug": "watch-your-mouth"
+    },
+    "kneel-in-time": {
+      "name": "Kneel in time",
+      "group": "Shocker",
+      "about": "A partner's touch starts three countdown beeps. Be on your knees 4.5 seconds after it, or else.",
+      "slug": "kneel-in-time"
+    },
+    "drop-to-your-knees": {
+      "name": "Drop to your knees",
+      "group": "Shocker",
+      "about": "One press starts a 10 second countdown, beeping. Kneel before it ends and it stops.",
+      "slug": "drop-to-your-knees"
+    },
+    "kneel-or-else": {
+      "name": "Kneel or else",
+      "group": "Shocker",
+      "about": "Drop to your knees for those who refuse: after the countdown it acts every 7 seconds, stronger and longer each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+      "slug": "kneel-or-else"
+    },
+    "stay-down": {
+      "name": "Stay down",
+      "group": "Shocker",
+      "about": "Kneel for 3 seconds and you're to stay there. Standing up is a warning beep; get back down within 5 seconds.",
+      "slug": "stay-down"
+    },
+    "freeze": {
+      "name": "Freeze",
+      "group": "Shocker",
+      "about": "While a toggle is on, don't walk. It beeps as it comes on, and you have 2 seconds to stop.",
+      "slug": "freeze"
+    },
+    "silenced": {
+      "name": "Silenced",
+      "group": "Shocker",
+      "about": "While a gag or other toggle is on, don't talk. It beeps as it comes on, and you have 2 seconds to finish.",
+      "slug": "silenced"
+    },
+    "keep-begging": {
+      "name": "Keep begging",
+      "group": "Shocker",
+      "about": "Keep making noise. 10 seconds of silence is a warning beep, and 15 is too long.",
+      "slug": "keep-begging"
+    },
+    "edge-breaker": {
+      "name": "Edge breaker",
+      "group": "Shocker",
+      "about": "Edge and deny with teeth: deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once they've left you alone for 4.",
+      "slug": "edge-breaker"
+    },
+    "pleasure-and-pain": {
+      "name": "Pleasure and pain",
+      "group": "Shocker",
+      "about": "Your toy follows every stroke, and each 15th sets off the shocker.",
+      "slug": "pleasure-and-pain"
+    },
+    "four-strikes": {
+      "name": "Four strikes",
+      "group": "Shocker",
+      "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
+      "slug": "four-strikes"
+    },
+    "arousal-meter": {
+      "name": "Arousal meter",
+      "group": "Stream",
+      "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
+      "slug": "arousal-meter"
+    },
+    "denied": {
+      "name": "Denied",
+      "group": "Stream",
+      "about": "Edge and deny for your viewers: an Edge bar fills while they're deep. At 8 seconds 'Denied!' pops up and your toy stops, until they've left you alone for 4.",
+      "slug": "denied"
+    },
+    "good-pet": {
+      "name": "Good pet",
+      "group": "Stream",
+      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet! Reward time' with 5 seconds at full.",
+      "slug": "good-pet"
+    },
+    "composure": {
+      "name": "Composure",
+      "group": "Stream",
+      "about": "Hold still to fill your Composure bar, and you're rewarded once it's full. Move and 'Composure broken!' pops up.",
+      "slug": "composure"
+    },
+    "beg-for-it": {
+      "name": "Beg for it",
+      "group": "Stream",
+      "about": "Keep begging to fill the Begging bar, teased a little as it rises. Fill it and 'Begged well enough' pops up with 6 seconds at full.",
+      "slug": "beg-for-it"
+    },
+    "three-strikes": {
+      "name": "Three strikes",
+      "group": "Stream",
+      "about": "Being loud is a strike: the Strikes bar fills with a warning beep, and the third pops up 'Strike three!' with a vibration. No shocks.",
+      "slug": "three-strikes"
+    },
+    "hands-behind-your-head": {
+      "name": "Hands behind your head",
+      "group": "SteamVR",
+      "about": "Lace your hands behind your head and hold it for 2 seconds to be rewarded. Dropping them stops it.",
+      "slug": "hands-behind-your-head"
+    },
+    "bow-down": {
+      "name": "Bow down",
+      "group": "SteamVR",
+      "about": "On your knees, bow your head and hold it for 2 seconds to be rewarded. Raising your head or getting up stops it.",
+      "slug": "bow-down"
+    },
+    "thrust": {
+      "name": "Thrust",
+      "group": "SteamVR",
+      "about": "Your toy follows how hard you thrust your hips, and every 30th thrust is 5 seconds at full. Needs a hip tracker.",
+      "slug": "thrust"
+    },
+    "bound-hands": {
+      "name": "Bound hands",
+      "group": "SteamVR",
+      "about": "Keep your hands together, as if they're tied. Pulling them apart is a warning beep, and after 1.5 seconds a vibration, again every 5 seconds until they're back. No shocks.",
+      "slug": "bound-hands"
+    },
+    "no-touching": {
+      "name": "No touching",
+      "group": "SteamVR",
+      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, and after a second a vibration, again every 4 seconds. Needs a hip tracker. No shocks.",
+      "slug": "no-touching"
+    },
+    "stay-put": {
+      "name": "Stay put",
+      "group": "SteamVR",
+      "about": "Set your spot and stay there. Wandering more than half a metre is a warning beep, and after 2 seconds a vibration, again every 5 seconds until you're back. No shocks.",
+      "slug": "stay-put"
+    }
+  }
+}
