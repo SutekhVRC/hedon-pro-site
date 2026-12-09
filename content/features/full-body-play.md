@@ -1,6 +1,6 @@
 +++
 title = "Full-body play"
-description = "Your headset and trackers as inputs, and a panel on your wrist to stop, arm and switch things without leaving VR."
+description = "SteamVR tracking data as inputs, and a panel on your wrist to stop, arm and switch things without leaving VR."
 weight = 2
 aliases = ["/features/in-vr/"]
 [extra]
@@ -24,13 +24,13 @@ intensity, look for toys, arm shockers and switch graphs, without taking
 the headset off. It wakes when you look at it, fades when you don't, and
 can shrink to a small tab. Grab it to put it anywhere.
 
-## Your body as an input
+## SteamVR tracking data as inputs
 
 Graphs can read what SteamVR tracks:
 
 - **Your headset:** worn or not, how high your head is (kneeling, lying
   down), how far you bow.
-- **Your hands and trackers:** where they are, from your body (behind your
+- **Your hands and trackers:** where they are relative to you (behind your
   back, behind your head) or in the room (staying in one spot), how far
   apart, how fast they move. Trackers go by the role you give them in
   SteamVR: hips, feet, knees, chest, elbows.

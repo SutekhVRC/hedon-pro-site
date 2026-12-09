@@ -15,7 +15,7 @@ soon = true
 +++
 
 A graph is a system of logical node elements that you can wire together for complex interactions. On the left, what Hedon listens
-to: a touch, your voice, your body movements, etc. On the right, what it drives: a toy, a
+to: a touch, your voice, how you move (from VRChat or SteamVR tracking data), etc. On the right, what it drives: a toy, a
 shocker, your avatar. In between, boxes that decide when, how strong and
 for how long. Each toy's own settings are already a small graph; Pro lets
 you make your own, or start from a template.
@@ -23,7 +23,7 @@ you make your own, or start from a template.
 ## Templates
 
 Pick one, choose what starts it (an avatar parameter, a PhysBone, SPS or
-TPS, your voice, your body movement or pose) and what it drives (a toy, a shocker), and it
+TPS, your voice, how you move or stand, from VRChat or SteamVR tracking data) and what it drives (a toy, a shocker), and it
 runs. The rest is tucked into one box with a few knobs: how long, how
 strong, how often.
 

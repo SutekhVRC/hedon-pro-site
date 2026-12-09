@@ -12,7 +12,7 @@ Pro does, the guide, and the changelog.
 ## Want it?
 
 Pro isn't out yet. **[Join the Discord](https://discord.gg/C8ACSGSyfq)** to
-follow along, try test builds, and hear first when it's ready.
+follow along and hear first when it's ready.
 
 ## What's in it
 
@@ -40,7 +40,7 @@ themes. Pro replaces it without losing your settings.
 
 ## Help and community
 
-- [Discord](https://discord.gg/C8ACSGSyfq): questions, help, test builds
+- [Discord](https://discord.gg/C8ACSGSyfq): questions, help, news
 - [VRChat group](https://vrc.group/VIBE.9503)
 - Found a bug in the free app? [Open an issue](https://github.com/SutekhVRC/Hedon/issues),
   and attach your log file (**Settings > Troubleshooting > Logs**).
