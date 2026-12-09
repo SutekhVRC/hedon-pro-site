@@ -7,7 +7,7 @@ headline = "Level up your interactions."
 image = "images/templates.png"
 image_alt = "Hedon Pro's templates: a template set up without seeing its graph"
 discord_hint = "The first builds go to testers there."
-badges = ["Runs on your PC only", "No account", "Windows and Linux"]
+badges = ["PC only", "No account", "Privacy First", "Windows and Linux"]
 free_text = "Hedon itself (formerly VibeCheck) is open source and stays free. Pro is the same app with more in it, and replaces it without losing your settings."
 free = [
   "Your toys from your avatar: contacts, SPS and TPS",
@@ -17,9 +17,15 @@ free = [
 ]
 pro = [
   "Everything in Hedon",
-  "Graphs, templates and patterns",
-  "Shockers, the wrist panel and your body in VR, the stream overlay",
-  "Avatar profiles, OSC outputs, setup help",
+  "Graphs and templates",
+  "Patterns",
+  "Shockers: PiShock and OpenShock",
+  "Your headset and trackers as inputs",
+  "A panel on your wrist in VR",
+  "A stream overlay",
+  "Avatar profiles",
+  "OSC outputs",
+  "Setup help",
 ]
 get_text = "Hedon Pro isn't out yet. Join the Discord to follow along, try test builds and hear first when it's ready."
 also = [
