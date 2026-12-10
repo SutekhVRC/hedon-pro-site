@@ -2,7 +2,7 @@
   "groups": [
     "SPS",
     "Touch",
-    "You",
+    "Voice and movement",
     "VRChat",
     "Shocker",
     "Stream",
@@ -71,37 +71,37 @@
     },
     {
       "name": "Hold still",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
       "slug": "hold-still"
     },
     {
       "name": "On your knees",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
       "slug": "on-your-knees"
     },
     {
       "name": "Hush",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
       "slug": "hush"
     },
     {
       "name": "Loud mouth",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "The louder you are, the stronger it gets.",
       "slug": "loud-mouth"
     },
     {
       "name": "Gagged",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "A heartbeat while your mic is muted.",
       "slug": "gagged"
     },
     {
       "name": "Chased",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "The faster you run, the stronger it gets.",
       "slug": "chased"
     },
@@ -315,40 +315,40 @@
         "slug": "tail-tease"
       }
     ],
-    "You": [
+    "Voice and movement": [
       {
         "name": "Hold still",
-        "group": "You",
+        "group": "Voice and movement",
         "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
         "slug": "hold-still"
       },
       {
         "name": "On your knees",
-        "group": "You",
+        "group": "Voice and movement",
         "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
         "slug": "on-your-knees"
       },
       {
         "name": "Hush",
-        "group": "You",
+        "group": "Voice and movement",
         "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
         "slug": "hush"
       },
       {
         "name": "Loud mouth",
-        "group": "You",
+        "group": "Voice and movement",
         "about": "The louder you are, the stronger it gets.",
         "slug": "loud-mouth"
       },
       {
         "name": "Gagged",
-        "group": "You",
+        "group": "Voice and movement",
         "about": "A heartbeat while your mic is muted.",
         "slug": "gagged"
       },
       {
         "name": "Chased",
-        "group": "You",
+        "group": "Voice and movement",
         "about": "The faster you run, the stronger it gets.",
         "slug": "chased"
       }
@@ -569,37 +569,37 @@
     },
     "hold-still": {
       "name": "Hold still",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
       "slug": "hold-still"
     },
     "on-your-knees": {
       "name": "On your knees",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
       "slug": "on-your-knees"
     },
     "hush": {
       "name": "Hush",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
       "slug": "hush"
     },
     "loud-mouth": {
       "name": "Loud mouth",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "The louder you are, the stronger it gets.",
       "slug": "loud-mouth"
     },
     "gagged": {
       "name": "Gagged",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "A heartbeat while your mic is muted.",
       "slug": "gagged"
     },
     "chased": {
       "name": "Chased",
-      "group": "You",
+      "group": "Voice and movement",
       "about": "The faster you run, the stronger it gets.",
       "slug": "chased"
     },
