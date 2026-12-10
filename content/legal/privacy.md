@@ -13,6 +13,9 @@ account, no analytics, no crash reports, no usage data.
 - It talks to VRChat, SteamVR, Intiface and your haptic devices and shockers on your
   own computer and over Bluetooth or USB.
 - The stream overlay is only reachable from your own computer.
+- Settings → About downloads the supporters and testers list from this website. Like
+  any visit to the site, GitHub may log your IP address (see *This website*
+  below); nothing else is sent.
 
 If you send us a log to get help, it's only used to help you.
 
