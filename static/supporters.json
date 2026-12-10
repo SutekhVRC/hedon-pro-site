@@ -1,0 +1,8 @@
+{
+  "tiers": [
+    { "name": "Hedonistic", "supporters": [] },
+    { "name": "Pizza Delivery Bean", "supporters": [] },
+    { "name": "Hedon Lover", "supporters": [] }
+  ],
+  "testers": ["Tini"]
+}
