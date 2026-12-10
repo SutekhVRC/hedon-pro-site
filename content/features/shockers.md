@@ -12,6 +12,10 @@ points = [
   "One press stops everything",
 ]
 soon = true
+# For the front page: a short title, one line and a few tags
+short = "PiShock and OpenShock"
+line = "Over USB. Nothing over the internet."
+tags = ["Limits only you change", "Armed every start", "One-press stop"]
 +++
 
 Hedon talks to a shocker hub plugged into your computer with a USB

@@ -34,7 +34,7 @@ the toy's settings while you use the graph. The graph still drives it.
 | SPS, Arousal meter, Denied | Nothing, if your avatar has SPS. For TPS, change it in the **SPS / TPS** box, where you can also filter which zones count |
 | Headpats, Roulette, One more touch, Good pet | Pick a parameter in the **Avatar parameter** box, e.g. a contact on your head. It has to be on your avatar |
 | On a leash, Tail tease | Pick the PhysBone in the **PhysBone** box. Your avatar has to send its parameters |
-| You, Composure, Beg for it | Nothing: every avatar has these |
+| Voice and movement, Composure, Beg for it | Nothing: every avatar has these |
 | Loading tease | Nothing, but it reads VRChat's log, so VRChat's logging has to be on |
 | Shocker, Three strikes | Pick your shocker in every **Shocker action** box, check the strength, and arm it |
 | Kneel in time, Four strikes | Also a parameter, as for Headpats |
@@ -105,7 +105,7 @@ harder sooner).
 holds it. Holding it still lets it wind down.
 *Change:* Rate's **Sensitivity** and **Wind-down**.
 
-### You
+### Voice and movement
 
 **Hold still.** Stay in place for 3 seconds and slow waves start. They stop
 as soon as you walk. Moving your head and hands is fine.
@@ -316,7 +316,7 @@ and **Length**.
 
 ## Sharing
 
-A template you've changed is an ordinary graph: **Share** copies it or saves
-it to a file, and **Import graph** adds one. The shared file names your toy
-and your parameters, so whoever imports it picks their own. Imported graphs
-come in switched off.
+A template you've changed is an ordinary graph: **Export** copies it, saves
+it to a file or keeps it in My templates, and **Import graph** adds one. The
+shared file names your toy and your parameters, so whoever imports it picks
+their own. Imported graphs come in switched off.

@@ -1,112 +1,206 @@
 {% extends "base.html" %}
+{#
+  The front page as a graph: a dot-grid canvas, sections as nodes like the
+  app's. It shows rather than tells: pick what Hedon hears and see what it
+  can drive, watch a template run, tick what each version connects. The
+  data is in content/_index.md; the script at the end only adds the
+  clicking, the wires and the motion (without it, the first input shows).
+#}
 {% block content %}
 {% set features = get_section(path="features/_index.md") %}
-<div class="wrap">
-  <section class="hero">
-    <div>
-      <div class="soon"><span class="pulse"></span>Coming soon</div>
-      <h1>{{ section.extra.headline }}</h1>
-      <p class="lead">{{ section.description }}</p>
-      <div class="buttons">
-        <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
-        <a class="button quiet" href="#features">See what it does ↓</a>
-      </div>
-      <p class="hint">{{ section.extra.discord_hint }}</p>
-      <div class="badges">{% for b in section.extra.badges %}<span>{{ b }}</span>{% endfor %}</div>
-    </div>
-    <img class="shot" src="{{ get_url(path=section.extra.image) }}" alt="{{ section.extra.image_alt }}">
-  </section>
-
-  <section class="chains" aria-label="What a graph can do">
-    {% for c in section.extra.chains %}
-    <div class="chain" style="--i: {{ loop.index0 }}">
-      <ol>{% for step in c.steps %}<li>{{ step }}</li>{% endfor %}</ol>
-      <span class="from">Template: {{ c.template }}</span>
-    </div>
-    {% endfor %}
-  </section>
-</div>
-
-<section class="band" id="connects"><div class="wrap">
-  <h2>Everything connects</h2>
-  <p class="sub">Anything Hedon hears can drive anything it controls. A graph decides when, how strong and for how long.</p>
-  {% set ins = section.extra.connects_in %}{% set outs = section.extra.connects_out %}
-  {% set row_in = 340 / (ins | length) %}{% set row_out = 340 / (outs | length) %}
-  <svg class="connects" viewBox="0 0 1100 380" role="img" aria-label="Inputs on the left, your graph in the middle, what it drives on the right">
-    {% for i in ins %}{% set y = 20 + row_in * loop.index0 + row_in / 2 %}
-    <path class="wire" style="--d: {{ loop.index0 * 0.25 }}s" d="M260 {{ y }} C340 {{ y }} 340 190 420 190"/>
-    <rect class="node" x="0" y="{{ y - 24 }}" width="260" height="48" rx="12"/>
-    <circle class="port" cx="260" cy="{{ y }}" r="5"/>
-    <text x="22" y="{{ y + 6 }}">{{ i }}</text>
-    {% endfor %}
-    {% for o in outs %}{% set y = 20 + row_out * loop.index0 + row_out / 2 %}
-    <path class="wire out" style="--d: {{ loop.index0 * 0.25 + 0.6 }}s" d="M680 190 C760 190 760 {{ y }} 840 {{ y }}"/>
-    <rect class="node out" x="840" y="{{ y - 26 }}" width="260" height="52" rx="12"/>
-    <circle class="port" cx="840" cy="{{ y }}" r="5"/>
-    <text x="864" y="{{ y + 6 }}">{{ o }}</text>
-    {% endfor %}
-    <rect class="graph" x="420" y="80" width="260" height="220" rx="18"/>
-    <circle class="port" cx="420" cy="190" r="6"/><circle class="port" cx="680" cy="190" r="6"/>
-    <text class="title" x="550" y="140" text-anchor="middle">Your graph</text>
-    <text class="small" x="550" y="182" text-anchor="middle">Timers · Counters · Chance</text>
-    <text class="small" x="550" y="210" text-anchor="middle">Logic · Patterns · Math</text>
-    <text class="small hint" x="550" y="256" text-anchor="middle">or one of 40 templates</text>
-  </svg>
-  <div class="connects-list">
-    <div><b>Hedon hears</b><ul>{% for i in ins %}<li>{{ i }}</li>{% endfor %}</ul></div>
-    <div><b>Your graph</b><ul><li>Timers, counters, chance</li><li>Logic, patterns, math</li><li>or one of 40 templates</li></ul></div>
-    <div><b>And drives</b><ul>{% for o in outs %}<li>{{ o }}</li>{% endfor %}</ul></div>
-  </div>
-</div></section>
-
-<section class="band" id="features"><div class="wrap">
-  <h2>What Pro adds</h2>
-  <p class="sub">{{ features.description }}</p>
-  <div class="features">
-    {% for page in features.pages %}
-    <div class="feature">
-  <div class="text">
-    <h3><span class="tile">{{ page.extra.icon | safe }}</span>{{ page.title }}</h3>
-    <p>{{ page.description }}</p>
-    {% if page.extra.points %}<ul class="points">{% for p in page.extra.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
-    <a class="more" href="{{ page.permalink }}">Read more →</a>
-  </div>
-  <img class="shot" src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}">
-</div>
-    {% endfor %}
-  </div>
-  <div class="label">Also in Pro</div>
-  <div class="also">
-    {% for item in section.extra.also %}<div><span class="tile">{{ item.icon | safe }}</span><b>{{ item.title }}</b><span>{{ item.text }}</span></div>{% endfor %}
-  </div>
-</div></section>
-
 {% set tdata = load_data(path="data/templates.json") %}
-<section class="band"><div class="wrap">
-  <h2>{{ tdata.templates | length }} templates, ready to play</h2>
-  <p class="sub">Pick one, choose what starts it and what it drives, and it runs. No wiring needed.</p>
-  <div class="cards">
-    {% for slug in section.extra.template_picks %}{% set t = tdata.by_slug[slug] %}
-    <a class="card" href="{{ get_url(path='@/templates.md') }}#{{ t.slug }}"><h3>{{ t.name }}</h3><p>{{ t.about }}</p></a>
-    {% endfor %}
-  </div>
-  <a class="more" href="{{ get_url(path='@/templates.md') }}">See all {{ tdata.templates | length }} templates →</a>
-</div></section>
+{% set tcount = tdata.templates | length %}
+{% set tpage = get_url(path='@/templates.md') %}
+<div class="canvas">
+<div class="wrap">
 
-<section class="band"><div class="wrap">
-  <h2>Free stays free</h2>
-  <p class="sub">{{ section.extra.free_text }}</p>
-  <div class="compare">
-    <div><h3>Hedon</h3><ul>{% for i in section.extra.free %}<li>{{ i }}</li>{% endfor %}</ul>
-      <a class="more" href="{{ config.extra.free_app }}">Get the free app →</a></div>
-    <div class="pro"><h3>Hedon Pro</h3><ul>{% for i in section.extra.pro %}<li>{{ i }}</li>{% endfor %}</ul></div>
-  </div>
-</div></section>
+  <section class="hero">
+    <div class="soon"><span class="pulse"></span>Coming soon</div>
+    <h1>{{ section.extra.headline }}</h1>
+    <p class="lead">{{ section.extra.lead }}</p>
+    <div class="buttons">
+      <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
+      <a class="button" href="{{ tpage }}">All {{ tcount }} templates</a>
+    </div>
 
-<section class="band get"><div class="wrap">
-  <div class="soon"><span class="pulse"></span>Coming soon</div>
-  <h2>Be there when it's out</h2>
-  <p class="sub">{{ section.extra.get_text }}</p>
-  <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
-</div></section>
+    <div class="bay" id="bay">
+      <svg class="wires" aria-hidden="true"></svg>
+      <div class="col ins" role="tablist" aria-label="What Hedon hears">
+        <div class="lbl">Hedon hears</div>
+        {% for h in section.extra.hears %}
+        <button class="chip{% if loop.first %} on{% endif %}" role="tab" aria-selected="{% if loop.first %}true{% else %}false{% endif %}" aria-controls="ex-{{ loop.index0 }}">
+          <svg viewBox="0 0 24 24">{{ h.icon | safe }}</svg>{{ h.name }}<span class="p"></span>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="node graph">
+        <div class="head"><i></i>Your graph · examples from templates</div>
+        <div class="body">
+          {% for h in section.extra.hears %}
+          <div class="exset" id="ex-{{ loop.index0 }}" role="tabpanel" data-drives="{% for e in h.examples %}{% for d in e.drives %}{{ d }} {% endfor %}{% endfor %}"{% if not loop.first %} hidden{% endif %}>
+            {% for e in h.examples %}
+            <div class="ex">
+              <div class="name">
+                {% if e.template %}{% set t = tdata.by_slug[e.template] %}<span>{{ t.name }}</span><a href="{{ tpage }}#{{ t.slug }}">Template →</a>
+                {% else %}<span>{{ e.name }}</span>{% endif %}
+              </div>
+              {% for s in e.steps %}{% if not loop.first %}<span class="ar">→</span>{% endif %}<span class="st {{ s[0] }}">{{ s[1] }}</span>{% endfor %}
+            </div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+          <div class="hint">One of {{ tcount }} templates, or build your own</div>
+        </div>
+      </div>
+      <div class="col outs">
+        <div class="lbl">And drives</div>
+        {% for d in section.extra.drives %}
+        <div class="chip" data-id="{{ d.id }}"><span class="p"></span><svg viewBox="0 0 24 24">{{ d.icon | safe }}</svg>{{ d.name }}</div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Watch one run</h2>
+    <p class="sub">A template is a few steps. Pick one, then choose what starts it and what it drives.</p>
+    <div class="node run" id="run">
+      <div class="pick" role="tablist" aria-label="Templates">
+        {% for r in section.extra.runs %}
+        <button class="{% if loop.first %}on{% endif %}" role="tab" aria-selected="{% if loop.first %}true{% else %}false{% endif %}">{{ tdata.by_slug[r.template].name }}</button>
+        {% endfor %}
+      </div>
+      {% for r in section.extra.runs %}
+      <div class="runrow"{% if not loop.first %} hidden{% endif %}>
+        {% for s in r.steps %}
+        <div class="stp" data-toy="{{ s.toy | default(value=0) }}" data-shock="{{ s.shock | default(value=0) }}" data-stream="{{ s.stream | default(value=0) }}"><b>{{ s.label }}</b><span>{{ s.text }}</span></div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      <div class="meters" aria-hidden="true">
+        <div class="meter">Toy <div class="bar"><i data-m="toy"></i></div></div>
+        <div class="meter">Shocker <div class="bar shock"><i data-m="shock"></i></div></div>
+        <div class="meter">Stream <div class="bar stream"><i data-m="stream"></i></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="blk" id="features">
+    <h2>What Pro adds</h2>
+    <p class="sub">{{ features.description }}</p>
+    <div class="feats">
+      {% for page in features.pages %}
+      <a class="node feat" href="{{ page.permalink }}">
+        <div class="head"><i></i>{{ page.title }}<span class="go">Read more →</span></div>
+        <div class="body">
+          <h3>{{ page.extra.short | default(value=page.title) }}</h3>
+          <p>{{ page.extra.line | default(value=page.description) }}</p>
+          {% if page.extra.tags %}<div class="tags">{% for t in page.extra.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
+        </div>
+        <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}" loading="lazy">
+      </a>
+      {% endfor %}
+    </div>
+    <div class="also">
+      {% for a in section.extra.also %}<div><b>{{ a.title }}</b><span>{{ a.text }}</span></div>{% endfor %}
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Free stays free</h2>
+    <p class="sub">{{ section.extra.free.text }}</p>
+    <table class="tick">
+      <thead><tr><th>What it connects</th><th class="c">Hedon</th><th class="c">Hedon Pro</th></tr></thead>
+      <tbody>
+        {% for c in section.extra.compare %}
+        <tr><td>{{ c.what }}</td>
+          <td class="c">{% if c.free %}<span class="y" aria-label="Yes"></span>{% else %}<span class="n" aria-label="No"></span>{% endif %}</td>
+          <td class="c"><span class="y" aria-label="Yes"></span></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a class="more" href="{{ config.extra.free_app }}">Get the free app →</a>
+  </section>
+
+  <section class="blk end">
+    <div class="node">
+      <div class="head"><i></i>Coming soon</div>
+      <div class="body">
+        <h2>Be there when it's out</h2>
+        <p class="sub">{{ section.extra.get_text }}</p>
+        <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+<div class="statusbar"><div class="wrap">
+  <span class="l"><i></i>Coming soon</span>
+  <span>{% for f in section.extra.facts %}{% if not loop.first %} · {% endif %}{{ f }}{% endfor %}</span>
+</div></div>
+</div>
+
+<script>
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // The bay: pick an input, its examples show and the outputs they drive light up
+  const bay = document.getElementById("bay");
+  const ins = [...bay.querySelectorAll(".ins .chip")];
+  const outs = [...bay.querySelectorAll(".outs .chip")];
+  const sets = [...bay.querySelectorAll(".exset")];
+  const graph = bay.querySelector(".graph");
+  const svg = bay.querySelector(".wires");
+  let cur = 0, cycle;
+  const wires = () => {
+    if (getComputedStyle(svg).display === "none") return;
+    const b = bay.getBoundingClientRect(), g = graph.getBoundingClientRect();
+    const gx1 = g.left - b.left, gx2 = g.right - b.left, gy = g.top - b.top + g.height / 2;
+    const mid = (r) => r.top - b.top + r.height / 2;
+    svg.innerHTML =
+      ins.map((c) => { const r = c.getBoundingClientRect(), x = r.right - b.left, y = mid(r);
+        return `<path class="wire${c.classList.contains("on") ? " on" : ""}" d="M${x} ${y} C${x + 40} ${y} ${gx1 - 40} ${gy} ${gx1} ${gy}"/>`; }).join("") +
+      outs.map((c) => { const r = c.getBoundingClientRect(), x = r.left - b.left, y = mid(r);
+        return `<path class="wire out${c.classList.contains("on") ? " on" : ""}" d="M${gx2} ${gy} C${gx2 + 40} ${gy} ${x - 40} ${y} ${x} ${y}"/>`; }).join("");
+  };
+  const show = (i) => {
+    cur = i;
+    ins.forEach((c, j) => { c.classList.toggle("on", j === i); c.setAttribute("aria-selected", j === i); });
+    sets.forEach((s, j) => (s.hidden = j !== i));
+    const used = sets[i].dataset.drives.split(" ");
+    outs.forEach((c) => c.classList.toggle("on", used.includes(c.dataset.id)));
+    const col = ins[0].parentElement;
+    if (col.scrollWidth > col.clientWidth) col.scrollTo({ left: ins[i].offsetLeft - 20, behavior: still ? "auto" : "smooth" });
+    wires();
+  };
+  ins.forEach((c, i) => c.addEventListener("click", () => { clearInterval(cycle); show(i); }));
+  addEventListener("resize", wires);
+  show(0);
+  // Goes round the inputs by itself until someone picks one
+  if (!still) cycle = setInterval(() => show((cur + 1) % ins.length), 5000);
+
+  // Watch one run: the steps light in turn and the meters follow
+  const run = document.getElementById("run");
+  const picks = [...run.querySelectorAll(".pick button")];
+  const rows = [...run.querySelectorAll(".runrow")];
+  const meters = [...run.querySelectorAll("[data-m]")];
+  let r = 0, step = 0;
+  const tick = () => {
+    const steps = [...rows[r].children];
+    steps.forEach((s, i) => s.classList.toggle("on", i <= step));
+    meters.forEach((m) => (m.style.width = steps[step].dataset[m.dataset.m] + "%"));
+  };
+  picks.forEach((b, i) => b.addEventListener("click", () => {
+    r = i; step = 0;
+    picks.forEach((p, j) => { p.classList.toggle("on", j === i); p.setAttribute("aria-selected", j === i); });
+    rows.forEach((row, j) => (row.hidden = j !== i));
+    tick();
+  }));
+  // Clicking a step jumps to it (and stops the clock, so it stays there)
+  let clock;
+  rows.forEach((row) => [...row.children].forEach((st, i) => st.addEventListener("click", () => { clearInterval(clock); step = i; tick(); })));
+  tick();
+  if (!still) clock = setInterval(() => { step = (step + 1) % rows[r].children.length; tick(); }, 1400);
+})();
+</script>
 {% endblock content %}

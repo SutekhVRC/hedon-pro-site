@@ -12,6 +12,10 @@ points = [
   "Follows your theme",
 ]
 soon = true
+# For the front page: a short title, one line and a few tags
+short = "Let chat see it"
+line = "A Browser Source in OBS, in your theme."
+tags = ["Levels", "Pop-ups", "Bars from graphs"]
 +++
 
 A page for OBS: add it as a Browser Source, and your viewers see what's

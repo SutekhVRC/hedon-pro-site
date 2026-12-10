@@ -12,6 +12,10 @@ points = [
   "Logic, timers, counters, patterns and math when you want to build your own",
 ]
 soon = true
+# For the front page: a short title, one line and a few tags
+short = "Build the rules"
+line = "Or start from 40 templates and tune a few knobs."
+tags = ["Timers", "Counters", "Chance", "Logic", "No wiring needed"]
 +++
 
 A graph is a system of logical node elements that you can wire together for complex interactions. On the left, what Hedon listens
@@ -29,7 +33,7 @@ strong, how often.
 
 - **SPS and touch:** slow burns, edge and deny, earn it, roulette, headpats,
   a leash that hums when it's pulled.
-- **You:** hold still, stay on your knees, hush, beg for it.
+- **Voice and movement:** hold still, stay on your knees, hush, beg for it.
 - **Shocker:** warnings that turn into consequences, countdowns to kneel,
   freeze, silenced, four strikes. Beeps and vibrations as they come; shocks
   only if you build them in.
