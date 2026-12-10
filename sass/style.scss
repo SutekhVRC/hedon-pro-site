@@ -60,23 +60,56 @@ nav { display: flex; gap: 22px; color: $muted; font-size: 14.5px; }
 nav a { padding: 4px 0; transition: color 0.15s; }
 nav a:hover { color: $text; }
 nav a.on { color: $text; box-shadow: 0 2px 0 $primary; }
-.top .button { margin-left: auto; }
+.top > .wrap > .button { margin-left: auto; }
 
-// ---- Buttons ----
+// ---- Buttons: flat keys like the app's, no outlines ----
 .button {
   display: inline-block;
   padding: 11px 20px;
   border-radius: 9px;
+  background: $raised;
   font-weight: 650;
   transition: background 0.15s, box-shadow 0.15s;
+  &:hover { background: mix($primary, $raised, 15%); }
+  // The one main action: solid pink
   &.main {
-    background: rgba($primary, 0.16);
-    color: $primary;
-    box-shadow: inset 0 0 0 1px rgba($primary, 0.65), 0 0 24px rgba($primary, 0.16);
-    &:hover { background: rgba($primary, 0.26); box-shadow: inset 0 0 0 1px $primary, 0 0 30px rgba($primary, 0.3); }
+    background: $primary;
+    color: #1a0a14;
+    box-shadow: 0 0 24px rgba($primary, 0.2);
+    &:hover { background: lighten($primary, 5%); box-shadow: 0 0 30px rgba($primary, 0.35); }
   }
-  &.quiet { color: $muted; &:hover { color: $text; } }
+  &.quiet { background: none; color: $muted; &:hover { color: $text; } }
   &.small { padding: 7px 15px; font-size: 14.5px; }
+}
+
+// ---- Menu on phones: the nav folds into a button ----
+.menu { display: none; position: relative; margin-left: auto; }
+.menu summary {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: $raised;
+  list-style: none;
+  cursor: pointer;
+  &::-webkit-details-marker { display: none; }
+  svg { width: 20px; height: 20px; fill: none; stroke: $text; stroke-width: 2; stroke-linecap: round; }
+}
+.menu[open] summary { background: mix($primary, $raised, 15%); }
+.menu div {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  display: flex;
+  flex-direction: column;
+  min-width: 210px;
+  padding: 6px;
+  border-radius: 12px;
+  background: $surface;
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba($text, 0.06);
+  a { padding: 10px 12px; border-radius: 8px; &:hover { background: $raised; } }
+  .button { margin-top: 6px; text-align: center; }
 }
 .more { display: inline-block; margin-top: 12px; color: $primary; font-weight: 600; font-size: 14.5px; }
 .more:hover { text-decoration: underline; }
@@ -112,66 +145,17 @@ nav a.on { color: $text; box-shadow: 0 2px 0 $primary; }
   html { scroll-behavior: auto; }
 }
 
-// ---- Front page ----
-.hero {
-  display: grid;
-  grid-template-columns: 430px 1fr;
-  gap: 44px;
-  align-items: center;
-  padding: 64px 0 56px;
-}
+// ---- Shared bits (front page and pages) ----
 h1 { font-size: 46px; line-height: 1.08; margin: 16px 0; letter-spacing: -0.01em; }
 .lead { color: $muted; font-size: 17.5px; margin: 0 0 26px; }
-.buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-.hint { color: $muted; font-size: 13.5px; margin: 12px 0 0; }
-.badges { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: $muted; font-size: 13px; }
-.badges span::before {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: $ok;
-  margin-right: 7px;
-  box-shadow: 0 0 6px $ok;
-}
+.buttons { display: flex; gap: 10px; flex-wrap: wrap; }
 .shot {
   display: block;
   width: 100%;
   border-radius: 12px;
   box-shadow: 0 0 0 1px $line, 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 80px rgba($primary, 0.08);
 }
-.band { border-top: 1px solid $line; padding: 56px 0; }
-.band h2 { font-size: 28px; margin: 0 0 6px; }
 .sub { color: $muted; margin: 0 0 30px; }
-
-.feature {
-  display: grid;
-  grid-template-columns: 1fr 540px;
-  gap: 48px;
-  align-items: center;
-  padding: 26px 0;
-  &:nth-child(even) {
-    grid-template-columns: 540px 1fr;
-    .text { order: 2; }
-  }
-  h3 { font-size: 22px; margin: 0 0 8px; display: flex; align-items: center; gap: 10px; }
-  p { color: $muted; margin: 0 0 10px; }
-}
-.tile {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba($primary, 0.14);
-  color: $primary;
-  svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-}
-.points { margin: 0; padding: 0; list-style: none; font-size: 14.5px; }
-.points li { position: relative; padding: 3px 0 3px 18px; }
-.points li::before { content: ""; position: absolute; left: 0; top: 13px; width: 8px; height: 2px; background: $primary; }
-
 // A small label with a line after it, like the app's section labels
 .label {
   display: flex;
@@ -185,102 +169,217 @@ h1 { font-size: 46px; line-height: 1.08; margin: 16px 0; letter-spacing: -0.01em
   text-transform: uppercase;
   &::after { content: ""; flex: 1; height: 1px; background: $line; }
 }
-.also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 40px; }
-.also > div { display: grid; grid-template-columns: 32px 1fr; gap: 4px 14px; align-items: start; }
-.also .tile { grid-row: span 2; }
-.also b { display: block; }
-.also span:not(.tile) { color: $muted; font-size: 14px; }
 
-.compare { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid $line; }
-.compare > div { padding: 22px 28px 22px 0; }
-.compare > div + div { padding: 22px 0 22px 28px; border-left: 1px solid $line; }
-.compare h3 { margin: 0 0 10px; font-size: 18px; }
-.compare ul { margin: 0; padding-left: 18px; }
-.compare li { color: $muted; font-size: 14.5px; padding: 2px 0; }
-.compare .pro h3 { color: $primary; }
-
-.get { text-align: center; padding: 64px 0 72px; }
-.get h2 { font-size: 32px; margin: 16px 0 8px; }
-
-// ---- What a graph can do: three "this, then that" chains under the hero ----
-.chains {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  padding: 0 0 56px;
+// ---- Front page: a graph on a dot-grid canvas ----
+.canvas {
+  background-image: radial-gradient(rgba($text, 0.07) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  h1, h2, h3 { font-family: "Comfortaa", sans-serif; letter-spacing: -0.01em; }
+  h1 { font-size: 60px; line-height: 1.04; max-width: 780px; margin: 14px 0 12px; }
+  h2 { font-size: 40px; line-height: 1.1; margin: 0 0 8px; }
+  .sub { font-size: 17px; }
 }
-.chain {
-  padding: 18px 20px 16px;
+$violet: #b48cff;
+$amber: #f2b45f;
+
+// A node, like the graph editor's: a raised title bar with a light
+.node {
+  position: relative;
+  display: block;
+  background: $surface;
+  border-radius: 14px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba($text, 0.05);
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: 14px 14px 0 0;
+    background: $raised;
+    color: $muted;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    i { width: 9px; height: 9px; border-radius: 50%; background: $primary; box-shadow: 0 0 8px $primary; }
+  }
+  .body { padding: 18px 20px 20px; }
+}
+
+.hero { padding: 40px 0 10px; }
+
+// The bay: inputs → your graph → outputs, wired by the script
+.bay {
+  position: relative;
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 200px;
+  gap: 70px;
+  align-items: center;
+  margin-top: 46px;
+}
+.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wire { fill: none; stroke: rgba($text, 0.13); stroke-width: 2.2; transition: stroke 0.3s; }
+.wire.on { stroke: $primary; stroke-dasharray: 7 7; animation: flow 0.7s linear infinite; }
+.wire.out.on { stroke: $ok; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.lbl { margin-bottom: 2px; color: $muted; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: $surface;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba($text, 0.06);
+  color: $text;
+  font: inherit;
+  font-size: 14.5px;
+  text-align: left;
+  transition: background 0.2s, transform 0.2s;
+  svg { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: $muted; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+  .p { width: 9px; height: 9px; border-radius: 50%; background: $line; transition: background 0.3s, box-shadow 0.3s; }
+}
+.ins .chip {
+  cursor: pointer;
+  .p { margin-left: auto; }
+  &:hover { background: $raised; }
+  &.on { background: rgba($primary, 0.14); transform: translateX(6px); }
+  &.on svg { stroke: $primary; }
+  &.on .p { background: $primary; box-shadow: 0 0 10px $primary; }
+}
+.outs .chip {
+  &.on { background: rgba($ok, 0.1); }
+  &.on svg { stroke: $ok; }
+  &.on .p { background: $ok; box-shadow: 0 0 10px $ok; }
+}
+.graph { min-height: 330px; }
+.graph .body { display: flex; flex-direction: column; gap: 10px; padding: 16px 18px 18px; }
+.exset { display: flex; flex-direction: column; gap: 10px; }
+.exset[hidden] { display: none; }
+.ex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba($bg, 0.55);
+  animation: rise 0.45s both;
+  &:nth-child(2) { animation-delay: 0.08s; }
+  &:nth-child(3) { animation-delay: 0.16s; }
+  .name { display: flex; justify-content: space-between; width: 100%; color: $muted; font-size: 12px; }
+  .name a { color: $primary; }
+  .name a:hover { text-decoration: underline; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+.st { padding: 4px 10px; border-radius: 7px; background: $raised; font-size: 14px; }
+.st.in { background: rgba($primary, 0.16); color: #ffc2cf; }
+.st.time { background: rgba($amber, 0.15); color: #ffd9a6; }
+.st.out { background: rgba($ok, 0.14); color: #b4f0d1; }
+.ar { color: $muted; font-size: 13px; }
+.graph .hint { margin-top: 2px; color: $muted; font-size: 12.5px; text-align: center; }
+
+// Sections: blocks on the canvas
+.blk { padding-top: 96px; }
+
+// Watch one run
+.run { padding: 22px 24px 24px; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.pick button {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: $raised;
+  color: $muted;
+  font: inherit;
+  font-size: 13.5px;
+  cursor: pointer;
+  &:hover { color: $text; }
+  &.on { background: rgba($primary, 0.16); color: $text; }
+}
+.runrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; }
+.runrow[hidden] { display: none; }
+.stp {
+  position: relative;
+  min-height: 108px;
+  padding: 16px;
+  border-radius: 12px;
+  background: $raised;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s;
+  b { display: block; margin-bottom: 6px; color: $muted; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  span { font-size: 16px; }
+  & + &::before { content: ""; position: absolute; left: -34px; top: 50%; width: 34px; height: 2px; background: $line; transition: background 0.3s; }
+  &.on { background: rgba($primary, 0.16); box-shadow: 0 0 0 1px rgba($primary, 0.4), 0 0 30px rgba($primary, 0.15); }
+  &.on b { color: $primary; }
+  &.on + &.on::before { background: $primary; }
+}
+.meters { display: flex; align-items: center; gap: 26px; margin-top: 22px; color: $muted; font-size: 13px; }
+.meter { flex: 1; display: flex; align-items: center; gap: 10px; }
+.bar { flex: 1; height: 8px; border-radius: 8px; background: $bg; overflow: hidden; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4); }
+.bar i { display: block; width: 0; height: 100%; border-radius: 8px; background: $primary; transition: width 0.4s; }
+.bar.shock i { background: $amber; }
+.bar.stream i { background: $ok; }
+
+// What Pro adds: a node for each feature, the screenshot at its foot
+.feats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 26px; }
+.feat {
+  transition: transform 0.2s, box-shadow 0.2s;
+  &:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba($primary, 0.3); }
+  .go { margin-left: auto; color: $primary; letter-spacing: 0; text-transform: none; font-weight: 600; opacity: 0; transition: opacity 0.2s; }
+  &:hover .go { opacity: 1; }
+  h3 { margin: 0 0 4px; font-size: 24px; }
+  p { margin: 0; color: $muted; font-size: 15px; }
+  img { display: block; width: 100%; border-radius: 0 0 14px 14px; }
+}
+.feats .feat:nth-child(2) .head i { background: $violet; box-shadow: 0 0 8px $violet; }
+.feats .feat:nth-child(3) .head i { background: $ok; box-shadow: 0 0 8px $ok; }
+.feats .feat:nth-child(4) .head i { background: $amber; box-shadow: 0 0 8px $amber; }
+.tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+.tags span { padding: 5px 11px; border-radius: 999px; background: $raised; font-size: 13px; }
+.also { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+.also > div { padding: 14px 16px; border-radius: 12px; background: $surface; box-shadow: inset 0 0 0 1px rgba($text, 0.05); }
+.also b { display: block; font-size: 15px; }
+.also span { color: $muted; font-size: 13.5px; }
+
+// Free stays free: a tick table
+.tick {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
   border-radius: 14px;
   background: $surface;
-  box-shadow: inset 0 0 0 1px $line;
-  ol { list-style: none; margin: 0; padding: 0; }
-  li {
-    position: relative;
-    padding: 0 0 18px 26px;
-    font-size: 15px;
-    font-weight: 550;
-  }
-  li:last-child { padding-bottom: 0; color: $primary; }
-  // A dot per step, joined by a line a pulse runs down
-  li::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 6px;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: $bg;
-    box-shadow: inset 0 0 0 2px $primary;
-  }
-  li:last-child::before { background: $primary; box-shadow: 0 0 10px $primary; }
-  li:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 19px;
-    bottom: 1px;
-    width: 2px;
-    background: linear-gradient($primary, $primary) no-repeat 0 -100% / 100% 40%, $line;
-    animation: chain-pulse 2.4s ease-in-out infinite;
-    animation-delay: calc(var(--i) * 0.4s);
-  }
-  li:nth-child(2)::after { animation-delay: calc(var(--i) * 0.4s + 0.6s); }
-  .from { display: block; margin-top: 14px; color: $muted; font-size: 12.5px; }
-}
-@keyframes chain-pulse {
-  0% { background-position: 0 -100%, 0 0; }
-  50%, 100% { background-position: 0 250%, 0 0; }
+  box-shadow: inset 0 0 0 1px rgba($text, 0.05);
+  th, td { padding: 12px 16px; border-bottom: 1px solid $line; text-align: left; font-size: 14.5px; }
+  tr:last-child td { border-bottom: 0; }
+  th { background: $raised; color: $muted; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .c { width: 130px; text-align: center; }
+  .y, .n { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .y { background: $ok; box-shadow: 0 0 8px $ok; }
+  .n { background: $line; }
 }
 
-// ---- Everything connects ----
-.connects {
-  display: block;
-  width: 100%;
-  height: auto;
-  font-family: inherit;
-  .node { fill: $surface; stroke: $line; }
-  .node.out { stroke: rgba($primary, 0.45); }
-  .graph { fill: rgba($primary, 0.08); stroke: rgba($primary, 0.6); stroke-width: 1.5; }
-  .port { fill: $primary; }
-  text { fill: $text; font-size: 18px; font-weight: 550; }
-  .title { font-size: 26px; font-weight: 700; font-family: "Comfortaa", sans-serif; }
-  .small { fill: $muted; font-size: 16px; font-weight: 500; }
-  .hint { fill: $primary; }
-  .wire {
-    fill: none;
-    stroke: rgba($primary, 0.55);
-    stroke-width: 2;
-    stroke-dasharray: 6 10;
-    animation: wire-flow 1.4s linear infinite;
-    animation-delay: var(--d);
-  }
-}
-@keyframes wire-flow { to { stroke-dashoffset: -32; } }
-.connects-list { display: none; }
+.end { padding-bottom: 80px; }
+.end .body { padding: 30px 30px 32px; }
 
-// ---- Template cards (front page and the Templates page) ----
+// The canvas ends in a status bar, like the app's
+.statusbar {
+  border-top: 1px solid $line;
+  background: rgba($bg, 0.9);
+  .wrap { display: flex; align-items: center; gap: 18px; height: 46px; color: $muted; font-size: 13px; }
+  .l { display: flex; align-items: center; gap: 7px; color: $text; }
+  .l i { width: 7px; height: 7px; border-radius: 50%; background: $amber; box-shadow: 0 0 8px $amber; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wire.on { animation: none; }
+  .ex { animation: none; }
+}
+
+// ---- Template cards (the Templates page) ----
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .card {
   display: block;
@@ -297,7 +396,6 @@ a.card:hover, .card:target {
   h3 { color: $primary; }
 }
 a.card:hover { transform: translateY(-2px); }
-.band .cards + .more { margin-top: 22px; }
 
 // ---- Templates page ----
 .filters {
@@ -387,22 +485,29 @@ footer p { margin: 4px 0; max-width: 760px; }
 
 // ---- Narrow screens ----
 @media (max-width: 900px) {
-  .top nav { display: none; }
-  .hero, .feature, .feature:nth-child(even), .with-toc { grid-template-columns: 1fr; }
-  .feature:nth-child(even) .text { order: 0; }
+  .top nav, .top > .wrap > .button { display: none; }
+  .menu { display: block; }
+  .with-toc { grid-template-columns: 1fr; }
   .toc { display: none; }
-  .also { grid-template-columns: 1fr; }
-  .compare { grid-template-columns: 1fr; }
-  .compare > div + div { border-left: 0; border-top: 1px solid $line; padding-left: 0; }
-  .chains, .cards { grid-template-columns: 1fr; }
-  // The diagram's words get too small on a phone: a plain list instead
-  .connects { display: none; }
-  .connects-list {
-    display: grid;
-    gap: 14px;
-    ul { margin: 4px 0 0; padding-left: 18px; color: $muted; }
-  }
+  .cards { grid-template-columns: 1fr; }
   h1 { font-size: 36px; }
+  // The front page: the bay stacks (inputs to swipe, then the graph, then
+  // what it drives) and drops its wires; everything else in one column
+  .canvas h1 { font-size: 40px; }
+  .canvas h2 { font-size: 30px; }
+  .bay { grid-template-columns: 1fr; gap: 16px; }
+  .wires, .lbl { display: none; }
+  .ins { flex-direction: row; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .ins .chip { white-space: nowrap; }
+  .ins .chip.on { transform: none; }
+  .outs { flex-direction: row; flex-wrap: wrap; }
+  .runrow, .feats, .also { grid-template-columns: 1fr; }
+  .runrow { gap: 20px; }
+  .stp { min-height: 0; }
+  .stp + .stp::before { left: 28px; top: -20px; width: 2px; height: 20px; }
+  .meters { flex-direction: column; align-items: stretch; gap: 8px; }
+  .tick .c { width: 70px; }
+  .statusbar .wrap { height: auto; padding: 12px 0; flex-wrap: wrap; gap: 6px 14px; }
 }
 
 // ---- Pictures, big on click ----

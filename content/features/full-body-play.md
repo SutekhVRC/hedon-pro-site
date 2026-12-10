@@ -13,6 +13,10 @@ points = [
   "Toys stop when the headset comes off, if you want",
 ]
 soon = true
+# For the front page: a short title, one line and a few tags
+short = "Poses as inputs"
+line = "Plus a panel on your wrist in VR."
+tags = ["Kneeling", "Bowing", "Hands behind your head", "Staying put"]
 +++
 
 Pro works with SteamVR on Windows and Linux.

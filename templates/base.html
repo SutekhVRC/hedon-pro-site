@@ -45,6 +45,18 @@
         <a href="{{ config.extra.free_app }}">Free app ↗</a>
       </nav>
       <a class="button main small" href="{{ config.extra.discord }}">Join the Discord</a>
+      {# Phones: the links fold into a menu (no script needed) #}
+      <details class="menu">
+        <summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+        <div>
+          <a href="{{ get_url(path='@/features/_index.md') }}">Features</a>
+          <a href="{{ get_url(path='@/templates.md') }}">Templates</a>
+          <a href="{{ get_url(path='@/guide/_index.md') }}">Guide</a>
+          <a href="{{ get_url(path='@/changelog/_index.md') }}">Changelog</a>
+          <a href="{{ config.extra.free_app }}">Free app ↗</a>
+          <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
+        </div>
+      </details>
     </div>
   </header>
 
