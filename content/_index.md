@@ -93,7 +93,7 @@ steps = [
 
 # Free and Pro side by side; `free` is whether the free app has it
 [[extra.compare]]
-what = "Toys from contacts, SPS and TPS"
+what = "VRChat OSC parameters, avatar system input processor implementations: SPS and TPS"
 free = true
 [[extra.compare]]
 what = "Bluetooth (BPIO), or Intiface Central"
