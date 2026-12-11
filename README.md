@@ -2,7 +2,7 @@
 
 **Coming soon.** Hedon Pro is Hedon for VRChat with more in it:
 graphs to create your own systems from inputs, outputs and devices,
-ready to use as 40 templates, plus shockers, full-body play, and a stream
+ready to use as 41 templates, plus shockers, full-body play, and a stream
 overlay. It runs on your own PC, needs no account, and works on Windows and
 Linux.
 
@@ -17,7 +17,7 @@ follow along and hear first when it's ready.
 ## What's in it
 
 - **[Graphs and templates](https://hedon.sutekh.gay/features/graphs/)**:
-  games, rewards and challenges, from 40 templates or built from scratch.
+  games, rewards and challenges, from 41 templates or built from scratch.
 - **[Shockers](https://hedon.sutekh.gay/features/shockers/)**:
   PiShock and OpenShock hubs over USB, with limits only you can change.
 - **[Full-body play](https://hedon.sutekh.gay/features/full-body-play/)**:

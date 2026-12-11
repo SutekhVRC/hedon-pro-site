@@ -1,6 +1,6 @@
 +++
 title = "Hedon Pro"
-description = "Built on top of Hedon core, create your own interaction systems for your avatar, or start from 40 ready-made templates. Plus shockers, SteamVR tracking data, a stream overlay and more."
+description = "Built on top of Hedon core, create your own interaction systems for your avatar, or start from 41 ready-made templates. Plus shockers, SteamVR tracking data, a stream overlay and more."
 
 [extra]
 headline = "Level up your interactions."
@@ -108,7 +108,7 @@ free = true
 what = "Panic stop"
 free = true
 [[extra.compare]]
-what = "Graphs and 40 templates"
+what = "Graphs and 41 templates"
 free = false
 [[extra.compare]]
 what = "SteamVR tracking data"
