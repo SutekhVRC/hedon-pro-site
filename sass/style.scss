@@ -332,7 +332,7 @@ $amber: #f2b45f;
   &:hover .go { opacity: 1; }
   h3 { margin: 0 0 4px; font-size: 24px; }
   p { margin: 0; color: $muted; font-size: 15px; }
-  img { display: block; width: 100%; border-radius: 0 0 14px 14px; }
+  img, video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 820; border-radius: 0 0 14px 14px; }
 }
 .feats .feat:nth-child(2) .head i { background: $violet; box-shadow: 0 0 8px $violet; }
 .feats .feat:nth-child(3) .head i { background: $ok; box-shadow: 0 0 8px $ok; }
@@ -433,6 +433,7 @@ a.card:hover { transform: translateY(-2px); }
 .crumb { color: $muted; font-size: 14px; }
 .crumb:hover { color: $text; }
 .shot.wide { margin: 10px 0 34px; }
+video.shot { height: auto; aspect-ratio: 1280 / 820; background: $raised; }
 .with-toc { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; align-items: start; }
 .toc {
   position: sticky;

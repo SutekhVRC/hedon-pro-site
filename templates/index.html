@@ -97,7 +97,8 @@
           <p>{{ page.extra.line | default(value=page.description) }}</p>
           {% if page.extra.tags %}<div class="tags">{% for t in page.extra.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
         </div>
-        <img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}" loading="lazy">
+        {% if page.extra.video %}<video class="clip" src="{{ get_url(path=page.extra.video) }}" poster="{{ get_url(path=page.extra.image) }}" aria-label="{{ page.extra.alt | default(value=page.title) }}" muted loop playsinline preload="none"></video>
+        {% else %}<img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}" loading="lazy">{% endif %}
       </a>
       {% endfor %}
     </div>

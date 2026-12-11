@@ -4,6 +4,7 @@ description = "Show your viewers what your toys are doing: levels, pop-ups when 
 weight = 3
 [extra]
 image = "images/stream-overlay.png"
+video = "videos/stream-overlay.mp4"
 alt = "The Stream overlay page, with a live preview"
 icon = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M12 13.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg>'
 points = [

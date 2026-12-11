@@ -105,6 +105,20 @@
       });
       box.addEventListener("click", () => box.close());
     })();
+    // Clips play while on screen; with reduced motion they wait for a
+    // press (the feature pages give them controls, the cards keep the still)
+    (() => {
+      const clips = document.querySelectorAll("video.clip");
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        clips.forEach((v) => { if (v.classList.contains("shot")) v.controls = true; });
+        return;
+      }
+      const seen = new IntersectionObserver((all) => all.forEach((e) => {
+        if (e.isIntersecting) e.target.play().catch(() => {});
+        else e.target.pause();
+      }), { threshold: 0.25 });
+      clips.forEach((v) => seen.observe(v));
+    })();
   </script>
 </body>
 </html>
