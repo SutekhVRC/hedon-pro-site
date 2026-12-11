@@ -67,7 +67,7 @@ examples = [
 [[extra.runs]]
 template = "kneel-in-time"
 steps = [
-  { label = "When", text = "A partner touches you" },
+  { label = "When", text = "A partner slaps you" },
   { label = "Then", text = "Three countdown beeps", stream = 30 },
   { label = "After 4.5 s", text = "Are you kneeling?", stream = 60 },
   { label = "If not", text = "The shocker acts", shock = 70, stream = 100 },
