@@ -24,7 +24,7 @@ follow along and hear first when it's ready.
   a panel on your wrist, and your headset, hands and trackers as inputs.
 - **[Stream overlay](https://hedon.sutekh.gay/features/stream-overlay/)**:
   your toys' levels, pop-ups and stats on stream.
-- Also: patterns, avatar profiles, OSC outputs, and setup help.
+- Also: patterns, avatar profiles, OSC outputs, and quality of life.
 
 ## The free app
 
