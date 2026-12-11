@@ -21,7 +21,7 @@ brings it back.
 
 ## Using the panel
 
-Point at the panel with your **other** controller: a small pointer (a V,
+Point at the panel with your **other** controller: a small pointer (**Hedon**, the app's mark,
 or a dot, ring, cross or heart: **Pointer** in Settings > SteamVR)
 shows where you're pointing, and the button under it grows a little. Press the
 **trigger** to use it: about halfway is enough, it doesn't need to go all
@@ -41,8 +41,8 @@ when you look at it):
 - **Fade a little** (the default): it stays, faded.
 - **Hide:** it disappears completely, like a watch you raise to read, and
   fades back in as soon as you look at your wrist.
-- **Shrink to the V:** after a moment and a half of looking away it shrinks
-  to the V (see [Hiding it](#hiding-it)); touch the V to open it again.
+- **Shrink to Hedon:** after a moment and a half of looking away it shrinks
+  to the Hedon mark (see [Hiding it](#hiding-it)); touch the mark to open it again.
   Never while you're holding the trigger on it.
 
 Fading in takes about a quarter of a second, fading out a little longer.
@@ -83,6 +83,15 @@ Switch with the buttons down the left, or from Home's tiles:
 - **Graphs:** a tile for each of your custom graphs; click one to switch
   it on or off. With more than twelve, press the trigger on the tiles and
   move up or down to scroll.
+- **Record:** record a pattern without taking the headset off. It lists
+  what you can record: the source you last recorded on the Patterns page,
+  each connected toy's motors (what the toy did), and your avatar's SPS
+  zones and TPS. Press **Record** beside one, do what you want to keep,
+  then press **Stop** (it stops by itself after 30 minutes, or if Hedon
+  turns off). You then see its shape: choose **Plays once** or **Loops**
+  and **Save to patterns**, or hold the trigger on **Hold to discard** to
+  throw it away. It's saved as "VR recording 1" (2, 3…): trim, smooth and
+  rename it on the Patterns page later. Recording needs Hedon on.
 
 **On / Off**, the switch at the top, turns Hedon on or off, as in
 the window. Turning off can take a moment; it shows three dots until it's
@@ -122,16 +131,17 @@ In **Settings > SteamVR**, under **Overlay**:
 
 ## Hiding it
 
-The **−** button at the top shrinks the panel to a small round **V**. It
-glows and slowly pulses while Hedon is on, and turns grey while it's
-off.
+The **−** button at the top shrinks the panel to a small round **Hedon mark**. While
+Hedon is on it glows and its rings spin, as on the app's main screen, with
+waves going out while it looks for toys; while Hedon is off it's grey and
+still.
 
 To have it start that way, turn on **Start minimized** in Settings >
 SteamVR.
 
-To open the panel again, **touch the V with your other controller** for a
-moment (how long is **Touch to open** in Settings > SteamVR; a
-quarter of a second at first). Like the panel, the V only opens while
+To open the panel again, **touch the mark with your other controller** for a
+moment: its rings spin up faster and faster until it opens (how long is **Touch to open** in Settings > SteamVR; a
+quarter of a second at first). Like the panel, the mark only opens while
 you're looking at it (unless **Only when you look at it** is off), and
 fades out while you aren't, and back in, like the panel. Brushing past it doesn't open it. While it's shrunk, the panel
 doesn't use your controllers at all.
