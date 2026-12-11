@@ -96,22 +96,46 @@ steps = [
 what = "Toys from contacts, SPS and TPS"
 free = true
 [[extra.compare]]
-what = "Bluetooth, or Intiface Central on your phone"
+what = "Bluetooth (BPIO), or Intiface Central"
 free = true
 [[extra.compare]]
-what = "Diagnostics, themes, and a stop for everything"
+what = "Diagnostics"
+free = true
+[[extra.compare]]
+what = "Themes"
+free = true
+[[extra.compare]]
+what = "Panic stop"
 free = true
 [[extra.compare]]
 what = "Graphs and 40 templates"
 free = false
 [[extra.compare]]
-what = "SteamVR tracking data, your mic, VRChat events"
+what = "SteamVR tracking data"
 free = false
 [[extra.compare]]
-what = "Shockers, stream overlay, avatar outputs"
+what = "Audio processing microphone/system audio"
 free = false
 [[extra.compare]]
-what = "Patterns, avatar profiles, quality of life"
+what = "VRChat events (World change/Player Events)"
+free = false
+[[extra.compare]]
+what = "Shockers USB Only (PiShock & OpenShock)"
+free = false
+[[extra.compare]]
+what = "Stream overlay"
+free = false
+[[extra.compare]]
+what = "Reactive custom OSC outputs"
+free = false
+[[extra.compare]]
+what = "Pattern recording"
+free = false
+[[extra.compare]]
+what = "Avatar profiles"
+free = false
+[[extra.compare]]
+what = "Extra quality of life"
 free = false
 
 [extra.free]
@@ -119,16 +143,16 @@ text = "Hedon itself (formerly VibeCheck) is open source and stays free. Pro is 
 
 [[extra.also]]
 title = "Patterns"
-text = "Record and replay, or draw your own"
+text = "Record from inputs, or draw your own"
 [[extra.also]]
 title = "Avatar profiles"
-text = "Settings follow the avatar you wear"
+text = "Settings bind to the avatar you wear"
 [[extra.also]]
 title = "OSC outputs"
-text = "Glow, sway or blush with your toys"
+text = "Glow, sway or blush with your toys, etc."
 [[extra.also]]
 title = "Quality of life"
-text = "Finds your SPS or TPS zones"
+text = "General QoL like finding your SPS zones for you"
 [[extra.also]]
 title = "VRChat events"
 text = "Worlds loading, players joining"
