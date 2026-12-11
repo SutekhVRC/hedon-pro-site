@@ -111,7 +111,7 @@ free = false
 what = "Shockers, stream overlay, avatar outputs"
 free = false
 [[extra.compare]]
-what = "Patterns, avatar profiles, setup help"
+what = "Patterns, avatar profiles, quality of life"
 free = false
 
 [extra.free]
@@ -127,7 +127,7 @@ text = "Settings follow the avatar you wear"
 title = "OSC outputs"
 text = "Glow, sway or blush with your toys"
 [[extra.also]]
-title = "Setup help"
+title = "Quality of life"
 text = "Finds your SPS or TPS zones"
 [[extra.also]]
 title = "VRChat events"
