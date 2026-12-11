@@ -178,6 +178,12 @@
       "slug": "four-strikes"
     },
     {
+      "name": "Shock roulette",
+      "group": "Shocker",
+      "about": "Each pull of the trigger is a click or a bang, like a six-shooter: 1 in 6, better with each click, and the sixth always goes off. Then it starts over. The bang is a vibration until you set it to Shock.",
+      "slug": "shock-roulette"
+    },
+    {
       "name": "Arousal meter",
       "group": "Stream",
       "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
@@ -427,6 +433,12 @@
         "group": "Shocker",
         "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
         "slug": "four-strikes"
+      },
+      {
+        "name": "Shock roulette",
+        "group": "Shocker",
+        "about": "Each pull of the trigger is a click or a bang, like a six-shooter: 1 in 6, better with each click, and the sixth always goes off. Then it starts over. The bang is a vibration until you set it to Shock.",
+        "slug": "shock-roulette"
       }
     ],
     "Stream": [
@@ -674,6 +686,12 @@
       "group": "Shocker",
       "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
       "slug": "four-strikes"
+    },
+    "shock-roulette": {
+      "name": "Shock roulette",
+      "group": "Shocker",
+      "about": "Each pull of the trigger is a click or a bang, like a six-shooter: 1 in 6, better with each click, and the sixth always goes off. Then it starts over. The bang is a vibration until you set it to Shock.",
+      "slug": "shock-roulette"
     },
     "arousal-meter": {
       "name": "Arousal meter",

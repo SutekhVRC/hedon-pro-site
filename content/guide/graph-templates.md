@@ -148,8 +148,8 @@ allow. They only act while the shocker is armed, within its limits. Below,
 "it acts" means the vibration, or whatever you made of it.
 
 **Read before arming.** Others can set off Kneel in time, Drop to your knees,
-Kneel or else, Freeze, Silenced, Edge breaker, Pleasure and pain and Four
-strikes. Use parameters only people you trust can reach, and VRChat's
+Kneel or else, Freeze, Silenced, Edge breaker, Pleasure and pain, Four
+strikes and Shock roulette. Use parameters only people you trust can reach, and VRChat's
 interaction settings. Panic disarms everything, and so does turning Hedon
 off.
 
@@ -240,6 +240,12 @@ off.
 60%. It starts over after the fourth, or after 30 seconds without a touch.
 Touches within 5 seconds of the last don't count.
 *Change:* the Shocker actions' **Strength**, Hold's **On after**.
+
+**Shock roulette.** A six-shooter with one bullet. Each pull of the trigger is
+a click (a short beep) or the bang: 1 in 6, then worse with each click, and
+the sixth always goes off. Then the cylinder spins again. The bang is 40% for
+half a second, and pulls within 4 seconds of the last don't count.
+*Change:* **Strength** and **Length** (of the bang), **Cooldown**.
 
 ### Stream
 
