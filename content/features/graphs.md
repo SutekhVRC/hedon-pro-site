@@ -4,6 +4,7 @@ description = "Create your own systems from inputs, outputs and devices: a touch
 weight = 1
 [extra]
 image = "images/templates.png"
+video = "videos/templates.mp4"
 alt = "The Templates dialog, setting up Stay put"
 icon = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><rect x="6" y="7" width="5" height="4" rx="1"/><rect x="13" y="14" width="5" height="4" rx="1"/><path d="M11 9c3 0 0 7 2 7"/></svg>'
 points = [
