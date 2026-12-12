@@ -1,8 +1,8 @@
 {
   "tiers": [
-    { "name": "Hedonistic", "color": "#ff0000", "supporters": ["Test a name 1"] },
-    { "name": "Pizza Delivery Bean", "color": "#ffac1d", "supporters": ["Test a name 2"] },
-    { "name": "Hedon Lover", "color": "#ec5792", "supporters": ["Test a name 3"] }
+    { "name": "Hedonistic", "color": "#ff0000", "supporters": ["Test a name 1","Test a name 1.1"] },
+    { "name": "Pizza Delivery Bean", "color": "#ffac1d", "supporters": ["Test a name 2","Test a name 2.1"] },
+    { "name": "Hedon Lover", "color": "#ec5792", "supporters": ["Test a name 3","Test a name 3.1"] }
   ],
   "testers": ["Tini", "Hazel"]
 }
