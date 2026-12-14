@@ -19,8 +19,21 @@ PiShock or OpenShock account, and needs no internet for this.
    `/dev/ttyACM0`.
 3. Pick its **Firmware**, or press **Detect** to ask the hub. Detect needs
    the port free, so use it while Hedon is off.
-4. Add a shocker for each one paired with your hub (below), then turn
-   Hedon on. The hub shows **Connected** once it answers.
+4. Turn Hedon on, then add your shockers (below). The hub shows
+   **Connected** once it answers.
+
+## Adding a shocker
+
+**A new shocker: Pair a new shocker.** On the hub page, click **Pair a new
+shocker** (on OpenShock, pick its model first). Turn the shocker on, hold
+its button until it beeps (or its light flashes) to put it in pairing mode,
+and click **Pair**. Hedon picks an id for it and sends it a short, gentle
+vibrate: the shocker keeps that id and answers to your hub from then on. If
+it vibrated, click **It vibrated** and its page opens. It needs Hedon on and
+the hub's port chosen.
+
+**Already paired with your hub:** click **Add a paired one** and enter its
+id (below).
 
 Nothing reaches a shocker until you **arm** it on its page, and it starts
 unarmed every time. Its **safety limits** (max intensity, max duration, time

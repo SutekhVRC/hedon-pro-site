@@ -12,7 +12,9 @@ you do: kneeling, talking, keeping still.
 
 ## Adding one
 
-1. Open **Graphs** and click **Templates** (under New graph).
+1. Open **Graphs**, click **New graph** under the list, then **From a
+   template…**. Templates are grouped by category; search finds them by
+   name, tag, or what they use.
 2. Pick a template, then the motor it should drive. **Choose later** leaves
    that for the graph's **Toy motor** box.
 3. Click **Add to my graphs**. It opens switched off.
@@ -32,13 +34,13 @@ the toy's settings while you use the graph. The graph still drives it.
 | Templates | Set up |
 |---|---|
 | SPS, Arousal meter, Denied | Nothing, if your avatar has SPS. For TPS, change it in the **SPS / TPS** box, where you can also filter which zones count |
-| Headpats, Roulette, One more touch, Good pet | Pick a parameter in the **Avatar parameter** box, e.g. a contact on your head. It has to be on your avatar |
+| Headpats, Jackpot, Stronger each touch, Good pet | Pick a parameter in the **Avatar parameter** box, e.g. a contact on your head. It has to be on your avatar |
 | On a leash, Tail tease | Pick the PhysBone in the **PhysBone** box. Your avatar has to send its parameters |
 | Voice and movement, Composure, Beg for it | Nothing: every avatar has these |
 | Loading tease | Nothing, but it reads VRChat's log, so VRChat's logging has to be on |
 | Shocker, Three strikes | Pick your shocker in every **Shocker action** box, check the strength, and arm it |
-| Kneel in time, Four strikes | Also a parameter, as for Headpats |
-| Drop to your knees | Also the parameter that starts it, e.g. a button or a contact, in the **Avatar parameter** box |
+| Kneel in time, Worse each touch, Luck of the draw, Heat | Also a parameter, as for Headpats |
+| Kneel countdown | Also the parameter that starts it, e.g. a button or a contact, in the **Avatar parameter** box |
 | Kneel or else | Also the parameter that starts it, and one that lets you go (your safe word), in the two **Avatar parameter** boxes |
 | Freeze, Silenced | Also the toggle that turns them on, in the **Avatar parameter** box |
 | Stay down | Also a parameter that lets you up again, in the **Avatar parameter** box |
@@ -62,13 +64,13 @@ been touched (under 5%) for 4 seconds.
 *Change:* the **Level** of the Compare that's on above 0.6, and **On after**
 of the two Holds (8 s until denied, 4 s of rest).
 
-**Earn it.** Counts strokes: going past 60%, then back under about 35%. Each
+**Twenty strokes.** Counts strokes: going past 60%, then back under about 35%. Each
 one makes the motor a little stronger, up to just under half. The 20th is 8
 seconds at full, then it starts over. No touch for 30 seconds loses the count.
 *Change:* Counter's **Every** (up to 20), Map range's **To max** (the
 tease), Pulse's **On for** (the reward), Hold's **On after** (the break).
 
-**Aftershocks.** The motor follows the touch. When a touch of 5 seconds or
+**Afterglow.** The motor follows the touch. When a touch of 5 seconds or
 more ends, three pulses follow, after about 1, 2 and 4 seconds, each weaker:
 80%, 50%, 25%.
 *Change:* Hold's **On after**, the Delays' **Wait**, the Constants' **Level**.
@@ -84,12 +86,12 @@ motors of one).
 patted.
 *Change:* Pattern's **Shape** and **Length**.
 
-**Roulette.** Each touch is a short buzz at 30%, or, one time in five, 5
+**Jackpot.** Each touch is a short buzz at 30%, or, one time in five, 5
 seconds at full. Touches within 4 seconds of the last don't count.
 *Change:* Chance's **Chance**, Cooldown's **Wait**, Pulse's **On for** (the
 longer one is the jackpot).
 
-**One more touch.** Each touch runs the motor for 2 seconds: 25%, 50%, 75%,
+**Stronger each touch.** Each touch runs the motor for 2 seconds: 25%, 50%, 75%,
 then 100%. The fifth starts again at 25%, and so does the next touch after 20
 seconds without one.
 *Change:* the Constants' **Level**, the Pulses' **On for**, Hold's **On
@@ -105,6 +107,18 @@ harder sooner).
 holds it. Holding it still lets it wind down.
 *Change:* Rate's **Sensitivity** and **Wind-down**.
 
+**Luck of the draw.** Each touch is a vibration at a strength picked at
+random, from 10% to 60%. Touches within 5 seconds of the last don't count.
+*Change:* **Lowest**, **Highest** and **Length** under Tune.
+
+**Heat.** Each touch is a vibration, then the Heat meter rises a level: the
+fuller it is, the stronger the next, from 10% empty to 60% full. Touches
+within 3 seconds of the last don't count. Untouched for 10 seconds, it cools
+a level, and another every 10 seconds; "Overheated!" pops up on the stream
+overlay when it's full.
+*Change:* **Levels**, **Lowest**, **Highest**, **Reset time**, and **Cool all
+at once** to empty it in one go, under Tune.
+
 ### Voice and movement
 
 **Hold still.** Stay in place for 3 seconds and slow waves start. They stop
@@ -112,7 +126,7 @@ as soon as you walk. Moving your head and hands is fine.
 *Change:* Hold's **On after**, and Compare's **Level** (higher allows more
 movement; it's a share of the speed box's **Full at**).
 
-**On your knees.** Kneel or crouch for 2 seconds and waves start. They stop
+**Kneel for a reward.** Kneel or crouch for 2 seconds and waves start. They stop
 when you stand up.
 *Change:* Compare's **To**: how upright still counts as kneeling, from 0
 (lying down) to 1 (standing). Raise it if kneeling doesn't count, lower it
@@ -127,10 +141,10 @@ Pulse's **On for**.
 *Change:* Map range's **From min** (ignores background noise) and **From
 max** (how loud is full).
 
-**Gagged.** A heartbeat while your mic is muted in VRChat.
+**Muted heartbeat.** A heartbeat while your mic is muted in VRChat.
 *Change:* Pattern's **Shape** and **Length**.
 
-**Chased.** The faster you move, the stronger it gets.
+**Run for it.** The faster you move, the stronger it gets.
 *Change:* the VRChat box's **Full at** (the speed that's full; walking is
 around 2 m/s), Smooth's **Window**.
 
@@ -147,11 +161,11 @@ action's **Action** to shock, which the shocker's own settings must also
 allow. They only act while the shocker is armed, within its limits. Below,
 "it acts" means the vibration, or whatever you made of it.
 
-**Read before arming.** Others can set off Kneel in time, Drop to your knees,
-Kneel or else, Freeze, Silenced, Edge breaker, Pleasure and pain, Four
-strikes and Shock roulette. Use parameters only people you trust can reach, and VRChat's
-interaction settings. Panic disarms everything, and so does turning Hedon
-off.
+**Read before arming.** Others can set off Kneel in time, Kneel countdown,
+Kneel or else, Freeze, Silenced, Shock at the edge, Pleasure and pain, Worse
+each touch and Shock roulette. Use parameters only people you trust can reach,
+and VRChat's interaction settings. Panic disarms everything, and so does
+turning Hedon off.
 
 *Change,* for all of them: the Shocker actions' **Action**, **Strength** and
 **For**, and Cooldown's **Wait** (how soon it can act again) where there is
@@ -171,7 +185,7 @@ last began.
 *Change:* the **Level** of the Compare that's on below 0.65 (what counts as
 kneeling), the Delays' **Wait** (keep the one into Branch the longest).
 
-**Drop to your knees.** One press starts a 10 second countdown, with beeps
+**Kneel countdown.** One press starts a 10 second countdown, with beeps
 straight away and after 2.5, 5, 7.5 and 9 seconds. Kneel before it ends and it
 stops: no more beeps, and you can get up again. Otherwise it acts. Nothing
 starts if you're already kneeling, lying down or AFK, and going AFK calls it
@@ -182,7 +196,7 @@ keep it under Cooldown's **Wait**), the **Level** of the Compare that's on
 below 0.65 (what counts as kneeling).
 
 **Kneel or else.** For those who refuse. One press starts the same 10 second
-countdown as Drop to your knees. If it runs out, it acts every 7 seconds,
+countdown as Kneel countdown. If it runs out, it acts every 7 seconds,
 stronger and longer each time: from 20% for half a second to 90% for 1.5
 seconds. Stay kneeling for 1.5 seconds and it's over. It never acts while
 you're down, but bobbing down doesn't end it.
@@ -227,7 +241,7 @@ silence. Stops while you're AFK.
 *Change:* the **Level** of the Compare that's on below 0.15 (how loud counts),
 the Holds' **On after** (10 s and 15 s).
 
-**Edge breaker.** Edge and deny with teeth: the moment your toy is cut off, it
+**Shock at the edge.** Edge and deny with teeth: the moment your toy is cut off, it
 acts too. It can act again while you're denied, if they ease off and then stay
 deep for another 8 seconds.
 *Change:* as for Edge and deny.
@@ -236,7 +250,7 @@ deep for another 8 seconds.
 off.
 *Change:* Counter's **Every** (up to 20).
 
-**Four strikes.** Each touch is worse than the last: a beep, then 20%, 40% and
+**Worse each touch.** Each touch is worse than the last: a beep, then 20%, 40% and
 60%. It starts over after the fourth, or after 30 seconds without a touch.
 Touches within 5 seconds of the last don't count.
 *Change:* the Shocker actions' **Strength**, Hold's **On after**.
@@ -274,7 +288,7 @@ broken!" pops up. Waits while you're AFK.
 move), **Strength**.
 
 **Beg for it.** Keep begging to fill the Begging bar, teased a little as it
-rises. Fill it and "Begged well enough" pops up with 6 seconds at full.
+rises. Fill it and "Good job!" pops up with 6 seconds at full.
 *Change:* **Beg for**, **Enough**, **Reward length**, **Talking** (how loud
 counts), **Tease**, **Strength**.
 
@@ -291,10 +305,10 @@ and **Length**.
   Set master intensity low the first time.
 - **They do nothing until VRChat sends something,** so starting Hedon
   doesn't start them.
-- **AFK:** Composure waits, and Hold still, On your knees, Hush, Stay down, Freeze, Silenced and
-  Keep begging stop while you're AFK, and Kneel in time, Drop to your knees and
+- **AFK:** Composure waits, and Hold still, Kneel for a reward, Hush, Stay down, Freeze, Silenced and
+  Keep begging stop while you're AFK, and Kneel in time, Kneel countdown and
   Kneel or else spare you. The others go on with whatever VRChat sends.
-- **Turn Hush, Gagged, Hold still and On your knees off when you're done.**
+- **Turn Hush, Muted heartbeat, Hold still and Kneel for a reward off when you're done.**
   They run by themselves, without anyone touching you.
 - **When VRChat closes,** toys stop and every graph starts over.
 - **Others can set some of these off:** anyone who can touch your avatar or
@@ -323,6 +337,9 @@ and **Length**.
 ## Sharing
 
 A template you've changed is an ordinary graph: **Export** copies it, saves
-it to a file or keeps it in My templates, and **Import graph** adds one. The
-shared file names your toy and your parameters, so whoever imports it picks
-their own. Imported graphs come in switched off.
+it to a file or keeps it in My templates, and **New graph > Import a graph…**
+adds one. Keeping it as a template, you can say what it does, give it a
+category (Teasing, Rewards, Edging and denial, Rules, Chance and escalation,
+or one of your own) and add tags to find it by. They travel with the file
+when you share it. The shared file names your toy and your parameters, so
+whoever imports it picks their own. Imported graphs come in switched off.

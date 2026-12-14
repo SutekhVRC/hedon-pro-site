@@ -1,0 +1,21 @@
+<script>
+// "On this page" follows your reading, and the clip's caption says which
+// part you're in. Steps light up as you reach them.
+(() => {
+  const doc = document.querySelector("article"), cap = document.getElementById("cap");
+  const hs = [...doc.querySelectorAll("h2[id]")], steps = [...doc.querySelectorAll("ol > li")];
+  const toc = [...document.querySelectorAll(".side .toc a")];
+  doc.querySelectorAll("p > strong:first-child").forEach((s) => { if (/^(Switch|Read|Keep panic|Shockers can hurt|Start low)/.test(s.textContent)) s.parentElement.classList.add("warn"); });
+  let shown = null;
+  function spy() {
+    const line = innerHeight * .4;
+    let h = null; for (const x of hs) if (x.getBoundingClientRect().top < line) h = x;
+    toc.forEach((a) => a.classList.toggle("on", !!h && a.hash === "#" + h.id));
+    let s = null; for (const x of steps) if (x.getBoundingClientRect().top < line) s = x;
+    steps.forEach((x) => x.classList.toggle("on", x === s && s.getBoundingClientRect().bottom > line - 40));
+    if (cap && h !== shown) { shown = h; cap.innerHTML = `<b>${h ? h.textContent : cap.dataset.title}</b>${cap.dataset.line}`; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in"); }
+  }
+  addEventListener("scroll", () => requestAnimationFrame(spy), { passive: true });
+  spy();
+})();
+</script>

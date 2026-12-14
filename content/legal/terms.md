@@ -4,7 +4,7 @@ description = "The rules for using Hedon Pro: your licence, what you may not do,
 weight = 2
 +++
 
-*Last updated: 8 December 2026*
+*Last updated: 13 December 2026*
 
 These terms are between you and SutekhVRC, the maker of Hedon Pro ("we",
 "us"). By downloading, installing or using Hedon Pro you agree to them.
@@ -28,7 +28,8 @@ or use, and to use it for yourself.
 You may **not**:
 
 - **Share it:** give, upload, mirror or sell the installer, the app files,
-  or download links to anyone, or post them anywhere others can get them.
+  your license key, or download links to anyone, or post them anywhere
+  others can get them.
 - Give others access to the places we share builds in (the Patreon and its
   members-only Discord channels), for example by passing on files or your
   account.
@@ -92,7 +93,9 @@ takes away rights you have as a consumer where you live.
 
 Your membership pays for access to new builds and updates, for as long as
 it lasts. **Every build you've downloaded is yours to keep and use,
-forever**, even after your membership ends.
+forever**, even after your membership ends. Your license key unlocks the
+builds released while you're a member; builds released after your
+membership ends need a newer key, which you get by supporting again.
 
 We may update Hedon Pro, change or remove features, and stop making it.
 If you break these terms, we may end your access to new builds and

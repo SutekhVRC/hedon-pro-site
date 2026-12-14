@@ -1,17 +1,24 @@
 {% extends "base.html" %}
+{#
+  A section's own page (guide, changelog, terms): its topics on the left,
+  its words, and its pages listed in the reading column.
+#}
 {% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
 {% block description %}{{ section.description | default(value=config.description) }}{% endblock description %}
 {% block content %}
-<div class="wrap page">
-  <h1>{{ section.title }}</h1>
-  {% if section.description %}<p class="lead">{{ section.description }}</p>{% endif %}
-  <div class="prose">{{ section.content | safe }}</div>
-  {% if section.pages %}
-  <div class="list">
-    {% for page in section.pages %}
-    <a href="{{ page.permalink }}"><b>{{ page.title }}</b><span>{{ page.description }}</span></a>
-    {% endfor %}
-  </div>
-  {% endif %}
+<div class="guide no-media">
+  {% set sec = section %}{% set cur = section.path %}{% set toc = [] %}
+  {% include "partials/doc-side.html" %}
+  <article>
+    <h1>{{ section.title }}</h1>
+    {% if section.description %}<p class="lead">{{ section.description }}</p>{% endif %}
+    {{ section.content | safe }}
+    {% if section.pages %}
+    <div class="pages">
+      {% for p in section.pages %}<a href="{{ p.permalink }}"><b>{{ p.title }}</b><span>{{ p.description }}</span></a>{% endfor %}
+    </div>
+    {% endif %}
+  </article>
 </div>
 {% endblock content %}
+{% block scripts %}{% include "partials/doc-script.html" %}{% endblock scripts %}

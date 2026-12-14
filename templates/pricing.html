@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{#
+  The two plans split the window (point at one to widen it), then the
+  comparison runs straight on, with the plan names held at the top. The
+  words, tiers and rows are in content/pricing.md.
+#}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block body_class %}pg-pricing{% endblock body_class %}
+{% block content %}
+{% set x = page.extra %}
+{% set yes = '<svg class="yes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Yes"><path d="m5 12 5 5 9-10"/></svg>' %}
+{% set no = '<span class="no" aria-label="No"></span>' %}
+<div class="halves">
+  <div class="half free">
+    <p class="name">Hedon</p>
+    <p class="price">Free.</p>
+    <p class="per">Open source, for good.</p>
+    <p class="says">{{ x.free_line }}</p>
+    <div class="acts"><a class="key" href="{{ config.extra.free_app }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Get Hedon</a><a class="link" href="{{ config.extra.github }}">Source on GitHub</a></div>
+  </div>
+  <div class="half pro">
+    <video src="{{ get_url(path='videos/templates.mp4') }}" muted loop playsinline data-auto aria-hidden="true"></video>
+    <p class="name">Hedon Pro</p>
+    {% if x.price %}
+    <p class="price">{{ x.price }}</p>
+    <p class="per">a month, on Patreon</p>
+    {% else %}
+    <p class="price">On Patreon.</p>
+    <p class="per">For supporters</p>
+    {% endif %}
+    <p class="says">{{ x.pro_line }}</p>
+    {% if x.tiers %}
+    <div class="tiers">
+      {% for t in x.tiers %}<div class="tier"><b>{{ t.name }}</b><div class="amt">{{ t.price }}</div><span>{{ t.gets }}</span></div>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="acts"><a class="key lg" href="{{ config.extra.patreon }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15" cy="9.5" r="6.5"/><rect x="2.5" y="3" width="4" height="18" rx="1"/></svg>Support on Patreon</a><span style="color:var(--muted);font-size:15px">Coming soon</span></div>
+  </div>
+  <div class="cue" aria-hidden="true">What's in each<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div>
+</div>
+
+<div class="compare">
+  <div class="colhead"><b></b><b></b><b>Hedon</b><b class="pro">Pro</b></div>
+  <div class="group reveal"><h3>In both</h3>
+    {% for c in x.compare %}{% if c.free %}
+    <div class="row"><div class="f">{{ c.what }}</div><div class="m">{{ yes | safe }}</div><div class="m">{{ yes | safe }}</div></div>
+    {% endif %}{% endfor %}
+  </div>
+  <div class="group reveal"><h3>Pro adds</h3>
+    {% for c in x.compare %}{% if not c.free %}
+    <div class="row only"><div class="f">{{ c.what }}</div><div class="m">{{ no | safe }}</div><div class="m">{{ yes | safe }}</div></div>
+    {% endif %}{% endfor %}
+  </div>
+
+  <div class="qs">
+    {% for q in x.questions %}
+    <div class="reveal{% if loop.index % 2 == 0 %} d1{% endif %}"><h4>{{ q.q }}</h4><p>{{ q.a }}{% if q.terms %} <a href="{{ get_url(path='@/legal/terms.md') }}">Read the terms</a>.{% endif %}</p></div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="close">
+  <video src="{{ get_url(path='videos/templates.mp4') }}" muted loop playsinline data-auto aria-hidden="true"></video>
+  <div class="words">
+    <h2 class="reveal">Start free. Go Pro when you want more.</h2>
+    <div class="acts reveal d1"><a class="key lg" href="{{ config.extra.free_app }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Get Hedon</a><a class="key lg" href="{{ config.extra.discord }}">{% include "partials/discord.html" %}Join the Discord</a></div>
+  </div>
+</div>
+{% endblock content %}

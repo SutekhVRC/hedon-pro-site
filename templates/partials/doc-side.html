@@ -1,0 +1,14 @@
+{# The topics beside a reading page: the section's pages, and under the open
+   one, its own headings. `sec` is the section, `cur` the open page's path. #}
+<nav class="side" aria-label="{{ sec.title }}">
+  <a class="sect{% if cur == sec.path %} on{% endif %}" href="{{ sec.permalink }}">{{ sec.title }}</a>
+  {% for p in sec.pages %}
+  <a class="topic{% if p.path == cur %} on{% endif %}" href="{{ p.permalink }}">{{ p.title }}</a>
+  {% if p.path == cur and toc | length > 1 %}<div class="toc">{% for h in toc %}<a href="{{ h.permalink }}">{{ h.title }}</a>{% endfor %}</div>{% endif %}
+  {% endfor %}
+  {% if sec.extra.note and cur != sec.path %}<p class="ext">{{ sec.extra.note | markdown(inline=true) | safe }}</p>{% endif %}
+</nav>
+<nav class="topics-m" aria-label="{{ sec.title }}">
+  <a{% if cur == sec.path %} class="on"{% endif %} href="{{ sec.permalink }}">{{ sec.title }}</a>
+  {% for p in sec.pages %}<a{% if p.path == cur %} class="on"{% endif %} href="{{ p.permalink }}">{{ p.title }}</a>{% endfor %}
+</nav>

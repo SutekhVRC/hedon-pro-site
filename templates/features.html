@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{#
+  The features as one window: their names down the left, and the one you
+  point at plays on the right, with what it is and three facts. It moves on
+  by itself while it's on screen. Then the smaller things Pro adds.
+#}
+{% block title %}{{ section.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ section.description }}{% endblock description %}
+{% block body_class %}pg-features{% endblock body_class %}
+{% block content %}
+<div class="feats" id="feats">
+  <div>
+    <h1 class="sr">{{ section.title }}</h1>
+    <ul class="fnames" id="fnames">
+      {% for p in section.pages %}<li><button>{{ p.title }}.<i></i></button></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="fshow">
+    <div class="fclips">
+      {% for p in section.pages %}
+      <div class="fclip{% if loop.first %} on{% endif %}">
+        {% if p.extra.video %}<video src="{{ get_url(path=p.extra.video) }}"{% if p.extra.image %} poster="{{ get_url(path=p.extra.image) }}"{% endif %} aria-label="{{ p.extra.alt | default(value=p.title) }}" muted loop playsinline preload="none"></video>
+        {% else %}<img src="{{ get_url(path=p.extra.image) }}" alt="{{ p.extra.alt | default(value=p.title) }}">{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% for p in section.pages %}
+    <div class="fdetail"{% if not loop.first %} hidden{% endif %}>
+      <p>{{ p.description }}<a class="link more" href="{{ p.permalink }}">More about it</a></p>
+      {% for x in p.extra.points %}<p>{{ x }}</p>{% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="also" id="also">
+  {% for a in section.extra.also %}<div class="reveal"><b>{{ a.title }}</b><span>{{ a.text }}</span></div>{% endfor %}
+</div>
+{% endblock content %}
+{% block scripts %}
+<script>
+(() => {
+  const names = [...document.querySelectorAll("#fnames button")], clips = [...document.querySelectorAll(".fclip")], details = [...document.querySelectorAll(".fdetail")];
+  let cur = -1, t0 = 0, held = false, seen = false, hover, last = 0;
+  function feat(i) {
+    if (i === cur) return; cur = i; t0 = performance.now();
+    names.forEach((b, j) => b.classList.toggle("on", j === i));
+    clips.forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.querySelector("video"); if (v) j === i ? v.play().catch(() => {}) : v.pause(); });
+    details.forEach((d, j) => { d.hidden = j !== i; if (j === i) { d.classList.remove("in"); void d.offsetWidth; d.classList.add("in"); } });
+  }
+  names.forEach((b, i) => {
+    b.onmouseenter = () => { clearTimeout(hover); hover = setTimeout(() => feat(i), 120); };
+    b.onmouseleave = () => clearTimeout(hover);
+    b.onclick = () => feat(i);
+  });
+  const box = document.getElementById("feats");
+  box.onmouseenter = () => { held = true; };
+  box.onmouseleave = () => { held = false; };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
+  // Moves on every 8 s while it's on screen and you're not pointing at it
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!seen || held) t0 += now - (last || now);
+    last = now;
+    const t = Math.min(1, (now - t0) / 8000);
+    names.forEach((b, j) => b.style.setProperty("--f", j === cur ? t * 100 + "%" : "0%"));
+    if (t >= 1) feat((cur + 1) % names.length);
+  }
+  feat(0); requestAnimationFrame(tick);
+})();
+</script>
+{% endblock scripts %}
