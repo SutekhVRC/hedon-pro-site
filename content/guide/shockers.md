@@ -63,7 +63,7 @@ Good to know:
   is still running the last one is skipped, so pulses never pile up or cut
   each other short.
 - If your hub has an **E-Stop** button and it's pressed, the hub refuses
-  every command until you release it. The hub page says so.
+  every command until you release it, and Hedon asks if its E-Stop is on.
 - The hub keeps shockers it has used awake (OpenShock's keep-alive), as it
   does with the OpenShock app.
 
@@ -72,5 +72,5 @@ Good to know:
 1. Is the shocker armed, and the hub **Connected**?
 2. Press **Beep** on the shocker's page. Nothing: check the id (and for
    OpenShock, the model) and that the shocker is on and paired with the hub.
-3. Open **Diagnostics > OSC log** and type `pishock` in the filter: every
+3. Open **Diagnostics > App log** and type `pishock` in the filter: every
    command is listed with what was sent or why it was skipped.

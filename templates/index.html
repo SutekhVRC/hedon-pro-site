@@ -16,8 +16,10 @@
   <div class="stage" id="stage" style="--e:0">
     <div class="frame" id="frame">
       <div class="ingame">
-        {% include "partials/avatar.html" %}
-        <div class="loading" id="loading"><i></i></div>
+        {# The template's clip, never cropped: its own poster, blurred,
+           fills whatever the frame's shape leaves #}
+        <img class="fill" id="tfill" alt="">
+        <video id="tclip" muted playsinline preload="auto"></video>
         <div class="label"><b id="tName"></b><span id="tMood"></span></div>
         <div class="caption"><span id="cap"></span></div>
       </div>
@@ -39,7 +41,6 @@
       <h1>{{ section.extra.headline }}</h1>
       <div class="acts">
         <p class="lead">{{ section.extra.lead }}</p>
-        <a class="key lg" href="{{ config.extra.discord }}">{% include "partials/discord.html" %}Join the Discord</a>
         <span class="soon" style="font-size:14px;color:var(--muted)">{{ section.extra.soon }}</span>
       </div>
     </div>
@@ -72,11 +73,11 @@
 </div>
 
 <div class="close">
-  <video src="{{ get_url(path='videos/templates.mp4') }}" muted loop playsinline data-auto></video>
+  <video src="{{ get_url(path='videos/calm.mp4') }}" poster="{{ get_url(path='images/clips/calm.jpg') }}" muted loop playsinline data-auto></video>
   <div class="words">
     <h2 class="reveal">{{ section.extra.close_title }}</h2>
     <p class="lead reveal d1">{{ section.extra.close_text }}</p>
-    <div class="acts reveal d2"><a class="key lg" href="{{ config.extra.discord }}">{% include "partials/discord.html" %}Join the Discord</a><a class="link" href="{{ get_url(path='@/pricing.md') }}">Pricing<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="acts reveal d2"><a class="key lg" href="{{ config.extra.discord }}">{% include "partials/discord.html" %}Join the Discord</a><a class="link" href="{{ get_url(path='@/pricing.md') }}">Get Hedon<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </div>
 
@@ -87,43 +88,52 @@
 <script>
 const $ = (id) => document.getElementById(id);
 
-/* Each template is keyframes over its stretch of scroll (t from 0 to 1).
-   Numbers ease between keyframes; anything else holds until the next. */
+/* Each template is keyframes over its clip (t from 0 at its start to 1 at
+   its end), so the panel follows the footage. Numbers ease between
+   keyframes; anything else holds until the next. */
 const T = [
-  { name: "Kneel in time", mood: "Dominance", used: ["In", "Shock"], in: ["How upright", "you"], uses: "Partner's touch · how upright you are · shocker",
+  { name: "Kneel in time", clip: "kneel", mood: "Dominance", used: ["In", "Shock"], in: ["How upright", "you"], uses: "Partner's touch · how upright you are · shocker",
     steps: ["Partner's touch", "Three beeps", "Kneeling?", "Or else"],
-    caps: [[0, "Your partner taps your shoulder."], [.22, "Three beeps. Kneel."], [.55, "Still standing?"], [.72, "The collar decides."], [.9, "Down. Good."]],
-    keys: [[0, { In: 100, step: 0 }], [.25, { beep: 1, step: 1 }], [.31, { beep: 0 }], [.37, { beep: 1 }], [.43, { beep: 0 }], [.49, { beep: 1 }], [.54, { beep: 0, step: 2 }], [.7, { In: 100, vib: 1, step: 3 }], [.82, { vib: 0 }], [.86, { In: 100 }], [.97, { In: 15 }]] },
-  { name: "Beg for it", mood: "Submission", used: ["In", "Toy", "Stream"], in: ["Your voice", "begging"], bar: "Begging", uses: "Your mic · toy · stream overlay",
+    // Timed to the clip (11 s): booped at 2 s, beeps at 2, 3.5 and 5 s, still up at 6.5 s, down by 7.5 s
+    caps: [[0, "Your partner boops your nose."], [.18, "Three beeps. Kneel."], [.47, "Still standing?"], [.59, "The collar decides."], [.66, "Down. Good."]],
+    keys: [[0, { In: 100, step: 0 }], [.18, { beep: 1, step: 1 }], [.22, { beep: 0 }], [.32, { beep: 1 }], [.36, { beep: 0 }], [.45, { beep: 1 }], [.49, { beep: 0, step: 2 }], [.59, { In: 100, vib: 1, step: 3 }], [.64, { vib: 0, In: 100 }], [.69, { In: 15 }], [.94, { In: 15 }], [1, { In: 55 }]] },
+  { name: "Beg for it", clip: "beg", mood: "Submission", used: ["In", "Toy", "Stream"], in: ["Your voice", "begging"], bar: "Begging", uses: "Your voice · toy · stream overlay",
     steps: ["Begging", "The bar fills", "A little tease", "Good job!"],
-    caps: [[0, "Beg for it."], [.22, "Every word fills the bar for chat."], [.48, "Louder."], [.78, "Good job!."]],
-    keys: [[0, { In: 0, Toy: 0, Bar: 0, step: 0 }], [.06, { In: 70 }], [.12, { In: 35 }], [.18, { In: 80, Bar: 12 }], [.24, { In: 40, Toy: 15, step: 1 }], [.32, { In: 85, Bar: 35, Toy: 20, step: 2 }], [.4, { In: 45, Toy: 25 }], [.48, { In: 95, Bar: 60, Toy: 35 }], [.56, { In: 55 }], [.64, { In: 100, Bar: 85, Toy: 45 }], [.76, { In: 90, Bar: 100, Toy: 50 }], [.78, { In: 0, Toy: 100, pop: "Good job!", step: 3 }], [.98, { Toy: 100 }]] },
-  { name: "Silenced", mood: "Voice", used: ["In", "Shock"], in: ["Your mic", "gag on"], uses: "Avatar toggle · your mic · shocker",
+    // Timed to the clip (7.4 s): begging from the start, hands together at 2 s, leaning in at 4 s, rewarded at 5.3 s
+    caps: [[0, "Beg for it."], [.27, "Every word fills the bar for chat."], [.54, "Louder."], [.72, "Good job!"]],
+    keys: [[0, { In: 0, Toy: 0, Bar: 0, step: 0 }], [.04, { In: 70 }], [.1, { In: 35 }], [.16, { In: 80, Bar: 12 }], [.22, { In: 40, Toy: 15, step: 1 }], [.3, { In: 85, Bar: 35, Toy: 20, step: 2 }], [.38, { In: 45, Toy: 25 }], [.46, { In: 95, Bar: 60, Toy: 35 }], [.54, { In: 60 }], [.6, { In: 100, Bar: 85, Toy: 45 }], [.7, { In: 90, Bar: 100, Toy: 50 }], [.72, { In: 0, Toy: 100, pop: "Good job!", step: 3 }], [.98, { Toy: 100 }]] },
+  { name: "Silenced", clip: "silenced", mood: "Voice", used: ["In", "Shock"], in: ["Your voice", "gag on"], uses: "Avatar toggle · your voice · shocker",
     steps: ["Gag on", "Beep: 2 s to finish", "Still talking", "It acts"],
-    caps: [[0, "The gag goes on."], [.2, "One beep: two seconds to finish."], [.5, "Still talking?"], [.7, "It buzzes."]],
-    keys: [[0, { In: 0, step: 0 }], [.2, { beep: 1, step: 1 }], [.27, { beep: 0 }], [.35, { In: 70 }], [.42, { In: 30 }], [.5, { In: 85, step: 2 }], [.58, { In: 40 }], [.66, { In: 90 }], [.7, { vib: 1, step: 3 }], [.88, { vib: 0, In: 0 }]] },
-  { name: "Denied", mood: "Edging", used: ["Toy", "Stream"], bar: "Edge", uses: "SPS / TPS · toy · stream overlay",
+    // Timed to the clip (10.6 s): gag on at 0.5 s, talking at 4 s, it acts at 5.3 s, hands over the mouth from 7 s
+    caps: [[0, "The gag goes on."], [.14, "One beep: two seconds to finish."], [.36, "Still talking?"], [.5, "It buzzes."], [.66, "Quiet now."]],
+    keys: [[0, { In: 0, step: 0 }], [.14, { beep: 1, step: 1 }], [.19, { beep: 0 }], [.36, { In: 70, step: 2 }], [.41, { In: 30 }], [.46, { In: 90 }], [.5, { vib: 1, step: 3 }], [.6, { vib: 0 }], [.62, { In: 40 }], [.66, { In: 0 }]] },
+  { name: "Denied", clip: "denied", mood: "Edging", used: ["Toy", "Stream"], bar: "Edge", uses: "SPS / TPS · toy · stream overlay",
     steps: ["Deep, with SPS", "The Edge bar fills", "Denied!", "Back after 4 s"],
-    caps: [[0, "Your partner keeps going."], [.25, "The Edge bar fills for chat."], [.66, "Eight seconds: denied."], [.86, "Left alone for four, it comes back."]],
-    keys: [[0, { Toy: 70, Bar: 0, step: 0 }], [.25, { Toy: 90, step: 1 }], [.64, { Bar: 100, Toy: 95 }], [.66, { Toy: 0, pop: "Denied!", step: 2 }], [.85, { Bar: 0, Toy: 0, step: 3 }], [.97, { Toy: 60 }]] },
-  { name: "On a leash", mood: "Cute", used: ["In", "Toy"], in: ["Leash", "held"], uses: "PhysBone · toy",
+    // Timed to the clip (9.2 s): building from 2 s, cut off at 5 s, again at 6.5 s
+    caps: [[0, "Your partner keeps going."], [.22, "The Edge bar fills for chat."], [.54, "Eight seconds: denied."], [.71, "Left alone for four, it comes back."]],
+    keys: [[0, { Toy: 70, Bar: 0, step: 0 }], [.22, { Toy: 90, step: 1 }], [.52, { Bar: 100, Toy: 95 }], [.54, { Toy: 0, pop: "Denied!", step: 2 }], [.71, { Bar: 0, Toy: 0, step: 3 }], [.82, { Toy: 60 }]] },
+  { name: "On a leash", clip: "leash", mood: "Cute", used: ["In", "Toy"], in: ["Leash", "held"], uses: "PhysBone · toy",
     steps: ["Leash held", "A low hum", "Harder pulls, more"],
-    caps: [[0, "Someone takes your leash."], [.25, "A low hum."], [.5, "Pull harder, and it answers."]],
-    keys: [[0, { In: 0, Toy: 0, step: 0 }], [.2, { In: 20, Toy: 15, step: 1 }], [.45, { In: 25, Toy: 18 }], [.55, { In: 80, Toy: 75, step: 2 }], [.65, { In: 35, Toy: 35 }], [.75, { In: 95, Toy: 90 }], [.88, { In: 20, Toy: 18 }]] },
-  { name: "Loading tease", mood: "Fun", used: ["Toy"], uses: "VRChat world events · toy",
+    // Timed to the clip (8 s): taken at 1.5 s, a hard pull at 3 s, led away at 6 s
+    caps: [[0, "Someone takes your leash."], [.22, "A low hum."], [.37, "Pull harder, and it answers."], [.76, "Come along."]],
+    keys: [[0, { In: 0, Toy: 0, step: 0 }], [.19, { In: 20, Toy: 15, step: 1 }], [.33, { In: 25, Toy: 18 }], [.37, { In: 80, Toy: 75, step: 2 }], [.45, { In: 30, Toy: 30 }], [.7, { In: 25, Toy: 20 }], [.76, { In: 100, Toy: 95 }], [.88, { In: 60, Toy: 55 }]] },
+  { name: "Loading tease", clip: "loading", mood: "Fun", used: ["Toy"], uses: "VRChat world events · toy",
     steps: ["A world loads", "Slow waves", "Loaded: it stops"],
-    caps: [[0, "You hop to a new world."], [.18, "The loading screen is a treat."], [.86, "Loaded. Hop again?"]],
-    keys: [[0, { Toy: 0, load: 0, step: 0 }], [.15, { load: 1, step: 1 }], [.25, { Toy: 70 }], [.35, { Toy: 25 }], [.45, { Toy: 75 }], [.55, { Toy: 25 }], [.65, { Toy: 75 }], [.75, { Toy: 25 }], [.84, { Toy: 60, load: 1 }], [.86, { Toy: 0, load: 0, step: 2 }]] },
+    // Timed to the clip (12.6 s): the load starts at 1.2 s and ends at 8.8 s; a wave every 4 s
+    caps: [[0, "You hop to a new world."], [.12, "The loading screen is a treat."], [.7, "Loaded. Hop again?"]],
+    keys: [[0, { Toy: 0, step: 0 }], [.1, { Toy: 0, step: 1 }], [.22, { Toy: 75 }], [.38, { Toy: 20 }], [.54, { Toy: 75 }], [.68, { Toy: 30 }], [.7, { Toy: 0, step: 2 }]] },
 ];
 const INTRO = 0.9;          // the opening: clip full window, drawing into the stage
 const HOLD = 0.5;           // a short pinned beat after it, then the page moves on
-const DUR = 9000;           // each template plays for this long, on its own
+const DUR = 9000;           // how long one shows if its clip won't play
+const CLIPS = "{{ get_url(path='videos') }}/", POSTERS = "{{ get_url(path='images/clips') }}/";
+const V = $("tclip");
 $("story").style.height = `calc(${INTRO + HOLD} * 100svh + 100svh)`;
 
-let cur = 0, t0 = 0, started = false, held = false, shown = -1, lastCap = "", hoverT;
+let cur = 0, started = false, settled = false, held = false, shown = -1, lastCap = "", hoverT, stuck;
 function go(i) {
   if (i === cur && started) return;
-  cur = i; t0 = performance.now(); started = true;
+  cur = i; start();
   $("frame").classList.remove("swipe"); void $("frame").offsetWidth; $("frame").classList.add("swipe");
   setTimeout(() => { show(i); shown = i; lastCap = ""; }, 300);
 }
@@ -136,9 +146,25 @@ T.forEach((t, i) => {
   $("rail").append(b);
 });
 $("rail").insertAdjacentHTML("beforeend", '<a href="{{ get_url(path='@/templates.md') }}">All {{ tcount }}</a>');
-// Pointing at the clips holds them, so you can read the panel
-$("frame").onmouseenter = () => { held = performance.now(); };
-$("frame").onmouseleave = () => { if (held) t0 += performance.now() - held; held = false; };
+// Once the stage has settled, pointing at the clips holds them, so you can
+// read the panel (the full-window opening keeps playing)
+$("frame").onmouseenter = () => { if (!settled) return; held = true; V.pause(); };
+$("frame").onmouseleave = () => { if (!held) return; held = false; V.play().catch(() => {}); };
+
+// The opening loops the first clip; once the stage settles, each clip plays
+// once from the start and the next one follows
+function start() {
+  started = true; V.loop = false;
+  if (shown === cur) { V.currentTime = 0; if (!held) V.play().catch(() => {}); }
+}
+function load(i) {
+  const c = T[i].clip;
+  V.src = CLIPS + c + ".mp4"; V.poster = $("tfill").src = POSTERS + c + ".jpg";
+  V.loop = !started; clearTimeout(stuck);
+  if (!held) V.play().catch(() => {});
+}
+V.onended = () => { if (started && !held) go((cur + 1) % T.length); };
+V.onerror = () => { clearTimeout(stuck); stuck = setTimeout(() => go((cur + 1) % T.length), DUR); };
 
 function at(keys, t) {
   // The state at t: numbers eased between keyframes, the rest held
@@ -148,7 +174,7 @@ function at(keys, t) {
     if (kt > t) break;
     for (const [k, v] of Object.entries(kv)) s[k] = v;
     const next = keys[i + 1];
-    if (next) for (const [k, v] of Object.entries(next[1])) if (typeof v === "number" && typeof s[k] === "number" && k !== "step" && k !== "beep" && k !== "vib" && k !== "load") {
+    if (next) for (const [k, v] of Object.entries(next[1])) if (typeof v === "number" && typeof s[k] === "number" && k !== "step" && k !== "beep" && k !== "vib") {
       const f = Math.min(1, (t - kt) / (next[0] - kt)); s[k] = s[k] + (v - s[k]) * f;
     }
   }
@@ -159,6 +185,7 @@ const meter = (k, v) => { $(tile[k]).style.setProperty("--v", (v || 0) + "%"); $
 
 function show(i) {
   const t = T[i];
+  load(i);
   $("tName").textContent = t.name; $("tMood").textContent = t.mood; $("hUses").textContent = t.uses;
   for (const k of ["Toy", "Shock", "In", "Stream"]) $("o" + k).classList.toggle("idle", !t.used.includes(k));
   $("inName").textContent = t.in ? t.in[0] : "Input"; $("inSub").textContent = t.in ? t.in[1] : "";
@@ -170,19 +197,20 @@ function frame() {
   const y = scrollY - $("story").offsetTop, H = innerHeight;
   const e = Math.max(0, Math.min(1, y / (INTRO * H * .8)));
   $("stage").style.setProperty("--e", 1 - Math.pow(1 - e, 3));
-  if (!started && e > .9) { started = true; t0 = performance.now(); }
+  settled = e > .9;
+  if (!started && settled) start();
+  // Scrolled back up to the opening: it plays, even under the pointer
+  if (!settled && held) { held = false; V.play().catch(() => {}); }
 }
 function play(now) {
   requestAnimationFrame(play);
   if (shown === -1) { show(0); shown = 0; }
   if (shown !== cur) return;
-  const t = started ? Math.min(1, ((held || now) - t0) / DUR) : 0;
-  if (t >= 1 && !held) { go((cur + 1) % T.length); return; }
+  const t = started && V.duration ? Math.min(1, V.currentTime / V.duration) : 0;
   const tp = T[cur], s = at(tp.keys, t);
   meter("Toy", s.Toy); meter("In", s.In); meter("Bar", s.Bar);
   $("cBeep").classList.toggle("beep", !!s.beep); $("cVib").classList.toggle("vib", !!s.vib);
   $("pop").textContent = s.pop || ""; $("pop").classList.toggle("show", !!s.pop);
-  $("loading").classList.toggle("on", !!s.load); $("loading").firstElementChild.style.width = s.load ? Math.min(100, t / .86 * 100) + "%" : "0";
   document.querySelectorAll(".step").forEach((el, j) => { el.classList.toggle("on", j <= (s.step ?? -1)); el.style.setProperty("--f", j <= (s.step ?? -1) ? "100%" : "0%"); });
   const cap = [...tp.caps].reverse().find(([ct]) => ct <= t)?.[1] ?? tp.caps[0][1];
   if (cap !== lastCap) { const c = $("cap"); c.textContent = cap; c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); lastCap = cap; }
@@ -192,12 +220,12 @@ addEventListener("scroll", () => requestAnimationFrame(frame), { passive: true }
 addEventListener("resize", frame);
 frame(); requestAnimationFrame(play);
 
-/* What else it does (true to the feature pages; clips are placeholders) */
+/* What else it does (true to the feature pages) */
 const F = [{% for f in section.extra.feats %}
   { n: {{ f.name | json_encode | safe }}, clip: {{ f.clip | default(value="") | json_encode | safe }}, tag: {{ f.tag | json_encode | safe }}, line: {{ f.line | json_encode | safe }}, facts: {{ f.facts | json_encode | safe }}, link: {% if f.page %}{{ get_url(path=f.page) | json_encode | safe }}{% else %}""{% endif %} },{% endfor %}
 ];
 const VIDEOS = "{{ get_url(path='videos') }}/";
-const AV = document.querySelector(".stage .ingame svg")?.outerHTML || "";
+
 F.forEach((f, i) => {
   const b = document.createElement("button"); b.innerHTML = `${f.n}<i></i>`;
   b.onmouseenter = () => { clearTimeout(fHover); fHover = setTimeout(() => feat(i), 120); };
@@ -205,7 +233,7 @@ F.forEach((f, i) => {
   b.onclick = () => feat(i);
   const li = document.createElement("li"); li.append(b); $("fnames").append(li);
   const c = document.createElement("div"); c.className = "fclip";
-  c.innerHTML = `<span class="tag">${f.tag}</span>` + (f.clip ? `<video src="${VIDEOS}${f.clip}" muted loop playsinline preload="metadata"></video>` : `<div class="ingame">${AV}</div>`);
+  c.innerHTML = `<span class="tag">${f.tag}</span>` + (f.clip ? `<video src="${VIDEOS}${f.clip}" poster="${POSTERS}${f.clip.replace(/\.mp4$/, ".jpg")}" muted loop playsinline preload="metadata"></video>` : `<div class="ingame"></div>`);
   $("fclips").append(c);
 });
 let fCur = -1, fT0 = 0, fHover, fHeld = false, fSeen = false;
@@ -238,7 +266,7 @@ const STEPS = [
   { t: "Keep score", p: "Hold to beg and watch your voice. Then add a bar that fills while you keep begging and drains when you go quiet.", b: "Add the Begging bar", show: ["nVoice"], tryIt: true },
   { t: "Tease", p: "Beg to fill the bar. Then wire it to Nora, so the fuller it gets, the more she teases.", b: "Wire it to Nora", show: ["nVoice", "nBar"], wires: ["w1"], tryIt: true },
   { t: "Give a reward", p: "Fill it well enough and it's six seconds at full, with chat watching the bar on stream.", b: "Add the reward", show: ["nVoice", "nBar", "nToy"], wires: ["w1", "w2"], tryIt: true },
-  { t: "That's Beg for it.", p: "The real template, knobs and all. Beg until you've Good job!. Hedon Pro has {{ tcount }} like it.", b: "Start again", show: ["nVoice", "nBar", "nToy", "nStream"], wires: ["w1", "w2", "w3"], tryIt: true },
+  { t: "That's Beg for it.", p: "The real template, knobs and all. Beg until you've earned it. Hedon Pro has {{ tcount }} like it.", b: "Start again", show: ["nVoice", "nBar", "nToy", "nStream"], wires: ["w1", "w2", "w3"], tryIt: true },
 ];
 let ts = 0, begging = false, fill = 0, reward = 0, earned = false, last = performance.now();
 function wires() {

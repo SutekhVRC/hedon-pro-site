@@ -1,6 +1,6 @@
 +++
 title = "Graphs and templates"
-description = "Create your own systems from inputs, outputs and devices: a touch starts a toy, a word sets off a shocker, a kneel earns a reward."
+description = "Wire up your own rules: a touch starts a toy, talking sets off a shocker, a kneel earns a reward."
 weight = 1
 [extra]
 image = "images/templates.png"
@@ -19,24 +19,24 @@ line = "Or start from 43 templates and tune a few knobs."
 tags = ["Timers", "Counters", "Chance", "Logic", "No wiring needed"]
 +++
 
-A graph is a system of logical node elements that you can wire together for complex interactions. On the left, what Hedon listens
-to: a touch, your voice, how you move (from VRChat or SteamVR tracking data), etc. On the right, what it drives: a toy, a
-shocker, your avatar. In between, boxes that decide when, how strong and
-for how long. Each toy's own settings are already a small graph; Pro lets
+A graph is boxes wired together. On the left, what Hedon listens to: a
+touch, your voice, how you move (in VRChat or SteamVR). On the right, what
+it drives: a toy, a shocker, your avatar. In between, boxes that decide
+when, how strong and for how long. Each toy's own settings are already a small graph; Pro lets
 you make your own, or start from a template.
 
 ## Templates
 
-Pick one, choose what starts it (an avatar parameter, a PhysBone, SPS or
-TPS, your voice, how you move or stand, from VRChat or SteamVR tracking data) and what it drives (a toy, a shocker), and it
+Pick one, choose what starts it (a parameter, a PhysBone, SPS or TPS,
+your voice, how you move) and what it drives (a toy, a shocker), and it
 runs. The rest is tucked into one box with a few knobs: how long, how
 strong, how often.
 
-- **SPS and touch:** slow burns, edge and deny, earn it, roulette, headpats,
+- **SPS and touch:** slow burns, edge and deny, twenty strokes, roulette, headpats,
   a leash that hums when it's pulled.
 - **Voice and movement:** hold still, stay on your knees, hush, beg for it.
 - **Shocker:** warnings that turn into consequences, countdowns to kneel,
-  freeze, silenced, four strikes. Beeps and vibrations as they come; shocks
+  freeze, silenced, three strikes. Beeps and vibrations as they come; shocks
   only if you build them in.
 - **Stream:** meters and pop-ups for your viewers.
 - **In VR:** hands behind your head, bound hands, stay put, bow down.

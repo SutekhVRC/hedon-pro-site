@@ -27,8 +27,8 @@ keep it to yourself.
 ## Entering it
 
 1. In Hedon Pro, open **License key** (or **Settings > About**).
-2. Paste the key and click **Save**, or click **Open a key file** and pick
-   the file from Discord.
+2. Click **Paste**, then **Unlock**. Or click **Or open the .hedon-key
+   file** and pick the file from Discord.
 3. Click **Restart now**.
 
 **Settings > About** then says who it's licensed to. **Change key** there
@@ -40,9 +40,8 @@ Run **/key** again. Each run gives you a new key, and any of them works.
 
 ## If your key stops working
 
-A key unlocks the builds released while you're supporting. If a new build
-says your key is too old, run **/key** for a fresh one. If you've stopped
-supporting, the builds you already have keep working.
+If you stop supporting, the builds you already have keep working; you
+just lose access to new ones until you support again.
 
 A key that's been shared publicly can be blocked in later updates. If Hedon
 says yours was blocked, or that the built-in templates need a newer key,

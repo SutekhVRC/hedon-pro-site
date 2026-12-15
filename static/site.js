@@ -5,12 +5,23 @@ const solid = () => bar.classList.toggle("solid", scrollY > 10 || document.query
 addEventListener("scroll", solid, { passive: true });
 solid();
 
+const menus = document.querySelector(".menus");
 for (const m of document.querySelectorAll(".menu")) {
   const b = m.querySelector("button");
   if (!b) continue;
   let t;
   const open = (on) => {
-    document.querySelectorAll(".menu.open").forEach((o) => o !== m && o.classList.remove("open"));
+    // Only opening one closes the others (a late close here mustn't shut the
+    // one you've moved on to). Switching straight from one to another swaps
+    // the panels at once, without a fade out and back in.
+    if (on) {
+      const others = [...document.querySelectorAll(".menu.open")].filter((o) => o !== m);
+      if (others.length) {
+        menus.classList.add("swap");
+        requestAnimationFrame(() => requestAnimationFrame(() => menus.classList.remove("swap")));
+      }
+      others.forEach((o) => { o.classList.remove("open"); o.querySelector("button")?.setAttribute("aria-expanded", false); });
+    }
     m.classList.toggle("open", on);
     b.setAttribute("aria-expanded", on);
     solid();

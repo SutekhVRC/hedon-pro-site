@@ -53,7 +53,7 @@
       <a class="panel-item" href="{{ fpage ~ "#also" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><div><b>Patterns</b><span>Record from inputs, or draw</span></div></a>
       <a class="panel-item" href="{{ fpage ~ "#also" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Avatar profiles</b><span>Settings follow your avatar</span></div></a>
       <a class="panel-item" href="{{ fpage ~ "#also" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><div><b>VRChat events</b><span>Worlds loading, players joining</span></div></a>
-      <a class="panel-feature" href="{{ tpage }}"><video src="{{ get_url(path='videos/templates.mp4') }}" muted loop playsinline preload="none" data-auto></video><div><b>Templates</b><br>Pick one, choose what starts it, and it runs.</div></a>
+      <a class="panel-feature" href="{{ tpage }}"><img src="{{ get_url(path='images/templates/teasing.jpg') }}" alt="" loading="lazy"><div><b>Templates</b><br>Pick one, choose what starts it, and it runs.</div></a>
     </div></div></div>
     <div class="menu"><button aria-expanded="false"{% if "/templates" in here %} class="here"{% endif %}>Templates{{ chev | safe }}</button><div class="panel"><div class="panel-grid">
       <a class="panel-item" href="{{ tpage ~ "#headpats" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 2.8 1.5-1.7 3-2.8 5-2.8 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21Z"/></svg><div><b>Teasing</b><span>Headpats, On a leash, Slow burn</span></div></a>
@@ -64,14 +64,14 @@
       <a class="panel-item" href="{{ get_url(path='/') ~ "#build" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg><div><b>Build your own</b><span>Start from a template, or empty</span></div></a>
     </div></div></div>
     <div class="menu"><a href="{{ get_url(path='@/guide/_index.md') }}"{% if "/guide" in here %} class="here"{% endif %}>Guide</a></div>
-    <div class="menu"><a href="{{ get_url(path='@/pricing.md') }}"{% if "/pricing" in here %} class="here"{% endif %}>Pricing</a></div>
+    <div class="menu"><a href="{{ get_url(path='@/pricing.md') }}"{% if "/pricing" in here %} class="here"{% endif %}>Get Hedon</a></div>
     <div class="menu"><a href="{{ get_url(path='@/changelog/_index.md') }}"{% if "/changelog" in here %} class="here"{% endif %}>Changelog</a></div>
   </nav>
   <div class="right"><a class="link" href="{{ config.extra.free_app }}">Get the free app</a><a class="key" href="{{ config.extra.discord }}">{{ discord_icon | safe }}Join the Discord</a></div>
   <button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <nav class="mobile-nav" aria-label="Site">
-  <a href="{{ fpage }}">Features</a><a href="{{ tpage }}">Templates</a><a href="{{ get_url(path='@/guide/_index.md') }}">Guide</a><a href="{{ get_url(path='@/pricing.md') }}">Pricing</a><a href="{{ get_url(path='@/changelog/_index.md') }}">Changelog</a><a href="{{ config.extra.free_app }}">Get the free app</a>
+  <a href="{{ fpage }}">Features</a><a href="{{ tpage }}">Templates</a><a href="{{ get_url(path='@/guide/_index.md') }}">Guide</a><a href="{{ get_url(path='@/pricing.md') }}">Get Hedon</a><a href="{{ get_url(path='@/changelog/_index.md') }}">Changelog</a><a href="{{ config.extra.free_app }}">Get the free app</a>
   <a class="key" href="{{ config.extra.discord }}">{{ discord_icon | safe }}Join the Discord</a>
 </nav>
 
@@ -81,9 +81,9 @@
   <div><b>Hedon Pro</b><br>For adults (18+). Shockers can hurt: start low, on vibrate, and only with consent. <a href="{{ get_url(path='@/legal/safety.md') }}">Play safe</a>.</div>
   <nav aria-label="More">
     <a href="{{ config.extra.patreon }}">Patreon</a><a href="{{ config.extra.discord }}">Discord</a><a href="{{ config.extra.vrchat_group }}">VRChat group</a><a href="{{ config.extra.github }}">GitHub</a>
-    <a href="{{ get_url(path='@/legal/safety.md') }}">Safety</a><a href="{{ get_url(path='@/legal/terms.md') }}">Terms</a><a href="{{ get_url(path='@/legal/privacy.md') }}">Privacy</a>
+    <a href="{{ get_url(path='@/legal/safety.md') }}">Safety</a><a href="{{ get_url(path='@/legal/terms.md') }}">Terms</a><a href="{{ get_url(path='@/legal/privacy.md') }}">Privacy</a><a href="{{ get_url(path='@/legal/credits.md') }}">Credits</a>
   </nav>
-  <p class="small">Hedon (formerly VibeCheck) is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what Hedon works with.</p>
+  <p class="small">Hedon (formerly VibeCheck) is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury, Poiyomi or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what Hedon works with.</p>
 </div></footer>
 
 <div class="age" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageText">

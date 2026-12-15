@@ -20,7 +20,7 @@
     <div class="acts"><a class="key" href="{{ config.extra.free_app }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Get Hedon</a><a class="link" href="{{ config.extra.github }}">Source on GitHub</a></div>
   </div>
   <div class="half pro">
-    <video src="{{ get_url(path='videos/templates.mp4') }}" muted loop playsinline data-auto aria-hidden="true"></video>
+    <video src="{{ get_url(path='videos/calm.mp4') }}" poster="{{ get_url(path='images/clips/calm.jpg') }}" muted loop playsinline data-auto aria-hidden="true"></video>
     <p class="name">Hedon Pro</p>
     {% if x.price %}
     <p class="price">{{ x.price }}</p>
@@ -61,7 +61,7 @@
 </div>
 
 <div class="close">
-  <video src="{{ get_url(path='videos/templates.mp4') }}" muted loop playsinline data-auto aria-hidden="true"></video>
+  <video src="{{ get_url(path='videos/calm.mp4') }}" poster="{{ get_url(path='images/clips/calm.jpg') }}" muted loop playsinline data-auto aria-hidden="true"></video>
   <div class="words">
     <h2 class="reveal">Start free. Go Pro when you want more.</h2>
     <div class="acts reveal d1"><a class="key lg" href="{{ config.extra.free_app }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Get Hedon</a><a class="key lg" href="{{ config.extra.discord }}">{% include "partials/discord.html" %}Join the Discord</a></div>

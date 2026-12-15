@@ -4,7 +4,7 @@ description = "The rules for using Hedon Pro: your licence, what you may not do,
 weight = 2
 +++
 
-*Last updated: 13 December 2026*
+*Last updated: 15 December 2026*
 
 These terms are between you and SutekhVRC, the maker of Hedon Pro ("we",
 "us"). By downloading, installing or using Hedon Pro you agree to them.
@@ -37,13 +37,13 @@ You may **not**:
   or sublicense it.
 - Present Hedon Pro, or something made from it, as your own.
 
-Supporters are what keep Pro being made. Sharing it makes that harder, so
+Supporters are what keep Pro going. Sharing it makes that harder, so
 please don't.
 
 ## Open-source parts
 
 Hedon Pro is built on the free, open-source
-[Hedon](https://github.com/SutekhVRC/VibeCheck) (Apache-2.0) and on
+[Hedon](https://github.com/SutekhVRC/Hedon) (Apache-2.0) and on
 other open-source software. Those parts stay under their own licences, and
 nothing in these terms takes away the rights those licences give you. The
 licences come with the app.
@@ -93,9 +93,8 @@ takes away rights you have as a consumer where you live.
 
 Your membership pays for access to new builds and updates, for as long as
 it lasts. **Every build you've downloaded is yours to keep and use,
-forever**, even after your membership ends. Your license key unlocks the
-builds released while you're a member; builds released after your
-membership ends need a newer key, which you get by supporting again.
+forever**, even after your membership ends. When it ends, so does your
+access to new builds, until you support again.
 
 We may update Hedon Pro, change or remove features, and stop making it.
 If you break these terms, we may end your access to new builds and
