@@ -29,7 +29,7 @@
       {% include "partials/avatar.html" %}
       {# One photo per group, shown for all its templates: it changes only
          when you move to another group #}
-      {% for g in page.extra.groups %}{% if g.photo %}<img class="shot" data-group="{{ g.id }}" src="{{ get_url(path=g.photo) }}" alt="" loading="lazy">{% endif %}{% endfor %}
+      {% for g in page.extra.groups %}{% if g.photo %}<img class="shot" data-group="{{ g.id }}" src="{{ get_url(path=g.photo) }}" alt="{{ g.name }} templates in VRChat" loading="lazy">{% endif %}{% endfor %}
       <div class="label" id="vGroup"></div>
       <div class="title"><b id="vName"></b><span id="vCap"></span><div class="tags" id="vT"></div></div>
     </div>

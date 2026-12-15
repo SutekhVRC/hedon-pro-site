@@ -6,11 +6,13 @@
   <title>{% block title %}{{ config.title }}{% endblock title %}</title>
   <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
   <meta name="rating" content="adult">
+  {# The one address for this page, whatever was added to the link #}
+  <link rel="canonical" href="{{ current_url | default(value=config.base_url ~ '/') }}">
   <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
   <link rel="icon" type="image/png" sizes="512x512" href="{{ get_url(path='favicon.png') }}">
   <link rel="apple-touch-icon" href="{{ get_url(path='favicon.png') }}">
   {# Link previews (Discord and others): the page's own title and words, and the card picture #}
-  {% set og_title = config.title %}{% set og_text = config.description %}{% set og_image = "og.png" %}
+  {% set og_title = config.extra.headline %}{% set og_text = config.description %}{% set og_image = "og.png" %}
   {% if page is defined %}{% set og_title = page.title ~ " · " ~ config.title %}{% if page.description %}{% set og_text = page.description %}{% endif %}
   {% elif section is defined and section.path != "/" %}{% set og_title = section.title ~ " · " ~ config.title %}{% if section.description %}{% set og_text = section.description %}{% endif %}{% endif %}
   <meta property="og:type" content="website">
@@ -27,7 +29,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
   {"@type":"WebSite","@id":{{ (home ~ "#site") | json_encode | safe }},"url":{{ home | json_encode | safe }},"name":{{ config.title | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"inLanguage":"en","publisher":{"@id":{{ (home ~ "#maker") | json_encode | safe }}}},
   {"@type":"Organization","@id":{{ (home ~ "#maker") | json_encode | safe }},"name":"SutekhVRC","url":"https://github.com/SutekhVRC","sameAs":[{{ config.extra.discord | json_encode | safe }},{{ config.extra.vrchat_group | json_encode | safe }}]},
-  {"@type":"SoftwareApplication","@id":{{ (home ~ "#app") | json_encode | safe }},"name":"Hedon Pro","alternateName":"VibeCheck Pro","url":{{ home | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","image":{{ get_url(path="og.png") | json_encode | safe }},"author":{"@id":{{ (home ~ "#maker") | json_encode | safe }}},"contentRating":"Adults only (18+)","isFamilyFriendly":false}
+  {"@type":"SoftwareApplication","@id":{{ (home ~ "#app") | json_encode | safe }},"name":"Hedon","alternateName":["Hedon Pro","VibeCheck","VibeCheck Pro"],"url":{{ home | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","image":{{ get_url(path="og.png") | json_encode | safe }},"author":{"@id":{{ (home ~ "#maker") | json_encode | safe }}},"contentRating":"Adults only (18+)","isFamilyFriendly":false,"offers":[{"@type":"Offer","name":"Hedon","price":"0","priceCurrency":"USD","url":{{ config.extra.free_app | json_encode | safe }}}{% set pricing = get_page(path="pricing.md") %}{% if pricing.extra.price %},{"@type":"Offer","name":"Hedon Pro","price":{{ pricing.extra.price | replace(from="$", to="") | json_encode | safe }},"priceCurrency":"USD","url":{{ pricing.permalink | json_encode | safe }}}{% endif %}]}
   {% if here_url != home %},{"@type":{% if page is defined and "/guide/" in here_url %}"TechArticle"{% else %}"WebPage"{% endif %},"@id":{{ here_url | json_encode | safe }},"url":{{ here_url | json_encode | safe }},"name":{{ og_title | json_encode | safe }},"description":{{ og_text | json_encode | safe }},"inLanguage":"en","isPartOf":{"@id":{{ (home ~ "#site") | json_encode | safe }}},"about":{"@id":{{ (home ~ "#app") | json_encode | safe }}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ home | json_encode | safe }}}{% if page is defined %}{% set parent = get_section(path=page.ancestors | last) %}{% if parent.path != "/" %},{"@type":"ListItem","position":2,"name":{{ parent.title | json_encode | safe }},"item":{{ parent.permalink | json_encode | safe }}}{% endif %},{"@type":"ListItem","position":{% if parent.path != "/" %}3{% else %}2{% endif %},"name":{{ page.title | json_encode | safe }},"item":{{ here_url | json_encode | safe }}}{% elif section is defined %},{"@type":"ListItem","position":2,"name":{{ section.title | json_encode | safe }},"item":{{ here_url | json_encode | safe }}}{% endif %}]}}{% endif %}
   ]}</script>
   <link rel="preload" href="{{ get_url(path='fonts/SourceSans3-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
