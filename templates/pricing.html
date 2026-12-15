@@ -30,6 +30,7 @@
     <p class="per">For supporters</p>
     {% endif %}
     <p class="says">{{ x.pro_line }}</p>
+    {% if x.pro_keep %}<p class="keep"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{{ x.pro_keep }}</p>{% endif %}
     {% if x.tiers %}
     <div class="tiers">
       {% for t in x.tiers %}<div class="tier"><b>{{ t.name }}</b><div class="amt">{{ t.price }}</div><span>{{ t.gets }}</span></div>{% endfor %}
