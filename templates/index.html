@@ -6,6 +6,7 @@
   the close. The words are in content/_index.md; the demos' timings are in
   the script, true to the real templates.
 #}
+{% block title %}{{ config.extra.headline }}{% endblock title %}
 {% block body_class %}pg-home{% endblock body_class %}
 {% block content %}
 {% set tdata = load_data(path="data/templates.json") %}
