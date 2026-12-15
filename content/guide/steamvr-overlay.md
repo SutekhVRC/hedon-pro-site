@@ -1,8 +1,9 @@
 +++
 title = "The wrist panel in VR"
 description = "Using, moving and hiding the panel on your wrist."
-weight = 3
+weight = 4
 [extra]
+group = "Hedon Pro"
 soon = true
 +++
 
@@ -25,13 +26,13 @@ With **Look to use** on (the default), the panel only reacts while you're
 looking at it, so it can't be pressed by accident. **Look away** sets what
 it does meanwhile:
 
-- **Fade a little** (the default): it stays, faded.
-- **Hide:** it disappears, and fades back in when you look at your wrist.
-- **Shrink to Hedon:** after a moment it shrinks to the Hedon mark (see
+- **Fade a little** (the default) keeps it there, faded.
+- **Hide** makes it disappear, and fades back in when you look at your wrist.
+- **Shrink to Hedon** shrinks it after a moment to the Hedon mark (see
   [Hiding it](#hiding-it)).
 
-Across the top: the title (grab it to move the panel), the **On / Off**
-switch, whether Hedon sees VRChat, and the resize and **−** buttons. Down
+Across the top are the title (grab it to move the panel), the **On / Off**
+switch, whether Hedon sees VRChat, and the resize and minimise buttons. Down
 the left, a button for each page. Down the right, **Panic**.
 
 ### Panic
@@ -42,16 +43,16 @@ second, until it fills. Letting go early does nothing.
 
 ### The pages
 
-- **Home:** master intensity, and a tile each for Toys, Shockers and
+- **Home** has master intensity, and a tile each for Toys, Shockers and
   Graphs showing how they're doing.
-- **Toys:** each connected toy with its battery, and **Scan** to look for
+- **Toys** lists each connected toy with its battery, and **Scan** to look for
   more (needs Hedon on).
-- **Shockers:** the hub and each shocker. Hold the trigger on **Hold to
+- **Shockers** shows the hub and each shocker. Hold the trigger on **Hold to
   arm** to arm one; a single press disarms it. Nothing can be armed while
   everything is stopped.
-- **Graphs:** a tile for each of your graphs; press one to switch it on or
+- **Graphs** has a tile for each of your graphs; press one to switch it on or
   off.
-- **Record:** record a pattern from a toy's motors, your SPS zones or TPS.
+- **Record** records a pattern from a toy's motors, your SPS zones or TPS.
   Press **Record**, then **Stop** (it stops by itself at 30 minutes). Choose
   **Plays once** or **Loops** and **Save to patterns**, or hold **Hold to
   discard**. Trim and rename it on the Patterns page later.
@@ -72,11 +73,24 @@ this avatar or for all of them.
 
 ## Hiding it
 
-The **−** button shrinks the panel to a small round **Hedon mark**. It
+The minimise button shrinks the panel to a small round **Hedon mark**. It
 glows while Hedon is on and is grey while it's off. To open the panel
 again, touch the mark with your other controller for a moment (**Touch to
 open** sets how long). Turn on **Minimized** to have the panel start that
 way.
+
+## Starting and closing with SteamVR
+
+Also in **Settings > SteamVR**:
+
+- **Start with SteamVR** has SteamVR start Hedon Pro when it starts. It
+  also shows up in SteamVR's **Settings > Startup / Shutdown > Choose
+  Startup Overlay Apps**, where you can turn it off too.
+- **Close with SteamVR** closes Hedon Pro when SteamVR shuts down, but only
+  if SteamVR started it. If you opened Hedon yourself, it stays open.
+- **Headset off stops toys** stops your toys a second after you take the
+  headset off, as with Stop. Put it back on and they carry on, unless you
+  stopped or resumed them yourself meanwhile.
 
 ## Controllers
 
@@ -92,8 +106,8 @@ SteamVR's **Settings > Controllers > Manage Controller Bindings**, choose
 
 ## If something's wrong
 
-- **No panel:** check that **Show the overlay** is on and that SteamVR is
+- **No panel?** Check that **Show the overlay** is on and that SteamVR is
   running. The log (**Settings > Troubleshooting > Logs**) has lines
   starting with "SteamVR overlay".
-- **Panel in the wrong place:** move it, or use **Reset**.
-- **SteamVR restarted:** the panel comes back by itself.
+- **Panel in the wrong place?** Move it, or use **Reset**.
+- **SteamVR restarted?** The panel comes back by itself.

@@ -1,8 +1,18 @@
 +++
 title = "Credits"
-description = "The people whose work appears on this site."
+description = "The people behind Hedon, and whose work appears on this site."
 weight = 4
 +++
+
+## Hedon
+
+- **TutiDore:** frontend developer.
+- **[DigiGhost](https://twitter.com/digi_ghost):** commissioned artist (icons and banners).
+- **[Tini](https://vrchat.com/home/user/usr_7d526959-f3ab-4226-aa82-dba613df998e):** frontend UI mockups and testing.
+- **[The Buttplug.io developers](https://buttplug.io/),** for all their work making Bluetooth toys easier for apps to use.
+
+Thanks to Googii, Buneskapp, MikuLove, Kali and Nitro for testing and
+suggestions.
 
 ## Footage
 

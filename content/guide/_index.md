@@ -1,11 +1,36 @@
 +++
 title = "Guide"
-description = "How to use what Pro adds. Hedon Pro is coming soon; these show what's in it."
+description = "Everything about Hedon, from setting it up and connecting toys and avatars to every setting and what Pro adds."
 sort_by = "weight"
 [extra]
-# Shown under the topics on every guide page
-note = "Setting up Hedon itself (toys, avatars, VRChat) is in [Hedon's wiki](https://github.com/SutekhVRC/Hedon/wiki)."
+# The topics beside each guide page, in these groups (each page names its
+# own with `group`)
+groups = ["Getting started", "Using Hedon", "Hedon Pro", "Help"]
+# Pro's own group, and the card at the end of every other guide page
+pro_group = "Hedon Pro"
+pro_card = "Hedon Pro adds graphs and 43 ready-made templates, poses and trackers, your voice, shockers and a stream overlay, on top of everything here."
 +++
 
-Setting up Hedon itself (toys, avatars, VRChat) is in
-[Hedon's wiki](https://github.com/SutekhVRC/Hedon/wiki).
+Hedon connects Bluetooth toys to your VRChat avatar using VRChat's OSC.
+It's free and open source, for Windows and Linux.
+
+**Hedon was called VibeCheck** until 0.9.0. Your settings move across by
+themselves the first time Hedon starts. If your avatar uses the app's own
+parameters, rename them from `vibecheck/...` to `hedon/...`
+([OSC API](@/guide/osc-api.md)).
+
+## Getting started
+
+1. [Get a toy that Buttplug.io supports](https://iostindex.com/?filter0ButtplugSupport=4).
+2. [Set up your Bluetooth connection](@/guide/connecting-toys.md), or use
+   [Intiface Central](@/guide/intiface-central.md) if your PC has no Bluetooth.
+3. [Download the installer](https://github.com/SutekhVRC/Hedon/releases/latest) and install Hedon.
+4. [Set up your avatar](@/guide/avatar-setup.md) with a known system, or make your own.
+5. [Set up the Hedon app](@/guide/app-setup.md).
+
+When no toys are connected, the app's home screen shows these steps as a
+checklist that ticks itself off as you go.
+
+Having problems? Try the [FAQ](@/guide/faq.md), or
+[ask in the Discord](https://discord.gg/C8ACSGSyfq). Attaching your
+[log file](@/guide/settings.md#log-files) helps a lot when you report a bug.

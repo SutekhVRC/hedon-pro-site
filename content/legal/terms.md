@@ -1,6 +1,6 @@
 +++
 title = "Terms of use"
-description = "The rules for using Hedon Pro: your licence, what you may not do, and the limits of our responsibility."
+description = "The rules for using Hedon Pro, covering your licence, what you may not do, and the limits of our responsibility."
 weight = 2
 +++
 
@@ -108,5 +108,5 @@ change means you accept the new terms.
 
 ## Contact
 
-Questions about these terms: ask in the
+Questions about these terms? Ask in the
 [Discord](https://discord.gg/C8ACSGSyfq).
