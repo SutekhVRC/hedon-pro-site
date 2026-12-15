@@ -21,7 +21,7 @@
   <meta property="og:image" content="{{ get_url(path=og_image, cachebust=true) }}">
   <meta property="og:image:alt" content="{{ og_title }}">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#f2607e">
+  <meta name="theme-color" content="#0d070c">
   {# Structured data for search engines: the site, the app, and where each page sits #}
   {% set home = config.base_url ~ "/" %}{% set here_url = current_url | default(value=home) %}
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
@@ -30,95 +30,71 @@
   {"@type":"SoftwareApplication","@id":{{ (home ~ "#app") | json_encode | safe }},"name":"Hedon Pro","alternateName":"VibeCheck Pro","url":{{ home | json_encode | safe }},"description":{{ config.description | json_encode | safe }},"applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, Linux","image":{{ get_url(path="og.png") | json_encode | safe }},"author":{"@id":{{ (home ~ "#maker") | json_encode | safe }}},"contentRating":"Adults only (18+)","isFamilyFriendly":false}
   {% if here_url != home %},{"@type":{% if page is defined and "/guide/" in here_url %}"TechArticle"{% else %}"WebPage"{% endif %},"@id":{{ here_url | json_encode | safe }},"url":{{ here_url | json_encode | safe }},"name":{{ og_title | json_encode | safe }},"description":{{ og_text | json_encode | safe }},"inLanguage":"en","isPartOf":{"@id":{{ (home ~ "#site") | json_encode | safe }}},"about":{"@id":{{ (home ~ "#app") | json_encode | safe }}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":{{ home | json_encode | safe }}}{% if page is defined %}{% set parent = get_section(path=page.ancestors | last) %}{% if parent.path != "/" %},{"@type":"ListItem","position":2,"name":{{ parent.title | json_encode | safe }},"item":{{ parent.permalink | json_encode | safe }}}{% endif %},{"@type":"ListItem","position":{% if parent.path != "/" %}3{% else %}2{% endif %},"name":{{ page.title | json_encode | safe }},"item":{{ here_url | json_encode | safe }}}{% elif section is defined %},{"@type":"ListItem","position":2,"name":{{ section.title | json_encode | safe }},"item":{{ here_url | json_encode | safe }}}{% endif %}]}}{% endif %}
   ]}</script>
-  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+  <link rel="preload" href="{{ get_url(path='fonts/SourceSans3-Bold.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+  {# Adults only: asked once per browser (site.js), decided before the page draws #}
+  <script>try{if(localStorage.getItem("hedon-adult")!=="yes")document.documentElement.classList.add("gate")}catch(e){document.documentElement.classList.add("gate")}</script>
 </head>
-<body>
-  <header class="top">
-    <div class="wrap">
-      <a class="logo" href="{{ get_url(path='/') }}"><img src="{{ get_url(path='icon.svg') }}" alt=""><span>hedon</span> <b>Pro</b></a>
-      {% set here = current_path | default(value="/") %}
-      <nav>
-        <a href="{{ get_url(path='@/features/_index.md') }}" {% if "/features" in here %}class="on"{% endif %}>Features</a>
-        <a href="{{ get_url(path='@/templates.md') }}" {% if "/templates" in here %}class="on"{% endif %}>Templates</a>
-        <a href="{{ get_url(path='@/guide/_index.md') }}" {% if "/guide" in here %}class="on"{% endif %}>Guide</a>
-        <a href="{{ get_url(path='@/changelog/_index.md') }}" {% if "/changelog" in here %}class="on"{% endif %}>Changelog</a>
-        <a href="{{ config.extra.free_app }}">Free app ↗</a>
-      </nav>
-      <a class="button main small" href="{{ config.extra.discord }}">Join the Discord</a>
-      {# Phones: the links fold into a menu (no script needed) #}
-      <details class="menu">
-        <summary aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
-        <div>
-          <a href="{{ get_url(path='@/features/_index.md') }}">Features</a>
-          <a href="{{ get_url(path='@/templates.md') }}">Templates</a>
-          <a href="{{ get_url(path='@/guide/_index.md') }}">Guide</a>
-          <a href="{{ get_url(path='@/changelog/_index.md') }}">Changelog</a>
-          <a href="{{ config.extra.free_app }}">Free app ↗</a>
-          <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
-        </div>
-      </details>
-    </div>
-  </header>
+<body class="{% block body_class %}pg-doc{% endblock body_class %}">
+{% set here = current_path | default(value="/") %}
+{% set discord_icon = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4.5A18 18 0 0 0 15.6 3l-.6 1.1a16 16 0 0 0-6 0L8.4 3A18 18 0 0 0 4 4.5 19 19 0 0 0 .8 17.3 18 18 0 0 0 6.3 20l1.1-1.6a11 11 0 0 1-1.8-.9l.5-.3a12.6 12.6 0 0 0 11.8 0l.5.3a11 11 0 0 1-1.8.9l1.1 1.6a18 18 0 0 0 5.5-2.7A19 19 0 0 0 20 4.5ZM8.5 14.8c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Zm7 0c-1.1 0-2-1-2-2.2s.9-2.2 2-2.2 2 1 2 2.2-.9 2.2-2 2.2Z"/></svg>' %}
+{% set chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' %}
+{% set tpage = get_url(path='@/templates.md') %}
+{% set fpage = get_url(path='@/features/_index.md') %}
+<header class="topbar">
+  <a href="{{ get_url(path='/') }}" aria-label="Hedon Pro home">{% include "partials/wordmark.html" %}</a>
+  <nav class="menus" aria-label="Site">
+    <div class="menu"><button aria-expanded="false"{% if "/features" in here %} class="here"{% endif %}>Features{{ chev | safe }}</button><div class="panel"><div class="panel-grid">
+      <a class="panel-item" href="{{ get_url(path='@/features/graphs.md') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7l4 9M17 7l-4 9"/></svg><div><b>Graphs and templates</b><span>Rules for what happens, 43 ready-made</span></div></a>
+      <a class="panel-item" href="{{ get_url(path='@/features/full-body-play.md') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v6l-4 6M12 14l4 6M7 11h10"/></svg><div><b>Full-body play</b><span>Kneeling, bowing, a panel on your wrist</span></div></a>
+      <a class="panel-item" href="{{ get_url(path='@/features/shockers.md') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><div><b>Shockers</b><span>PiShock and OpenShock, over USB</span></div></a>
+      <a class="panel-item" href="{{ get_url(path='@/features/stream-overlay.md') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg><div><b>Stream overlay</b><span>Let chat see it, in OBS</span></div></a>
+      <a class="panel-item" href="{{ tpage ~ "#beg-for-it" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><div><b>Your voice</b><span>Loud, quiet, muted</span></div></a>
+      <a class="panel-item" href="{{ fpage ~ "#also" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><div><b>Patterns</b><span>Record from inputs, or draw</span></div></a>
+      <a class="panel-item" href="{{ fpage ~ "#also" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Avatar profiles</b><span>Settings follow your avatar</span></div></a>
+      <a class="panel-item" href="{{ fpage ~ "#also" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><div><b>VRChat events</b><span>Worlds loading, players joining</span></div></a>
+      <a class="panel-feature" href="{{ tpage }}"><img src="{{ get_url(path='images/templates/teasing.jpg') }}" alt="" loading="lazy"><div><b>Templates</b><br>Pick one, choose what starts it, and it runs.</div></a>
+    </div></div></div>
+    <div class="menu"><button aria-expanded="false"{% if "/templates" in here %} class="here"{% endif %}>Templates{{ chev | safe }}</button><div class="panel"><div class="panel-grid">
+      <a class="panel-item" href="{{ tpage ~ "#headpats" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.5 1.1 5 2.8 1.5-1.7 3-2.8 5-2.8 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21Z"/></svg><div><b>Teasing</b><span>Headpats, On a leash, Slow burn</span></div></a>
+      <a class="panel-item" href="{{ tpage ~ "#good-pet" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><div><b>Rewards</b><span>Good pet, Beg for it, Kneel for a reward</span></div></a>
+      <a class="panel-item" href="{{ tpage ~ "#edge-and-deny" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-9"/></svg><div><b>Edging and denial</b><span>Edge and deny, Denied, Twenty strokes</span></div></a>
+      <a class="panel-item" href="{{ tpage ~ "#kneel-or-else" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5L5.5 21l2-7.5L2 9h7z"/></svg><div><b>Rules</b><span>Kneel or else, Silenced, Stay put</span></div></a>
+      <a class="panel-item" href="{{ tpage ~ "#shock-roulette" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><div><b>Chance and escalation</b><span>Jackpot, Heat, Shock roulette</span></div></a>
+      <a class="panel-item" href="{{ get_url(path='/') ~ "#build" }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg><div><b>Build your own</b><span>Start from a template, or empty</span></div></a>
+    </div></div></div>
+    <div class="menu"><a href="{{ get_url(path='@/guide/_index.md') }}"{% if "/guide" in here %} class="here"{% endif %}>Guide</a></div>
+    <div class="menu"><a href="{{ get_url(path='@/pricing.md') }}"{% if "/pricing" in here %} class="here"{% endif %}>Get Hedon</a></div>
+    <div class="menu"><a href="{{ get_url(path='@/changelog/_index.md') }}"{% if "/changelog" in here %} class="here"{% endif %}>Changelog</a></div>
+  </nav>
+  <div class="right"><a class="link" href="{{ config.extra.free_app }}">Get the free app</a><a class="key" href="{{ config.extra.discord }}">{{ discord_icon | safe }}Join the Discord</a></div>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<nav class="mobile-nav" aria-label="Site">
+  <a href="{{ fpage }}">Features</a><a href="{{ tpage }}">Templates</a><a href="{{ get_url(path='@/guide/_index.md') }}">Guide</a><a href="{{ get_url(path='@/pricing.md') }}">Get Hedon</a><a href="{{ get_url(path='@/changelog/_index.md') }}">Changelog</a><a href="{{ config.extra.free_app }}">Get the free app</a>
+  <a class="key" href="{{ config.extra.discord }}">{{ discord_icon | safe }}Join the Discord</a>
+</nav>
 
-  <main>{% block content %}{% endblock content %}</main>
+<main>{% block content %}{% endblock content %}</main>
 
-  <footer>
-    <div class="wrap">
-      <div class="links">
-        <span>Hedon Pro</span>
-        <a href="{{ config.extra.patreon }}">Patreon</a>
-        <a href="{{ config.extra.discord }}">Discord</a>
-        <a href="{{ config.extra.vrchat_group }}">VRChat group</a>
-        <a href="{{ config.extra.github }}">GitHub</a>
-        <a href="{{ get_url(path='@/legal/safety.md') }}">Safety</a>
-        <a href="{{ get_url(path='@/legal/terms.md') }}">Terms</a>
-        <a href="{{ get_url(path='@/legal/privacy.md') }}">Privacy</a>
-      </div>
-      <p>For adults (18+). Shockers can hurt: start low, on vibrate, and only with consent. <a href="{{ get_url(path='@/legal/safety.md') }}">Play safe</a>.</p>
-      <p>Hedon (formerly VibeCheck) is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what Hedon works with.</p>
-    </div>
-  </footer>
+<footer class="foot"><div class="inner">
+  <div><b>Hedon Pro</b><br>For adults (18+). Shockers can hurt: start low, on vibrate, and only with consent. <a href="{{ get_url(path='@/legal/safety.md') }}">Play safe</a>.</div>
+  <nav aria-label="More">
+    <a href="{{ config.extra.patreon }}">Patreon</a><a href="{{ config.extra.discord }}">Discord</a><a href="{{ config.extra.vrchat_group }}">VRChat group</a><a href="{{ config.extra.github }}">GitHub</a>
+    <a href="{{ get_url(path='@/legal/safety.md') }}">Safety</a><a href="{{ get_url(path='@/legal/terms.md') }}">Terms</a><a href="{{ get_url(path='@/legal/privacy.md') }}">Privacy</a><a href="{{ get_url(path='@/legal/credits.md') }}">Credits</a>
+  </nav>
+  <p class="small">Hedon (formerly VibeCheck) is not affiliated with or endorsed by VRChat, Valve, PiShock, OpenShock, VRCFury, Poiyomi or the makers of any toy or app it works with. Their names are trademarks of their owners, used here only to say what Hedon works with.</p>
+</div></footer>
 
-  <dialog class="lightbox" aria-label="Picture">
-    <img alt="">
-    <button class="close" aria-label="Close">×</button>
-  </dialog>
-  <script>
-    // Click a screenshot to see it big; a click anywhere or Esc closes it
-    (() => {
-      const box = document.querySelector(".lightbox");
-      const big = box.querySelector("img");
-      const open = (img) => {
-        big.src = img.currentSrc || img.src;
-        big.alt = img.alt;
-        box.showModal();
-      };
-      document.querySelectorAll("img.shot, .prose img").forEach((img) => {
-        img.classList.add("zoom");
-        img.tabIndex = 0;
-        img.setAttribute("role", "button");
-        img.title = "Click to see it big";
-        img.addEventListener("click", () => open(img));
-        img.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(img); }
-        });
-      });
-      box.addEventListener("click", () => box.close());
-    })();
-    // Clips play while on screen; with reduced motion they wait for a
-    // press (the feature pages give them controls, the cards keep the still)
-    (() => {
-      const clips = document.querySelectorAll("video.clip");
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        clips.forEach((v) => { if (v.classList.contains("shot")) v.controls = true; });
-        return;
-      }
-      const seen = new IntersectionObserver((all) => all.forEach((e) => {
-        if (e.isIntersecting) e.target.play().catch(() => {});
-        else e.target.pause();
-      }), { threshold: 0.25 });
-      clips.forEach((v) => seen.observe(v));
-    })();
-  </script>
+<div class="age" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageText">
+  <div class="age-box">
+    <h2 id="ageTitle">Adults only</h2>
+    <p id="ageText">Hedon is software for adult toys and adult play in VRChat. You need to be 18 or older to continue.</p>
+    <div class="acts"><button class="key lg" id="ageYes" type="button">I'm 18 or older</button><a class="link" href="https://www.google.com">Leave</a></div>
+  </div>
+</div>
+<dialog class="lightbox" aria-label="Picture"><img alt=""><button class="close-x" aria-label="Close">×</button></dialog>
+<script src="{{ get_url(path='site.js', cachebust=true) }}"></script>
+{% block scripts %}{% endblock scripts %}
 </body>
 </html>

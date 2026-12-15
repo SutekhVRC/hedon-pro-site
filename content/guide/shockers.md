@@ -19,8 +19,21 @@ PiShock or OpenShock account, and needs no internet for this.
    `/dev/ttyACM0`.
 3. Pick its **Firmware**, or press **Detect** to ask the hub. Detect needs
    the port free, so use it while Hedon is off.
-4. Add a shocker for each one paired with your hub (below), then turn
-   Hedon on. The hub shows **Connected** once it answers.
+4. Turn Hedon on, then add your shockers (below). The hub shows
+   **Connected** once it answers.
+
+## Adding a shocker
+
+**A new shocker: Pair a new shocker.** On the hub page, click **Pair a new
+shocker** (on OpenShock, pick its model first). Turn the shocker on, hold
+its button until it beeps (or its light flashes) to put it in pairing mode,
+and click **Pair**. Hedon picks an id for it and sends it a short, gentle
+vibrate: the shocker keeps that id and answers to your hub from then on. If
+it vibrated, click **It vibrated** and its page opens. It needs Hedon on and
+the hub's port chosen.
+
+**Already paired with your hub:** click **Add a paired one** and enter its
+id (below).
 
 Nothing reaches a shocker until you **arm** it on its page, and it starts
 unarmed every time. Its **safety limits** (max intensity, max duration, time
@@ -50,7 +63,7 @@ Good to know:
   is still running the last one is skipped, so pulses never pile up or cut
   each other short.
 - If your hub has an **E-Stop** button and it's pressed, the hub refuses
-  every command until you release it. The hub page says so.
+  every command until you release it, and Hedon asks if its E-Stop is on.
 - The hub keeps shockers it has used awake (OpenShock's keep-alive), as it
   does with the OpenShock app.
 
@@ -59,5 +72,5 @@ Good to know:
 1. Is the shocker armed, and the hub **Connected**?
 2. Press **Beep** on the shocker's page. Nothing: check the id (and for
    OpenShock, the model) and that the shocker is on and paired with the hub.
-3. Open **Diagnostics > OSC log** and type `pishock` in the filter: every
+3. Open **Diagnostics > App log** and type `pishock` in the filter: every
    command is listed with what was sent or why it was skipped.

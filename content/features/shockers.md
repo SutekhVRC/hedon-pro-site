@@ -3,7 +3,8 @@ title = "Shockers"
 description = "PiShock and OpenShock hubs over USB, nothing over the internet: beeps, vibrations and shocks from any graph."
 weight = 4
 [extra]
-image = "images/shockers.png"
+image = "images/clips/shockers.jpg"
+video = "videos/shockers.mp4"
 alt = "A shocker's page: its name and id, then its safety limits"
 icon = '<svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>'
 points = [

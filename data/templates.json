@@ -1,769 +1,5764 @@
 {
   "groups": [
-    "SPS",
-    "Touch",
-    "Voice and movement",
-    "VRChat",
-    "Shocker",
-    "Stream",
-    "SteamVR"
+    "Teasing",
+    "Rewards",
+    "Edging and denial",
+    "Rules",
+    "Chance and escalation"
   ],
   "templates": [
     {
       "name": "Slow burn",
-      "group": "SPS",
-      "about": "Builds up slowly and dies away slowly, however fast they go.",
-      "slug": "slow-burn"
+      "group": "Teasing",
+      "about": "Builds slowly and fades slowly, however fast they go.",
+      "tags": [
+        "gentle"
+      ],
+      "slug": "slow-burn",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Build and fade",
+          "about": "How slowly it builds up and dies away",
+          "value": "4 s",
+          "along": 0.798
+        },
+        {
+          "name": "Feel",
+          "about": "Above 1 stays gentle longer, below 1 comes on strong",
+          "value": "1.6",
+          "along": 0.306
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Edge and deny",
-      "group": "SPS",
-      "about": "Deep for 8 seconds and it all stops. It comes back once they've left you alone for 4.",
-      "slug": "edge-and-deny"
-    },
-    {
-      "name": "Earn it",
-      "group": "SPS",
-      "about": "Every stroke teases a bit more. The 20th is 8 seconds at full. A 30 second break starts the count over.",
-      "slug": "earn-it"
-    },
-    {
-      "name": "Aftershocks",
-      "group": "SPS",
-      "about": "After 5 seconds or more, three fading pulses once they stop.",
-      "slug": "aftershocks"
+      "name": "Afterglow",
+      "group": "Teasing",
+      "about": "Three fading pulses after they pull out, if it lasted 5 seconds or more.",
+      "tags": [
+        "gentle",
+        "aftercare"
+      ],
+      "slug": "aftershocks",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "How long it has to stay in before the aftershocks come",
+          "value": "5 s",
+          "along": 0.167
+        },
+        {
+          "name": "First aftershock",
+          "about": "Strength of the first pulse after pulling out",
+          "value": "80%",
+          "along": 0.8
+        },
+        {
+          "name": "Second aftershock",
+          "about": "Strength of the second pulse",
+          "value": "50%",
+          "along": 0.5
+        },
+        {
+          "name": "Third aftershock",
+          "about": "Strength of the last pulse",
+          "value": "25%",
+          "along": 0.25
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "Ping-pong",
-      "group": "SPS",
+      "group": "Teasing",
       "about": "Two motors take turns while you're touched.",
-      "slug": "ping-pong"
+      "tags": [
+        "two toys"
+      ],
+      "slug": "ping-pong",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "First toy",
+        "Second toy"
+      ],
+      "knobs": [
+        {
+          "name": "First motor's turn",
+          "about": "How long the first motor plays",
+          "value": "2 s",
+          "along": 0.032
+        },
+        {
+          "name": "Second motor's turn",
+          "about": "How long the second motor plays",
+          "value": "2 s",
+          "along": 0.032
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "Headpats",
-      "group": "Touch",
-      "about": "A slow purr while you're being patted.",
-      "slug": "headpats"
-    },
-    {
-      "name": "Roulette",
-      "group": "Touch",
-      "about": "Each touch is a small buzz, or, one time in five, 5 seconds at full.",
-      "slug": "roulette"
-    },
-    {
-      "name": "One more touch",
-      "group": "Touch",
-      "about": "Each touch is stronger than the last, up to full on the fourth. Then it starts over.",
-      "slug": "one-more-touch"
+      "group": "Teasing",
+      "about": "A slow purr while you're patted.",
+      "tags": [
+        "pets",
+        "cute",
+        "wholesome"
+      ],
+      "slug": "headpats",
+      "listens": [
+        "Head (an avatar parameter)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Purr speed",
+          "about": "How long one purr takes: shorter is faster",
+          "value": "1.5 s",
+          "along": 0.023
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "On a leash",
-      "group": "Touch",
-      "about": "A low hum while your leash is held, and more the harder it's pulled.",
-      "slug": "leash"
+      "group": "Teasing",
+      "about": "A low hum while your leash is held, stronger the harder it's pulled.",
+      "tags": [
+        "pet play",
+        "collar"
+      ],
+      "slug": "leash",
+      "listens": [
+        "Leash (a PhysBone)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Hum when held",
+          "about": "A soft buzz while someone holds the leash",
+          "value": "15%",
+          "along": 0.15
+        },
+        {
+          "name": "Pull feel",
+          "about": "Below 1 feels strong early, above 1 only when pulled hard",
+          "value": "0.8",
+          "along": 0.143
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "Tail tease",
-      "group": "Touch",
-      "about": "Follows how much your tail is moved while someone holds it.",
-      "slug": "tail-tease"
-    },
-    {
-      "name": "Hold still",
-      "group": "Voice and movement",
-      "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
-      "slug": "hold-still"
-    },
-    {
-      "name": "On your knees",
-      "group": "Voice and movement",
-      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
-      "slug": "on-your-knees"
-    },
-    {
-      "name": "Hush",
-      "group": "Voice and movement",
-      "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
-      "slug": "hush"
-    },
-    {
-      "name": "Loud mouth",
-      "group": "Voice and movement",
-      "about": "The louder you are, the stronger it gets.",
-      "slug": "loud-mouth"
-    },
-    {
-      "name": "Gagged",
-      "group": "Voice and movement",
-      "about": "A heartbeat while your mic is muted.",
-      "slug": "gagged"
-    },
-    {
-      "name": "Chased",
-      "group": "Voice and movement",
-      "about": "The faster you run, the stronger it gets.",
-      "slug": "chased"
+      "group": "Teasing",
+      "about": "Follows your tail while someone holds and moves it.",
+      "tags": [
+        "pet play",
+        "cute"
+      ],
+      "slug": "tail-tease",
+      "listens": [
+        "Tail (a PhysBone)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How much each tail pull adds",
+          "value": "1",
+          "along": 0.2
+        },
+        {
+          "name": "Wind-down",
+          "about": "How quickly it fades after the pulls stop",
+          "value": "0.5",
+          "along": 0.5
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "Loading tease",
-      "group": "VRChat",
+      "group": "Teasing",
       "about": "Slow waves while a world loads.",
-      "slug": "loading-tease"
+      "tags": [
+        "fun",
+        "worlds"
+      ],
+      "slug": "loading-tease",
+      "listens": [
+        "Worlds loading"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Wave speed",
+          "about": "How long one wave takes: shorter is faster",
+          "value": "4 s",
+          "along": 0.065
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Watch your mouth",
-      "group": "Shocker",
-      "about": "Being loud is a warning beep, and every third time a vibration instead. No shocks.",
-      "slug": "watch-your-mouth"
+      "name": "Loud mouth",
+      "group": "Teasing",
+      "about": "The louder you are, the stronger it gets.",
+      "tags": [
+        "voice",
+        "noise"
+      ],
+      "slug": "loud-mouth",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Smoothing",
+          "about": "How slowly it follows your voice: higher is calmer",
+          "value": "0.4 s",
+          "along": 0.071
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Kneel in time",
-      "group": "Shocker",
-      "about": "A partner's touch starts three countdown beeps. Be on your knees 4.5 seconds after it, or else.",
-      "slug": "kneel-in-time"
+      "name": "Muted heartbeat",
+      "group": "Teasing",
+      "about": "A heartbeat while your mic is muted.",
+      "tags": [
+        "voice",
+        "quiet"
+      ],
+      "slug": "gagged",
+      "listens": [
+        "Your mic, muted or not"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Heartbeat",
+          "about": "How long one beat takes: shorter is faster",
+          "value": "1.2 s",
+          "along": 0.018
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Drop to your knees",
-      "group": "Shocker",
-      "about": "One press starts a 10 second countdown, beeping. Kneel before it ends and it stops.",
-      "slug": "drop-to-your-knees"
+      "name": "Run for it",
+      "group": "Teasing",
+      "about": "The faster you run, the stronger it gets.",
+      "tags": [
+        "chase",
+        "movement"
+      ],
+      "slug": "chased",
+      "listens": [
+        "How fast you move"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Smoothing",
+          "about": "How slowly it follows your speed: higher is calmer",
+          "value": "1 s",
+          "along": 0.192
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Kneel or else",
-      "group": "Shocker",
-      "about": "Drop to your knees for those who refuse: after the countdown it acts every 7 seconds, stronger and longer each time, until you've knelt for 1.5 seconds. It gives up after 8.",
-      "slug": "kneel-or-else"
+      "name": "Hip thrusts",
+      "group": "Teasing",
+      "about": "Your toy follows how hard you thrust, and every 30th is 5 seconds at full. Needs a hip tracker.",
+      "tags": [
+        "full body",
+        "movement"
+      ],
+      "slug": "thrust",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How strongly your thrusting turns into strength",
+          "value": "3",
+          "along": 0.263
+        },
+        {
+          "name": "Burst every",
+          "about": "This many thrusts set off a burst at full",
+          "value": "30 thrusts",
+          "along": 0.128
+        },
+        {
+          "name": "Burst length",
+          "about": "How long the burst runs at full",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Stay down",
-      "group": "Shocker",
-      "about": "Kneel for 3 seconds and you're to stay there. Standing up is a warning beep; get back down within 5 seconds.",
-      "slug": "stay-down"
+      "name": "Hold still",
+      "group": "Rewards",
+      "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, including your head, hands and trackers in VR.",
+      "tags": [
+        "obedience",
+        "patience"
+      ],
+      "slug": "hold-still",
+      "listens": [
+        "How fast you move",
+        "Your trackers (SteamVR)",
+        "How upright you are"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Still for",
+          "about": "How long to stay still to earn it",
+          "value": "3 s",
+          "along": 0.1
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes",
+          "value": "3 s",
+          "along": 0.048
+        },
+        {
+          "name": "Still",
+          "about": "Moving slower than this counts as still: your headset, hands and trackers, and walking",
+          "value": "3%",
+          "along": 0.03
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Freeze",
-      "group": "Shocker",
-      "about": "While a toggle is on, don't walk. It beeps as it comes on, and you have 2 seconds to stop.",
-      "slug": "freeze"
+      "name": "Kneel for a reward",
+      "group": "Rewards",
+      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+      "tags": [
+        "obedience",
+        "submission"
+      ],
+      "slug": "on-your-knees",
+      "listens": [
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Kneel for",
+          "about": "How long to stay down before it rewards you",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes",
+          "value": "2.5 s",
+          "along": 0.04
+        },
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Silenced",
-      "group": "Shocker",
-      "about": "While a gag or other toggle is on, don't talk. It beeps as it comes on, and you have 2 seconds to finish.",
-      "slug": "silenced"
-    },
-    {
-      "name": "Keep begging",
-      "group": "Shocker",
-      "about": "Keep making noise. 10 seconds of silence is a warning beep, and 15 is too long.",
-      "slug": "keep-begging"
-    },
-    {
-      "name": "Edge breaker",
-      "group": "Shocker",
-      "about": "Edge and deny with teeth: deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once they've left you alone for 4.",
-      "slug": "edge-breaker"
-    },
-    {
-      "name": "Pleasure and pain",
-      "group": "Shocker",
-      "about": "Your toy follows every stroke, and each 15th sets off the shocker.",
-      "slug": "pleasure-and-pain"
-    },
-    {
-      "name": "Four strikes",
-      "group": "Shocker",
-      "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
-      "slug": "four-strikes"
-    },
-    {
-      "name": "Shock roulette",
-      "group": "Shocker",
-      "about": "Each pull of the trigger is a click or a bang, like a six-shooter: 1 in 6, better with each click, and the sixth always goes off. Then it starts over. The bang is a vibration until you set it to Shock.",
-      "slug": "shock-roulette"
-    },
-    {
-      "name": "Arousal meter",
-      "group": "Stream",
-      "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
-      "slug": "arousal-meter"
-    },
-    {
-      "name": "Denied",
-      "group": "Stream",
-      "about": "Edge and deny for your viewers: an Edge bar fills while they're deep. At 8 seconds 'Denied!' pops up and your toy stops, until they've left you alone for 4.",
-      "slug": "denied"
-    },
-    {
-      "name": "Good pet",
-      "group": "Stream",
-      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet! Reward time' with 5 seconds at full.",
-      "slug": "good-pet"
-    },
-    {
-      "name": "Composure",
-      "group": "Stream",
-      "about": "Hold still to fill your Composure bar, and you're rewarded once it's full. Move and 'Composure broken!' pops up.",
-      "slug": "composure"
-    },
-    {
-      "name": "Beg for it",
-      "group": "Stream",
-      "about": "Keep begging to fill the Begging bar, teased a little as it rises. Fill it and 'Begged well enough' pops up with 6 seconds at full.",
-      "slug": "beg-for-it"
-    },
-    {
-      "name": "Three strikes",
-      "group": "Stream",
-      "about": "Being loud is a strike: the Strikes bar fills with a warning beep, and the third pops up 'Strike three!' with a vibration. No shocks.",
-      "slug": "three-strikes"
+      "name": "Hush",
+      "group": "Rewards",
+      "about": "Runs while you're quiet. Talking pauses it for 8 seconds.",
+      "tags": [
+        "quiet",
+        "obedience"
+      ],
+      "slug": "hush",
+      "listens": [
+        "Your voice",
+        "How upright you are"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Quiet for",
+          "about": "Talking stops it for this long",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Talking",
+          "about": "Louder than this counts as talking",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "Hands behind your head",
-      "group": "SteamVR",
-      "about": "Lace your hands behind your head and hold it for 2 seconds to be rewarded. Dropping them stops it.",
-      "slug": "hands-behind-your-head"
+      "group": "Rewards",
+      "about": "Hold your hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
+      "tags": [
+        "pose",
+        "obedience"
+      ],
+      "slug": "hands-behind-your-head",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Hold it for",
+          "about": "How long you hold the position before the reward starts",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes: shorter is faster",
+          "value": "3 s",
+          "along": 0.048
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
       "name": "Bow down",
-      "group": "SteamVR",
-      "about": "On your knees, bow your head and hold it for 2 seconds to be rewarded. Raising your head or getting up stops it.",
-      "slug": "bow-down"
+      "group": "Rewards",
+      "about": "Kneel and bow your head for 2 seconds to be rewarded. Looking up or standing stops it.",
+      "tags": [
+        "pose",
+        "submission"
+      ],
+      "slug": "bow-down",
+      "listens": [
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Bow at least",
+          "about": "How far your head is bowed: 100% is looking straight down",
+          "value": "40%",
+          "along": 0.333
+        },
+        {
+          "name": "Hold it for",
+          "about": "How long you hold the position before the reward starts",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes: shorter is faster",
+          "value": "2 s",
+          "along": 0.032
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     {
-      "name": "Thrust",
-      "group": "SteamVR",
-      "about": "Your toy follows how hard you thrust your hips, and every 30th thrust is 5 seconds at full. Needs a hip tracker.",
-      "slug": "thrust"
+      "name": "Good pet",
+      "group": "Rewards",
+      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet!' with 5 seconds at full.",
+      "tags": [
+        "pet play",
+        "praise"
+      ],
+      "slug": "good-pet",
+      "listens": [
+        "Head (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Good pet bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Pats for a reward",
+          "about": "How many headpats fill the bar",
+          "value": "10 pats",
+          "along": 0.259
+        },
+        {
+          "name": "Reward length",
+          "about": "How long the reward runs at full",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Purr",
+          "about": "How strong the purr is while you're patted",
+          "value": "40%",
+          "along": 0.4
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Composure",
+      "group": "Rewards",
+      "about": "Hold still to fill the Composure bar, and you're rewarded when it's full. Any movement pops up 'Composure broken!'",
+      "tags": [
+        "patience"
+      ],
+      "slug": "composure",
+      "listens": [
+        "How fast you move",
+        "Your trackers (SteamVR)",
+        "How upright you are"
+      ],
+      "drives": [
+        "Stream overlay: the Composure bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Still for",
+          "about": "How long you hold still to fill the bar and be rewarded",
+          "value": "5 s",
+          "along": 0.444
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes: shorter is faster",
+          "value": "3 s",
+          "along": 0.048
+        },
+        {
+          "name": "Still",
+          "about": "How little you may move and still be still: your headset, hands and trackers, and walking",
+          "value": "3%",
+          "along": 0.03
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Beg for it",
+      "group": "Rewards",
+      "about": "Beg to fill the Begging bar, teased a little as it rises. Fill it for 'Good job!' and 6 seconds at full.",
+      "tags": [
+        "begging",
+        "voice",
+        "submission"
+      ],
+      "slug": "beg-for-it",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Stream overlay: the Begging bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Beg for",
+          "about": "How long you must keep begging to fill the bar",
+          "value": "8 s",
+          "along": 0.75
+        },
+        {
+          "name": "Enough",
+          "about": "How full the bar must get: how much of the time you kept begging",
+          "value": "70%",
+          "along": 0.667
+        },
+        {
+          "name": "Reward length",
+          "about": "How long the reward runs at full",
+          "value": "6 s",
+          "along": 0.172
+        },
+        {
+          "name": "Talking",
+          "about": "How loud counts as begging",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Tease",
+          "about": "How strong the toy goes while you beg",
+          "value": "40%",
+          "along": 0.4
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Edge and deny",
+      "group": "Edging and denial",
+      "about": "Deep for 8 seconds and it all stops. It comes back once you've been left alone for 4.",
+      "tags": [
+        "tease"
+      ],
+      "slug": "edge-and-deny",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "Staying this deep this long cuts it off",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Rest for",
+          "about": "How long to stay out before it comes back",
+          "value": "4 s",
+          "along": 0.133
+        },
+        {
+          "name": "Too deep",
+          "about": "Deeper than this starts the countdown",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Shock at the edge",
+      "group": "Edging and denial",
+      "about": "Deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once you've been left alone for 4.",
+      "tags": [
+        "punishment"
+      ],
+      "slug": "edge-breaker",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Shocker: punishment",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "Staying this deep this long cuts it off, with a jolt",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Rest for",
+          "about": "How long to stay out before it comes back",
+          "value": "4 s",
+          "along": 0.133
+        },
+        {
+          "name": "Too deep",
+          "about": "Deeper than this starts the countdown",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between jolts",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        },
+        {
+          "name": "Toy strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Denied",
+      "group": "Edging and denial",
+      "about": "Edge and deny with an Edge bar for viewers. At 8 seconds 'Denied!' pops up and your toy stops, until you've been left alone for 4.",
+      "tags": [
+        "tease"
+      ],
+      "slug": "denied",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stream overlay: the Edge bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "How long they can stay deep before you're denied",
+          "value": "8 s",
+          "along": 0.778
+        },
+        {
+          "name": "Rest for",
+          "about": "How long they must leave you alone before your toy comes back",
+          "value": "4 s",
+          "along": 0.133
+        },
+        {
+          "name": "Too deep",
+          "about": "How deep counts as deep",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Twenty strokes",
+      "group": "Edging and denial",
+      "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets the count.",
+      "tags": [
+        "counting"
+      ],
+      "slug": "earn-it",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Strokes needed",
+          "about": "How many strokes earn the reward",
+          "value": "20 strokes",
+          "along": 1
+        },
+        {
+          "name": "Reward length",
+          "about": "How long the reward lasts",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Give up after",
+          "about": "A break this long loses the count",
+          "value": "30 s",
+          "along": 1
+        },
+        {
+          "name": "Stroke depth",
+          "about": "How deep counts as a stroke",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Arousal meter",
+      "group": "Edging and denial",
+      "about": "An Arousal bar fills while you're used and drains on a break. Your toy gets stronger as it fills, and near the top 'On the edge!' pops up.",
+      "tags": [
+        "build-up"
+      ],
+      "slug": "arousal-meter",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stream overlay: the Arousal bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Build up",
+          "about": "How long being used takes to fill the meter, and a break to empty it",
+          "value": "10 s",
+          "along": 1
+        },
+        {
+          "name": "On the edge at",
+          "about": "How full the meter is when 'On the edge!' pops up",
+          "value": "90%",
+          "along": 0.889
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Kneel in time",
+      "group": "Rules",
+      "about": "A partner's touch starts three beeps. Be on your knees within 4.5 seconds, or else.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "countdown"
+      ],
+      "slug": "kneel-in-time",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long before the next order counts",
+          "value": "15 s",
+          "along": 0.087
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Kneel countdown",
+      "group": "Rules",
+      "about": "A button starts a 10 second countdown, beeping. Kneel before it ends.",
+      "tags": [
+        "obedience",
+        "punishment"
+      ],
+      "slug": "drop-to-your-knees",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long before the next order counts",
+          "value": "20 s",
+          "along": 0.051
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Kneel or else",
+      "group": "Rules",
+      "about": "A countdown, then it acts every 7 seconds, stronger each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "safe word"
+      ],
+      "slug": "kneel-or-else",
+      "listens": [
+        "Order (an avatar parameter)",
+        "Let go (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneel for",
+          "about": "How long to stay down to be let off",
+          "value": "1.5 s",
+          "along": 0.05
+        },
+        {
+          "name": "Again every",
+          "about": "Time between punishments while you stand",
+          "value": "7 s",
+          "along": 0.102
+        },
+        {
+          "name": "Gives up after",
+          "about": "Punishments before it stops by itself",
+          "value": "8 times",
+          "along": 0.368
+        },
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long before the next order counts",
+          "value": "90 s",
+          "along": 0.136
+        },
+        {
+          "name": "First strength",
+          "about": "The first punishment's strength",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Last strength",
+          "about": "Punishments grow to this strength",
+          "value": "90%",
+          "along": 0.9
+        },
+        {
+          "name": "First length",
+          "about": "How long the first punishment lasts",
+          "value": "0.5 s",
+          "along": 0.027
+        },
+        {
+          "name": "Last length",
+          "about": "Punishments grow to this length",
+          "value": "1.5 s",
+          "along": 0.094
+        }
+      ]
+    },
+    {
+      "name": "Stay down",
+      "group": "Rules",
+      "about": "Kneel for 3 seconds, then stay down. Standing up is a warning beep: get back down within 5 seconds.",
+      "tags": [
+        "obedience",
+        "punishment"
+      ],
+      "slug": "stay-down",
+      "listens": [
+        "Let up (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneel for",
+          "about": "How long you kneel before it locks you down",
+          "value": "3 s",
+          "along": 0.1
+        },
+        {
+          "name": "Back down within",
+          "about": "Time to kneel again after getting up",
+          "value": "5 s",
+          "along": 0.167
+        },
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Freeze",
+      "group": "Rules",
+      "about": "While a toggle is on, don't walk. A beep, then 2 seconds to stop.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "movement"
+      ],
+      "slug": "freeze",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How fast you move"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Time to freeze",
+          "about": "How long you have to stop moving",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Moving",
+          "about": "Faster than this counts as moving",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between punishments",
+          "value": "5 s",
+          "along": 0.068
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Silenced",
+      "group": "Rules",
+      "about": "While a gag or other toggle is on, don't talk. A beep, then 2 seconds to finish.",
+      "tags": [
+        "gag",
+        "voice",
+        "punishment"
+      ],
+      "slug": "silenced",
+      "listens": [
+        "Gag (an avatar parameter)",
+        "Your voice"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Time to stop",
+          "about": "How long you have to stop talking",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Talking",
+          "about": "Louder than this counts as talking",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Again every",
+          "about": "Time between punishments while you keep talking",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Keep begging",
+      "group": "Rules",
+      "about": "Keep making noise. 10 seconds of quiet is a warning beep, and 15 is too long.",
+      "tags": [
+        "begging",
+        "voice",
+        "punishment"
+      ],
+      "slug": "keep-begging",
+      "listens": [
+        "Your voice",
+        "How upright you are"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Warning after",
+          "about": "Quiet this long gets a warning beep",
+          "value": "10 s",
+          "along": 0.333
+        },
+        {
+          "name": "Too quiet after",
+          "about": "Quiet this long gets the punishment",
+          "value": "15 s",
+          "along": 0.5
+        },
+        {
+          "name": "Quiet",
+          "about": "Softer than this counts as quiet",
+          "value": "15%",
+          "along": 0.15
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between punishments",
+          "value": "15 s",
+          "along": 0.087
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Watch your mouth",
+      "group": "Rules",
+      "about": "Being loud is a warning beep. Every third time, a vibration instead. No shocks.",
+      "tags": [
+        "voice",
+        "warnings"
+      ],
+      "slug": "watch-your-mouth",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Loud",
+          "about": "Louder than this counts as loud",
+          "value": "35%",
+          "along": 0.35
+        },
+        {
+          "name": "Punish every",
+          "about": "Every this many warnings is a punishment instead",
+          "value": "3 times",
+          "along": 0.5
+        },
+        {
+          "name": "Cooldown",
+          "about": "Time between warnings while you keep being loud",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Three strikes",
+      "group": "Rules",
+      "about": "Being loud is a strike and a warning beep. The third pops up 'Strike three!' with a vibration. No shocks.",
+      "tags": [
+        "voice",
+        "warnings"
+      ],
+      "slug": "three-strikes",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Stream overlay: the Strikes bar",
+        "Shocker: warning",
+        "Shocker: third strike"
+      ],
+      "knobs": [
+        {
+          "name": "Loud",
+          "about": "How loud is too loud",
+          "value": "35%",
+          "along": 0.35
+        },
+        {
+          "name": "Cooldown",
+          "about": "Talking on counts as another strike after this long",
+          "value": "10 s",
+          "along": 0.123
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the third strike is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the third strike lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
     },
     {
       "name": "Bound hands",
-      "group": "SteamVR",
-      "about": "Keep your hands together, as if they're tied. Pulling them apart is a warning beep, and after 1.5 seconds a vibration, again every 5 seconds until they're back. No shocks.",
-      "slug": "bound-hands"
+      "group": "Rules",
+      "about": "Keep your hands together. Pulling them apart is a warning beep, then a vibration every 5 seconds until they're back. No shocks.",
+      "tags": [
+        "bondage",
+        "pose"
+      ],
+      "slug": "bound-hands",
+      "listens": [
+        "Your hands (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Apart at",
+          "about": "How far apart your hands may be, in metres",
+          "value": "0.3 m",
+          "along": 0.143
+        },
+        {
+          "name": "Grace",
+          "about": "How long it may last before the punishment",
+          "value": "1.5 s",
+          "along": 0.034
+        },
+        {
+          "name": "Again every",
+          "about": "While it lasts, how often the punishment comes again",
+          "value": "5 s",
+          "along": 0.035
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the punishment is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the punishment lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
     },
     {
       "name": "No touching",
-      "group": "SteamVR",
-      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, and after a second a vibration, again every 4 seconds. Needs a hip tracker. No shocks.",
-      "slug": "no-touching"
+      "group": "Rules",
+      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, then a vibration every 4 seconds. Needs a hip tracker. No shocks.",
+      "tags": [
+        "bondage",
+        "denial"
+      ],
+      "slug": "no-touching",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Close at",
+          "about": "How close a hand may come to your hip tracker, in metres",
+          "value": "0.25 m",
+          "along": 0.214
+        },
+        {
+          "name": "Grace",
+          "about": "How long it may last before the punishment",
+          "value": "1 s",
+          "along": 0.017
+        },
+        {
+          "name": "Again every",
+          "about": "While it lasts, how often the punishment comes again",
+          "value": "4 s",
+          "along": 0.018
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the punishment is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the punishment lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
     },
     {
       "name": "Stay put",
-      "group": "SteamVR",
-      "about": "Set your spot and stay there. Wandering more than half a metre is a warning beep, and after 2 seconds a vibration, again every 5 seconds until you're back. No shocks.",
-      "slug": "stay-put"
+      "group": "Rules",
+      "about": "Don't wander more than half a metre from your spot. A warning beep, then a vibration every 5 seconds until you're back. A partner's boop moves your spot. No shocks.",
+      "tags": [
+        "bondage",
+        "boop"
+      ],
+      "slug": "stay-put",
+      "listens": [
+        "Your spot (SteamVR)",
+        "Move my spot (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Leash",
+          "about": "How far from your spot you may go, in metres",
+          "value": "0.5 m",
+          "along": 0.082
+        },
+        {
+          "name": "Grace",
+          "about": "How long it may last before the punishment",
+          "value": "2 s",
+          "along": 0.051
+        },
+        {
+          "name": "Again every",
+          "about": "While it lasts, how often the punishment comes again",
+          "value": "5 s",
+          "along": 0.035
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the punishment is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the punishment lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    {
+      "name": "Jackpot",
+      "group": "Chance and escalation",
+      "about": "Each touch is a small buzz. One in five is 5 seconds at full.",
+      "tags": [
+        "random",
+        "luck"
+      ],
+      "slug": "roulette",
+      "listens": [
+        "Spin (an avatar parameter)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Jackpot chance",
+          "about": "How often a touch wins the long buzz",
+          "value": "20 %",
+          "along": 0.2
+        },
+        {
+          "name": "Jackpot length",
+          "about": "How long the long buzz lasts",
+          "value": "5 s",
+          "along": 0.167
+        },
+        {
+          "name": "Small buzz",
+          "about": "Strength of the short buzz when it misses",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between spins",
+          "value": "4 s",
+          "along": 0.051
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Stronger each touch",
+      "group": "Chance and escalation",
+      "about": "Each touch is stronger than the last, full on the fourth. Then it starts over.",
+      "tags": [
+        "build-up"
+      ],
+      "slug": "one-more-touch",
+      "listens": [
+        "Touch (an avatar parameter)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Starts over after",
+          "about": "Untouched this long goes back to the first step",
+          "value": "20 s",
+          "along": 0.667
+        },
+        {
+          "name": "First touch",
+          "about": "Strength after the first touch",
+          "value": "25%",
+          "along": 0.25
+        },
+        {
+          "name": "Second touch",
+          "about": "Strength after the second touch",
+          "value": "50%",
+          "along": 0.5
+        },
+        {
+          "name": "Third touch",
+          "about": "Strength after the third touch",
+          "value": "75%",
+          "along": 0.75
+        },
+        {
+          "name": "Fourth touch",
+          "about": "Strength after the fourth touch",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Worse each touch",
+      "group": "Chance and escalation",
+      "about": "A beep, then 20%, 40% and 60%. It resets after 30 seconds untouched.",
+      "tags": [
+        "punishment",
+        "strikes"
+      ],
+      "slug": "four-strikes",
+      "listens": [
+        "Strike (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: first strike",
+        "Shocker: second strike",
+        "Shocker: third strike",
+        "Shocker: fourth strike"
+      ],
+      "knobs": [
+        {
+          "name": "Forgiven after",
+          "about": "Untouched this long starts over at the first strike",
+          "value": "30 s",
+          "along": 1
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between strikes",
+          "value": "5 s",
+          "along": 0.068
+        },
+        {
+          "name": "Second strike",
+          "about": "Strength of the second strike",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Third strike",
+          "about": "Strength of the third strike",
+          "value": "40%",
+          "along": 0.4
+        },
+        {
+          "name": "Fourth strike",
+          "about": "Strength of the last strike",
+          "value": "60%",
+          "along": 0.6
+        }
+      ]
+    },
+    {
+      "name": "Luck of the draw",
+      "group": "Chance and escalation",
+      "about": "Each touch is a vibration at a random strength, 10% to 60%, at most once every 5 seconds. No shocks.",
+      "tags": [
+        "random"
+      ],
+      "slug": "luck-of-the-draw",
+      "listens": [
+        "Draw (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Cooldown",
+          "about": "Least time between draws",
+          "value": "5 s",
+          "along": 0.035
+        },
+        {
+          "name": "Lowest",
+          "about": "The weakest a draw can be",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Highest",
+          "about": "The strongest a draw can be",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Length",
+          "about": "How long each draw lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    {
+      "name": "Heat",
+      "group": "Chance and escalation",
+      "about": "Each touch vibrates and fills the Heat meter, and the fuller it is, the stronger the next, 10% to 60%. Left alone for 10 seconds, it cools a level at a time. No shocks.",
+      "tags": [
+        "meter",
+        "build-up"
+      ],
+      "slug": "heat",
+      "listens": [
+        "Touch (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Heat bar",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Cooldown",
+          "about": "Least time between shocks",
+          "value": "3 s",
+          "along": 0
+        },
+        {
+          "name": "Levels",
+          "about": "How many touches fill the meter",
+          "value": "5",
+          "along": 0.375
+        },
+        {
+          "name": "Reset time",
+          "about": "Untouched this long, the meter cools",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Cool all at once",
+          "about": "On: the meter empties at once. Off: it drops a level every Reset time",
+          "value": "0",
+          "along": 0
+        },
+        {
+          "name": "Lowest",
+          "about": "How strong a shock is with the meter empty",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Highest",
+          "about": "How strong a shock is with the meter full",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Length",
+          "about": "How long each shock lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    {
+      "name": "Shock roulette",
+      "group": "Chance and escalation",
+      "about": "Each pull of the trigger is a click or a bang, like a six-shooter. The sixth always goes off. The bang is a vibration until you set it to Shock.",
+      "tags": [
+        "random",
+        "risk"
+      ],
+      "slug": "shock-roulette",
+      "listens": [
+        "Trigger (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: click",
+        "Shocker: bang"
+      ],
+      "knobs": [
+        {
+          "name": "Cooldown",
+          "about": "Least time between pulls",
+          "value": "4 s",
+          "along": 0.018
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the bang is",
+          "value": "40%",
+          "along": 0.667
+        },
+        {
+          "name": "Length",
+          "about": "How long the bang is",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    {
+      "name": "Pleasure and pain",
+      "group": "Chance and escalation",
+      "about": "Your toy follows every stroke, and every 15th sets off the shocker.",
+      "tags": [
+        "punishment"
+      ],
+      "slug": "pleasure-and-pain",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Shocker: punishment",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Strokes per jolt",
+          "about": "Every this many strokes, the shocker acts",
+          "value": "15 strokes",
+          "along": 0.737
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between jolts",
+          "value": "3 s",
+          "along": 0.034
+        },
+        {
+          "name": "Stroke depth",
+          "about": "How deep counts as a stroke",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
     }
   ],
   "by_group": {
-    "SPS": [
+    "Teasing": [
       {
         "name": "Slow burn",
-        "group": "SPS",
-        "about": "Builds up slowly and dies away slowly, however fast they go.",
-        "slug": "slow-burn"
+        "group": "Teasing",
+        "about": "Builds slowly and fades slowly, however fast they go.",
+        "tags": [
+          "gentle"
+        ],
+        "slug": "slow-burn",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Build and fade",
+            "about": "How slowly it builds up and dies away",
+            "value": "4 s",
+            "along": 0.798
+          },
+          {
+            "name": "Feel",
+            "about": "Above 1 stays gentle longer, below 1 comes on strong",
+            "value": "1.6",
+            "along": 0.306
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "Edge and deny",
-        "group": "SPS",
-        "about": "Deep for 8 seconds and it all stops. It comes back once they've left you alone for 4.",
-        "slug": "edge-and-deny"
-      },
-      {
-        "name": "Earn it",
-        "group": "SPS",
-        "about": "Every stroke teases a bit more. The 20th is 8 seconds at full. A 30 second break starts the count over.",
-        "slug": "earn-it"
-      },
-      {
-        "name": "Aftershocks",
-        "group": "SPS",
-        "about": "After 5 seconds or more, three fading pulses once they stop.",
-        "slug": "aftershocks"
+        "name": "Afterglow",
+        "group": "Teasing",
+        "about": "Three fading pulses after they pull out, if it lasted 5 seconds or more.",
+        "tags": [
+          "gentle",
+          "aftercare"
+        ],
+        "slug": "aftershocks",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Deep for",
+            "about": "How long it has to stay in before the aftershocks come",
+            "value": "5 s",
+            "along": 0.167
+          },
+          {
+            "name": "First aftershock",
+            "about": "Strength of the first pulse after pulling out",
+            "value": "80%",
+            "along": 0.8
+          },
+          {
+            "name": "Second aftershock",
+            "about": "Strength of the second pulse",
+            "value": "50%",
+            "along": 0.5
+          },
+          {
+            "name": "Third aftershock",
+            "about": "Strength of the last pulse",
+            "value": "25%",
+            "along": 0.25
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
         "name": "Ping-pong",
-        "group": "SPS",
+        "group": "Teasing",
         "about": "Two motors take turns while you're touched.",
-        "slug": "ping-pong"
-      }
-    ],
-    "Touch": [
+        "tags": [
+          "two toys"
+        ],
+        "slug": "ping-pong",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "First toy",
+          "Second toy"
+        ],
+        "knobs": [
+          {
+            "name": "First motor's turn",
+            "about": "How long the first motor plays",
+            "value": "2 s",
+            "along": 0.032
+          },
+          {
+            "name": "Second motor's turn",
+            "about": "How long the second motor plays",
+            "value": "2 s",
+            "along": 0.032
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
       {
         "name": "Headpats",
-        "group": "Touch",
-        "about": "A slow purr while you're being patted.",
-        "slug": "headpats"
-      },
-      {
-        "name": "Roulette",
-        "group": "Touch",
-        "about": "Each touch is a small buzz, or, one time in five, 5 seconds at full.",
-        "slug": "roulette"
-      },
-      {
-        "name": "One more touch",
-        "group": "Touch",
-        "about": "Each touch is stronger than the last, up to full on the fourth. Then it starts over.",
-        "slug": "one-more-touch"
+        "group": "Teasing",
+        "about": "A slow purr while you're patted.",
+        "tags": [
+          "pets",
+          "cute",
+          "wholesome"
+        ],
+        "slug": "headpats",
+        "listens": [
+          "Head (an avatar parameter)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Purr speed",
+            "about": "How long one purr takes: shorter is faster",
+            "value": "1.5 s",
+            "along": 0.023
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
         "name": "On a leash",
-        "group": "Touch",
-        "about": "A low hum while your leash is held, and more the harder it's pulled.",
-        "slug": "leash"
+        "group": "Teasing",
+        "about": "A low hum while your leash is held, stronger the harder it's pulled.",
+        "tags": [
+          "pet play",
+          "collar"
+        ],
+        "slug": "leash",
+        "listens": [
+          "Leash (a PhysBone)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Hum when held",
+            "about": "A soft buzz while someone holds the leash",
+            "value": "15%",
+            "along": 0.15
+          },
+          {
+            "name": "Pull feel",
+            "about": "Below 1 feels strong early, above 1 only when pulled hard",
+            "value": "0.8",
+            "along": 0.143
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
         "name": "Tail tease",
-        "group": "Touch",
-        "about": "Follows how much your tail is moved while someone holds it.",
-        "slug": "tail-tease"
-      }
-    ],
-    "Voice and movement": [
-      {
-        "name": "Hold still",
-        "group": "Voice and movement",
-        "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
-        "slug": "hold-still"
+        "group": "Teasing",
+        "about": "Follows your tail while someone holds and moves it.",
+        "tags": [
+          "pet play",
+          "cute"
+        ],
+        "slug": "tail-tease",
+        "listens": [
+          "Tail (a PhysBone)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Sensitivity",
+            "about": "How much each tail pull adds",
+            "value": "1",
+            "along": 0.2
+          },
+          {
+            "name": "Wind-down",
+            "about": "How quickly it fades after the pulls stop",
+            "value": "0.5",
+            "along": 0.5
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "On your knees",
-        "group": "Voice and movement",
-        "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
-        "slug": "on-your-knees"
-      },
-      {
-        "name": "Hush",
-        "group": "Voice and movement",
-        "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
-        "slug": "hush"
+        "name": "Loading tease",
+        "group": "Teasing",
+        "about": "Slow waves while a world loads.",
+        "tags": [
+          "fun",
+          "worlds"
+        ],
+        "slug": "loading-tease",
+        "listens": [
+          "Worlds loading"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Wave speed",
+            "about": "How long one wave takes: shorter is faster",
+            "value": "4 s",
+            "along": 0.065
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
         "name": "Loud mouth",
-        "group": "Voice and movement",
+        "group": "Teasing",
         "about": "The louder you are, the stronger it gets.",
-        "slug": "loud-mouth"
+        "tags": [
+          "voice",
+          "noise"
+        ],
+        "slug": "loud-mouth",
+        "listens": [
+          "Your voice"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Smoothing",
+            "about": "How slowly it follows your voice: higher is calmer",
+            "value": "0.4 s",
+            "along": 0.071
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "Gagged",
-        "group": "Voice and movement",
+        "name": "Muted heartbeat",
+        "group": "Teasing",
         "about": "A heartbeat while your mic is muted.",
-        "slug": "gagged"
+        "tags": [
+          "voice",
+          "quiet"
+        ],
+        "slug": "gagged",
+        "listens": [
+          "Your mic, muted or not"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Heartbeat",
+            "about": "How long one beat takes: shorter is faster",
+            "value": "1.2 s",
+            "along": 0.018
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "Chased",
-        "group": "Voice and movement",
+        "name": "Run for it",
+        "group": "Teasing",
         "about": "The faster you run, the stronger it gets.",
-        "slug": "chased"
+        "tags": [
+          "chase",
+          "movement"
+        ],
+        "slug": "chased",
+        "listens": [
+          "How fast you move"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Smoothing",
+            "about": "How slowly it follows your speed: higher is calmer",
+            "value": "1 s",
+            "along": 0.192
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Hip thrusts",
+        "group": "Teasing",
+        "about": "Your toy follows how hard you thrust, and every 30th is 5 seconds at full. Needs a hip tracker.",
+        "tags": [
+          "full body",
+          "movement"
+        ],
+        "slug": "thrust",
+        "listens": [
+          "Your trackers (SteamVR)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Sensitivity",
+            "about": "How strongly your thrusting turns into strength",
+            "value": "3",
+            "along": 0.263
+          },
+          {
+            "name": "Burst every",
+            "about": "This many thrusts set off a burst at full",
+            "value": "30 thrusts",
+            "along": 0.128
+          },
+          {
+            "name": "Burst length",
+            "about": "How long the burst runs at full",
+            "value": "5 s",
+            "along": 0.138
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       }
     ],
-    "VRChat": [
+    "Rewards": [
       {
-        "name": "Loading tease",
-        "group": "VRChat",
-        "about": "Slow waves while a world loads.",
-        "slug": "loading-tease"
-      }
-    ],
-    "Shocker": [
-      {
-        "name": "Watch your mouth",
-        "group": "Shocker",
-        "about": "Being loud is a warning beep, and every third time a vibration instead. No shocks.",
-        "slug": "watch-your-mouth"
+        "name": "Hold still",
+        "group": "Rewards",
+        "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, including your head, hands and trackers in VR.",
+        "tags": [
+          "obedience",
+          "patience"
+        ],
+        "slug": "hold-still",
+        "listens": [
+          "How fast you move",
+          "Your trackers (SteamVR)",
+          "How upright you are"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Still for",
+            "about": "How long to stay still to earn it",
+            "value": "3 s",
+            "along": 0.1
+          },
+          {
+            "name": "Reward speed",
+            "about": "How long one wave of the reward takes",
+            "value": "3 s",
+            "along": 0.048
+          },
+          {
+            "name": "Still",
+            "about": "Moving slower than this counts as still: your headset, hands and trackers, and walking",
+            "value": "3%",
+            "along": 0.03
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "Kneel in time",
-        "group": "Shocker",
-        "about": "A partner's touch starts three countdown beeps. Be on your knees 4.5 seconds after it, or else.",
-        "slug": "kneel-in-time"
+        "name": "Kneel for a reward",
+        "group": "Rewards",
+        "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+        "tags": [
+          "obedience",
+          "submission"
+        ],
+        "slug": "on-your-knees",
+        "listens": [
+          "How upright you are",
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Kneel for",
+            "about": "How long to stay down before it rewards you",
+            "value": "2 s",
+            "along": 0.067
+          },
+          {
+            "name": "Reward speed",
+            "about": "How long one wave of the reward takes",
+            "value": "2.5 s",
+            "along": 0.04
+          },
+          {
+            "name": "Kneeling height",
+            "about": "Your head lower than this counts as kneeling",
+            "value": "65%",
+            "along": 0.65
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "Drop to your knees",
-        "group": "Shocker",
-        "about": "One press starts a 10 second countdown, beeping. Kneel before it ends and it stops.",
-        "slug": "drop-to-your-knees"
+        "name": "Hush",
+        "group": "Rewards",
+        "about": "Runs while you're quiet. Talking pauses it for 8 seconds.",
+        "tags": [
+          "quiet",
+          "obedience"
+        ],
+        "slug": "hush",
+        "listens": [
+          "Your voice",
+          "How upright you are"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Quiet for",
+            "about": "Talking stops it for this long",
+            "value": "8 s",
+            "along": 0.267
+          },
+          {
+            "name": "Talking",
+            "about": "Louder than this counts as talking",
+            "value": "20%",
+            "along": 0.2
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
-      {
-        "name": "Kneel or else",
-        "group": "Shocker",
-        "about": "Drop to your knees for those who refuse: after the countdown it acts every 7 seconds, stronger and longer each time, until you've knelt for 1.5 seconds. It gives up after 8.",
-        "slug": "kneel-or-else"
-      },
-      {
-        "name": "Stay down",
-        "group": "Shocker",
-        "about": "Kneel for 3 seconds and you're to stay there. Standing up is a warning beep; get back down within 5 seconds.",
-        "slug": "stay-down"
-      },
-      {
-        "name": "Freeze",
-        "group": "Shocker",
-        "about": "While a toggle is on, don't walk. It beeps as it comes on, and you have 2 seconds to stop.",
-        "slug": "freeze"
-      },
-      {
-        "name": "Silenced",
-        "group": "Shocker",
-        "about": "While a gag or other toggle is on, don't talk. It beeps as it comes on, and you have 2 seconds to finish.",
-        "slug": "silenced"
-      },
-      {
-        "name": "Keep begging",
-        "group": "Shocker",
-        "about": "Keep making noise. 10 seconds of silence is a warning beep, and 15 is too long.",
-        "slug": "keep-begging"
-      },
-      {
-        "name": "Edge breaker",
-        "group": "Shocker",
-        "about": "Edge and deny with teeth: deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once they've left you alone for 4.",
-        "slug": "edge-breaker"
-      },
-      {
-        "name": "Pleasure and pain",
-        "group": "Shocker",
-        "about": "Your toy follows every stroke, and each 15th sets off the shocker.",
-        "slug": "pleasure-and-pain"
-      },
-      {
-        "name": "Four strikes",
-        "group": "Shocker",
-        "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
-        "slug": "four-strikes"
-      },
-      {
-        "name": "Shock roulette",
-        "group": "Shocker",
-        "about": "Each pull of the trigger is a click or a bang, like a six-shooter: 1 in 6, better with each click, and the sixth always goes off. Then it starts over. The bang is a vibration until you set it to Shock.",
-        "slug": "shock-roulette"
-      }
-    ],
-    "Stream": [
-      {
-        "name": "Arousal meter",
-        "group": "Stream",
-        "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
-        "slug": "arousal-meter"
-      },
-      {
-        "name": "Denied",
-        "group": "Stream",
-        "about": "Edge and deny for your viewers: an Edge bar fills while they're deep. At 8 seconds 'Denied!' pops up and your toy stops, until they've left you alone for 4.",
-        "slug": "denied"
-      },
-      {
-        "name": "Good pet",
-        "group": "Stream",
-        "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet! Reward time' with 5 seconds at full.",
-        "slug": "good-pet"
-      },
-      {
-        "name": "Composure",
-        "group": "Stream",
-        "about": "Hold still to fill your Composure bar, and you're rewarded once it's full. Move and 'Composure broken!' pops up.",
-        "slug": "composure"
-      },
-      {
-        "name": "Beg for it",
-        "group": "Stream",
-        "about": "Keep begging to fill the Begging bar, teased a little as it rises. Fill it and 'Begged well enough' pops up with 6 seconds at full.",
-        "slug": "beg-for-it"
-      },
-      {
-        "name": "Three strikes",
-        "group": "Stream",
-        "about": "Being loud is a strike: the Strikes bar fills with a warning beep, and the third pops up 'Strike three!' with a vibration. No shocks.",
-        "slug": "three-strikes"
-      }
-    ],
-    "SteamVR": [
       {
         "name": "Hands behind your head",
-        "group": "SteamVR",
-        "about": "Lace your hands behind your head and hold it for 2 seconds to be rewarded. Dropping them stops it.",
-        "slug": "hands-behind-your-head"
+        "group": "Rewards",
+        "about": "Hold your hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
+        "tags": [
+          "pose",
+          "obedience"
+        ],
+        "slug": "hands-behind-your-head",
+        "listens": [
+          "Your trackers (SteamVR)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Hold it for",
+            "about": "How long you hold the position before the reward starts",
+            "value": "2 s",
+            "along": 0.067
+          },
+          {
+            "name": "Reward speed",
+            "about": "How long one wave of the reward takes: shorter is faster",
+            "value": "3 s",
+            "along": 0.048
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
         "name": "Bow down",
-        "group": "SteamVR",
-        "about": "On your knees, bow your head and hold it for 2 seconds to be rewarded. Raising your head or getting up stops it.",
-        "slug": "bow-down"
+        "group": "Rewards",
+        "about": "Kneel and bow your head for 2 seconds to be rewarded. Looking up or standing stops it.",
+        "tags": [
+          "pose",
+          "submission"
+        ],
+        "slug": "bow-down",
+        "listens": [
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Bow at least",
+            "about": "How far your head is bowed: 100% is looking straight down",
+            "value": "40%",
+            "along": 0.333
+          },
+          {
+            "name": "Hold it for",
+            "about": "How long you hold the position before the reward starts",
+            "value": "2 s",
+            "along": 0.067
+          },
+          {
+            "name": "Reward speed",
+            "about": "How long one wave of the reward takes: shorter is faster",
+            "value": "2 s",
+            "along": 0.032
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
       },
       {
-        "name": "Thrust",
-        "group": "SteamVR",
-        "about": "Your toy follows how hard you thrust your hips, and every 30th thrust is 5 seconds at full. Needs a hip tracker.",
-        "slug": "thrust"
+        "name": "Good pet",
+        "group": "Rewards",
+        "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet!' with 5 seconds at full.",
+        "tags": [
+          "pet play",
+          "praise"
+        ],
+        "slug": "good-pet",
+        "listens": [
+          "Head (an avatar parameter)"
+        ],
+        "drives": [
+          "Stream overlay: the Good pet bar",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Pats for a reward",
+            "about": "How many headpats fill the bar",
+            "value": "10 pats",
+            "along": 0.259
+          },
+          {
+            "name": "Reward length",
+            "about": "How long the reward runs at full",
+            "value": "5 s",
+            "along": 0.138
+          },
+          {
+            "name": "Purr",
+            "about": "How strong the purr is while you're patted",
+            "value": "40%",
+            "along": 0.4
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Composure",
+        "group": "Rewards",
+        "about": "Hold still to fill the Composure bar, and you're rewarded when it's full. Any movement pops up 'Composure broken!'",
+        "tags": [
+          "patience"
+        ],
+        "slug": "composure",
+        "listens": [
+          "How fast you move",
+          "Your trackers (SteamVR)",
+          "How upright you are"
+        ],
+        "drives": [
+          "Stream overlay: the Composure bar",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Still for",
+            "about": "How long you hold still to fill the bar and be rewarded",
+            "value": "5 s",
+            "along": 0.444
+          },
+          {
+            "name": "Reward speed",
+            "about": "How long one wave of the reward takes: shorter is faster",
+            "value": "3 s",
+            "along": 0.048
+          },
+          {
+            "name": "Still",
+            "about": "How little you may move and still be still: your headset, hands and trackers, and walking",
+            "value": "3%",
+            "along": 0.03
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Beg for it",
+        "group": "Rewards",
+        "about": "Beg to fill the Begging bar, teased a little as it rises. Fill it for 'Good job!' and 6 seconds at full.",
+        "tags": [
+          "begging",
+          "voice",
+          "submission"
+        ],
+        "slug": "beg-for-it",
+        "listens": [
+          "Your voice"
+        ],
+        "drives": [
+          "Stream overlay: the Begging bar",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Beg for",
+            "about": "How long you must keep begging to fill the bar",
+            "value": "8 s",
+            "along": 0.75
+          },
+          {
+            "name": "Enough",
+            "about": "How full the bar must get: how much of the time you kept begging",
+            "value": "70%",
+            "along": 0.667
+          },
+          {
+            "name": "Reward length",
+            "about": "How long the reward runs at full",
+            "value": "6 s",
+            "along": 0.172
+          },
+          {
+            "name": "Talking",
+            "about": "How loud counts as begging",
+            "value": "10%",
+            "along": 0.1
+          },
+          {
+            "name": "Tease",
+            "about": "How strong the toy goes while you beg",
+            "value": "40%",
+            "along": 0.4
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      }
+    ],
+    "Edging and denial": [
+      {
+        "name": "Edge and deny",
+        "group": "Edging and denial",
+        "about": "Deep for 8 seconds and it all stops. It comes back once you've been left alone for 4.",
+        "tags": [
+          "tease"
+        ],
+        "slug": "edge-and-deny",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Deep for",
+            "about": "Staying this deep this long cuts it off",
+            "value": "8 s",
+            "along": 0.267
+          },
+          {
+            "name": "Rest for",
+            "about": "How long to stay out before it comes back",
+            "value": "4 s",
+            "along": 0.133
+          },
+          {
+            "name": "Too deep",
+            "about": "Deeper than this starts the countdown",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Shock at the edge",
+        "group": "Edging and denial",
+        "about": "Deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once you've been left alone for 4.",
+        "tags": [
+          "punishment"
+        ],
+        "slug": "edge-breaker",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Shocker: punishment",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Deep for",
+            "about": "Staying this deep this long cuts it off, with a jolt",
+            "value": "8 s",
+            "along": 0.267
+          },
+          {
+            "name": "Rest for",
+            "about": "How long to stay out before it comes back",
+            "value": "4 s",
+            "along": 0.133
+          },
+          {
+            "name": "Too deep",
+            "about": "Deeper than this starts the countdown",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between jolts",
+            "value": "10 s",
+            "along": 0.153
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          },
+          {
+            "name": "Toy strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Denied",
+        "group": "Edging and denial",
+        "about": "Edge and deny with an Edge bar for viewers. At 8 seconds 'Denied!' pops up and your toy stops, until you've been left alone for 4.",
+        "tags": [
+          "tease"
+        ],
+        "slug": "denied",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Stream overlay: the Edge bar",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Deep for",
+            "about": "How long they can stay deep before you're denied",
+            "value": "8 s",
+            "along": 0.778
+          },
+          {
+            "name": "Rest for",
+            "about": "How long they must leave you alone before your toy comes back",
+            "value": "4 s",
+            "along": 0.133
+          },
+          {
+            "name": "Too deep",
+            "about": "How deep counts as deep",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Twenty strokes",
+        "group": "Edging and denial",
+        "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets the count.",
+        "tags": [
+          "counting"
+        ],
+        "slug": "earn-it",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Strokes needed",
+            "about": "How many strokes earn the reward",
+            "value": "20 strokes",
+            "along": 1
+          },
+          {
+            "name": "Reward length",
+            "about": "How long the reward lasts",
+            "value": "8 s",
+            "along": 0.267
+          },
+          {
+            "name": "Give up after",
+            "about": "A break this long loses the count",
+            "value": "30 s",
+            "along": 1
+          },
+          {
+            "name": "Stroke depth",
+            "about": "How deep counts as a stroke",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Arousal meter",
+        "group": "Edging and denial",
+        "about": "An Arousal bar fills while you're used and drains on a break. Your toy gets stronger as it fills, and near the top 'On the edge!' pops up.",
+        "tags": [
+          "build-up"
+        ],
+        "slug": "arousal-meter",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Stream overlay: the Arousal bar",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Build up",
+            "about": "How long being used takes to fill the meter, and a break to empty it",
+            "value": "10 s",
+            "along": 1
+          },
+          {
+            "name": "On the edge at",
+            "about": "How full the meter is when 'On the edge!' pops up",
+            "value": "90%",
+            "along": 0.889
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      }
+    ],
+    "Rules": [
+      {
+        "name": "Kneel in time",
+        "group": "Rules",
+        "about": "A partner's touch starts three beeps. Be on your knees within 4.5 seconds, or else.",
+        "tags": [
+          "obedience",
+          "punishment",
+          "countdown"
+        ],
+        "slug": "kneel-in-time",
+        "listens": [
+          "Order (an avatar parameter)",
+          "How upright you are",
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Kneeling height",
+            "about": "Your head lower than this counts as kneeling",
+            "value": "65%",
+            "along": 0.65
+          },
+          {
+            "name": "Cooldown",
+            "about": "How long before the next order counts",
+            "value": "15 s",
+            "along": 0.087
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Kneel countdown",
+        "group": "Rules",
+        "about": "A button starts a 10 second countdown, beeping. Kneel before it ends.",
+        "tags": [
+          "obedience",
+          "punishment"
+        ],
+        "slug": "drop-to-your-knees",
+        "listens": [
+          "Order (an avatar parameter)",
+          "How upright you are",
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Kneeling height",
+            "about": "Your head lower than this counts as kneeling",
+            "value": "65%",
+            "along": 0.65
+          },
+          {
+            "name": "Cooldown",
+            "about": "How long before the next order counts",
+            "value": "20 s",
+            "along": 0.051
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Kneel or else",
+        "group": "Rules",
+        "about": "A countdown, then it acts every 7 seconds, stronger each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+        "tags": [
+          "obedience",
+          "punishment",
+          "safe word"
+        ],
+        "slug": "kneel-or-else",
+        "listens": [
+          "Order (an avatar parameter)",
+          "Let go (an avatar parameter)",
+          "How upright you are",
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Kneel for",
+            "about": "How long to stay down to be let off",
+            "value": "1.5 s",
+            "along": 0.05
+          },
+          {
+            "name": "Again every",
+            "about": "Time between punishments while you stand",
+            "value": "7 s",
+            "along": 0.102
+          },
+          {
+            "name": "Gives up after",
+            "about": "Punishments before it stops by itself",
+            "value": "8 times",
+            "along": 0.368
+          },
+          {
+            "name": "Kneeling height",
+            "about": "Your head lower than this counts as kneeling",
+            "value": "65%",
+            "along": 0.65
+          },
+          {
+            "name": "Cooldown",
+            "about": "How long before the next order counts",
+            "value": "90 s",
+            "along": 0.136
+          },
+          {
+            "name": "First strength",
+            "about": "The first punishment's strength",
+            "value": "20%",
+            "along": 0.2
+          },
+          {
+            "name": "Last strength",
+            "about": "Punishments grow to this strength",
+            "value": "90%",
+            "along": 0.9
+          },
+          {
+            "name": "First length",
+            "about": "How long the first punishment lasts",
+            "value": "0.5 s",
+            "along": 0.027
+          },
+          {
+            "name": "Last length",
+            "about": "Punishments grow to this length",
+            "value": "1.5 s",
+            "along": 0.094
+          }
+        ]
+      },
+      {
+        "name": "Stay down",
+        "group": "Rules",
+        "about": "Kneel for 3 seconds, then stay down. Standing up is a warning beep: get back down within 5 seconds.",
+        "tags": [
+          "obedience",
+          "punishment"
+        ],
+        "slug": "stay-down",
+        "listens": [
+          "Let up (an avatar parameter)",
+          "How upright you are",
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Kneel for",
+            "about": "How long you kneel before it locks you down",
+            "value": "3 s",
+            "along": 0.1
+          },
+          {
+            "name": "Back down within",
+            "about": "Time to kneel again after getting up",
+            "value": "5 s",
+            "along": 0.167
+          },
+          {
+            "name": "Kneeling height",
+            "about": "Your head lower than this counts as kneeling",
+            "value": "65%",
+            "along": 0.65
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Freeze",
+        "group": "Rules",
+        "about": "While a toggle is on, don't walk. A beep, then 2 seconds to stop.",
+        "tags": [
+          "obedience",
+          "punishment",
+          "movement"
+        ],
+        "slug": "freeze",
+        "listens": [
+          "Order (an avatar parameter)",
+          "How fast you move"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Time to freeze",
+            "about": "How long you have to stop moving",
+            "value": "2 s",
+            "along": 0.067
+          },
+          {
+            "name": "Moving",
+            "about": "Faster than this counts as moving",
+            "value": "10%",
+            "along": 0.1
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between punishments",
+            "value": "5 s",
+            "along": 0.068
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Silenced",
+        "group": "Rules",
+        "about": "While a gag or other toggle is on, don't talk. A beep, then 2 seconds to finish.",
+        "tags": [
+          "gag",
+          "voice",
+          "punishment"
+        ],
+        "slug": "silenced",
+        "listens": [
+          "Gag (an avatar parameter)",
+          "Your voice"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Time to stop",
+            "about": "How long you have to stop talking",
+            "value": "2 s",
+            "along": 0.067
+          },
+          {
+            "name": "Talking",
+            "about": "Louder than this counts as talking",
+            "value": "20%",
+            "along": 0.2
+          },
+          {
+            "name": "Again every",
+            "about": "Time between punishments while you keep talking",
+            "value": "5 s",
+            "along": 0.138
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Keep begging",
+        "group": "Rules",
+        "about": "Keep making noise. 10 seconds of quiet is a warning beep, and 15 is too long.",
+        "tags": [
+          "begging",
+          "voice",
+          "punishment"
+        ],
+        "slug": "keep-begging",
+        "listens": [
+          "Your voice",
+          "How upright you are"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Warning after",
+            "about": "Quiet this long gets a warning beep",
+            "value": "10 s",
+            "along": 0.333
+          },
+          {
+            "name": "Too quiet after",
+            "about": "Quiet this long gets the punishment",
+            "value": "15 s",
+            "along": 0.5
+          },
+          {
+            "name": "Quiet",
+            "about": "Softer than this counts as quiet",
+            "value": "15%",
+            "along": 0.15
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between punishments",
+            "value": "15 s",
+            "along": 0.087
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Watch your mouth",
+        "group": "Rules",
+        "about": "Being loud is a warning beep. Every third time, a vibration instead. No shocks.",
+        "tags": [
+          "voice",
+          "warnings"
+        ],
+        "slug": "watch-your-mouth",
+        "listens": [
+          "Your voice"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Loud",
+            "about": "Louder than this counts as loud",
+            "value": "35%",
+            "along": 0.35
+          },
+          {
+            "name": "Punish every",
+            "about": "Every this many warnings is a punishment instead",
+            "value": "3 times",
+            "along": 0.5
+          },
+          {
+            "name": "Cooldown",
+            "about": "Time between warnings while you keep being loud",
+            "value": "10 s",
+            "along": 0.153
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Three strikes",
+        "group": "Rules",
+        "about": "Being loud is a strike and a warning beep. The third pops up 'Strike three!' with a vibration. No shocks.",
+        "tags": [
+          "voice",
+          "warnings"
+        ],
+        "slug": "three-strikes",
+        "listens": [
+          "Your voice"
+        ],
+        "drives": [
+          "Stream overlay: the Strikes bar",
+          "Shocker: warning",
+          "Shocker: third strike"
+        ],
+        "knobs": [
+          {
+            "name": "Loud",
+            "about": "How loud is too loud",
+            "value": "35%",
+            "along": 0.35
+          },
+          {
+            "name": "Cooldown",
+            "about": "Talking on counts as another strike after this long",
+            "value": "10 s",
+            "along": 0.123
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the third strike is",
+            "value": "30%",
+            "along": 0.5
+          },
+          {
+            "name": "Length",
+            "about": "How long the third strike lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
       },
       {
         "name": "Bound hands",
-        "group": "SteamVR",
-        "about": "Keep your hands together, as if they're tied. Pulling them apart is a warning beep, and after 1.5 seconds a vibration, again every 5 seconds until they're back. No shocks.",
-        "slug": "bound-hands"
+        "group": "Rules",
+        "about": "Keep your hands together. Pulling them apart is a warning beep, then a vibration every 5 seconds until they're back. No shocks.",
+        "tags": [
+          "bondage",
+          "pose"
+        ],
+        "slug": "bound-hands",
+        "listens": [
+          "Your hands (SteamVR)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Apart at",
+            "about": "How far apart your hands may be, in metres",
+            "value": "0.3 m",
+            "along": 0.143
+          },
+          {
+            "name": "Grace",
+            "about": "How long it may last before the punishment",
+            "value": "1.5 s",
+            "along": 0.034
+          },
+          {
+            "name": "Again every",
+            "about": "While it lasts, how often the punishment comes again",
+            "value": "5 s",
+            "along": 0.035
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the punishment is",
+            "value": "30%",
+            "along": 0.5
+          },
+          {
+            "name": "Length",
+            "about": "How long the punishment lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
       },
       {
         "name": "No touching",
-        "group": "SteamVR",
-        "about": "Keep your hands away from your hips. A hand coming close is a warning beep, and after a second a vibration, again every 4 seconds. Needs a hip tracker. No shocks.",
-        "slug": "no-touching"
+        "group": "Rules",
+        "about": "Keep your hands away from your hips. A hand coming close is a warning beep, then a vibration every 4 seconds. Needs a hip tracker. No shocks.",
+        "tags": [
+          "bondage",
+          "denial"
+        ],
+        "slug": "no-touching",
+        "listens": [
+          "Your trackers (SteamVR)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Close at",
+            "about": "How close a hand may come to your hip tracker, in metres",
+            "value": "0.25 m",
+            "along": 0.214
+          },
+          {
+            "name": "Grace",
+            "about": "How long it may last before the punishment",
+            "value": "1 s",
+            "along": 0.017
+          },
+          {
+            "name": "Again every",
+            "about": "While it lasts, how often the punishment comes again",
+            "value": "4 s",
+            "along": 0.018
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the punishment is",
+            "value": "30%",
+            "along": 0.5
+          },
+          {
+            "name": "Length",
+            "about": "How long the punishment lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
       },
       {
         "name": "Stay put",
-        "group": "SteamVR",
-        "about": "Set your spot and stay there. Wandering more than half a metre is a warning beep, and after 2 seconds a vibration, again every 5 seconds until you're back. No shocks.",
-        "slug": "stay-put"
+        "group": "Rules",
+        "about": "Don't wander more than half a metre from your spot. A warning beep, then a vibration every 5 seconds until you're back. A partner's boop moves your spot. No shocks.",
+        "tags": [
+          "bondage",
+          "boop"
+        ],
+        "slug": "stay-put",
+        "listens": [
+          "Your spot (SteamVR)",
+          "Move my spot (an avatar parameter)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Leash",
+            "about": "How far from your spot you may go, in metres",
+            "value": "0.5 m",
+            "along": 0.082
+          },
+          {
+            "name": "Grace",
+            "about": "How long it may last before the punishment",
+            "value": "2 s",
+            "along": 0.051
+          },
+          {
+            "name": "Again every",
+            "about": "While it lasts, how often the punishment comes again",
+            "value": "5 s",
+            "along": 0.035
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the punishment is",
+            "value": "30%",
+            "along": 0.5
+          },
+          {
+            "name": "Length",
+            "about": "How long the punishment lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
+      }
+    ],
+    "Chance and escalation": [
+      {
+        "name": "Jackpot",
+        "group": "Chance and escalation",
+        "about": "Each touch is a small buzz. One in five is 5 seconds at full.",
+        "tags": [
+          "random",
+          "luck"
+        ],
+        "slug": "roulette",
+        "listens": [
+          "Spin (an avatar parameter)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Jackpot chance",
+            "about": "How often a touch wins the long buzz",
+            "value": "20 %",
+            "along": 0.2
+          },
+          {
+            "name": "Jackpot length",
+            "about": "How long the long buzz lasts",
+            "value": "5 s",
+            "along": 0.167
+          },
+          {
+            "name": "Small buzz",
+            "about": "Strength of the short buzz when it misses",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between spins",
+            "value": "4 s",
+            "along": 0.051
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Stronger each touch",
+        "group": "Chance and escalation",
+        "about": "Each touch is stronger than the last, full on the fourth. Then it starts over.",
+        "tags": [
+          "build-up"
+        ],
+        "slug": "one-more-touch",
+        "listens": [
+          "Touch (an avatar parameter)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Starts over after",
+            "about": "Untouched this long goes back to the first step",
+            "value": "20 s",
+            "along": 0.667
+          },
+          {
+            "name": "First touch",
+            "about": "Strength after the first touch",
+            "value": "25%",
+            "along": 0.25
+          },
+          {
+            "name": "Second touch",
+            "about": "Strength after the second touch",
+            "value": "50%",
+            "along": 0.5
+          },
+          {
+            "name": "Third touch",
+            "about": "Strength after the third touch",
+            "value": "75%",
+            "along": 0.75
+          },
+          {
+            "name": "Fourth touch",
+            "about": "Strength after the fourth touch",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Worse each touch",
+        "group": "Chance and escalation",
+        "about": "A beep, then 20%, 40% and 60%. It resets after 30 seconds untouched.",
+        "tags": [
+          "punishment",
+          "strikes"
+        ],
+        "slug": "four-strikes",
+        "listens": [
+          "Strike (an avatar parameter)"
+        ],
+        "drives": [
+          "Shocker: first strike",
+          "Shocker: second strike",
+          "Shocker: third strike",
+          "Shocker: fourth strike"
+        ],
+        "knobs": [
+          {
+            "name": "Forgiven after",
+            "about": "Untouched this long starts over at the first strike",
+            "value": "30 s",
+            "along": 1
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between strikes",
+            "value": "5 s",
+            "along": 0.068
+          },
+          {
+            "name": "Second strike",
+            "about": "Strength of the second strike",
+            "value": "20%",
+            "along": 0.2
+          },
+          {
+            "name": "Third strike",
+            "about": "Strength of the third strike",
+            "value": "40%",
+            "along": 0.4
+          },
+          {
+            "name": "Fourth strike",
+            "about": "Strength of the last strike",
+            "value": "60%",
+            "along": 0.6
+          }
+        ]
+      },
+      {
+        "name": "Luck of the draw",
+        "group": "Chance and escalation",
+        "about": "Each touch is a vibration at a random strength, 10% to 60%, at most once every 5 seconds. No shocks.",
+        "tags": [
+          "random"
+        ],
+        "slug": "luck-of-the-draw",
+        "listens": [
+          "Draw (an avatar parameter)"
+        ],
+        "drives": [
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Cooldown",
+            "about": "Least time between draws",
+            "value": "5 s",
+            "along": 0.035
+          },
+          {
+            "name": "Lowest",
+            "about": "The weakest a draw can be",
+            "value": "10%",
+            "along": 0.1
+          },
+          {
+            "name": "Highest",
+            "about": "The strongest a draw can be",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Length",
+            "about": "How long each draw lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
+      },
+      {
+        "name": "Heat",
+        "group": "Chance and escalation",
+        "about": "Each touch vibrates and fills the Heat meter, and the fuller it is, the stronger the next, 10% to 60%. Left alone for 10 seconds, it cools a level at a time. No shocks.",
+        "tags": [
+          "meter",
+          "build-up"
+        ],
+        "slug": "heat",
+        "listens": [
+          "Touch (an avatar parameter)"
+        ],
+        "drives": [
+          "Stream overlay: the Heat bar",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Cooldown",
+            "about": "Least time between shocks",
+            "value": "3 s",
+            "along": 0
+          },
+          {
+            "name": "Levels",
+            "about": "How many touches fill the meter",
+            "value": "5",
+            "along": 0.375
+          },
+          {
+            "name": "Reset time",
+            "about": "Untouched this long, the meter cools",
+            "value": "10 s",
+            "along": 0.153
+          },
+          {
+            "name": "Cool all at once",
+            "about": "On: the meter empties at once. Off: it drops a level every Reset time",
+            "value": "0",
+            "along": 0
+          },
+          {
+            "name": "Lowest",
+            "about": "How strong a shock is with the meter empty",
+            "value": "10%",
+            "along": 0.1
+          },
+          {
+            "name": "Highest",
+            "about": "How strong a shock is with the meter full",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Length",
+            "about": "How long each shock lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
+      },
+      {
+        "name": "Shock roulette",
+        "group": "Chance and escalation",
+        "about": "Each pull of the trigger is a click or a bang, like a six-shooter. The sixth always goes off. The bang is a vibration until you set it to Shock.",
+        "tags": [
+          "random",
+          "risk"
+        ],
+        "slug": "shock-roulette",
+        "listens": [
+          "Trigger (an avatar parameter)"
+        ],
+        "drives": [
+          "Shocker: click",
+          "Shocker: bang"
+        ],
+        "knobs": [
+          {
+            "name": "Cooldown",
+            "about": "Least time between pulls",
+            "value": "4 s",
+            "along": 0.018
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the bang is",
+            "value": "40%",
+            "along": 0.667
+          },
+          {
+            "name": "Length",
+            "about": "How long the bang is",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
+      },
+      {
+        "name": "Pleasure and pain",
+        "group": "Chance and escalation",
+        "about": "Your toy follows every stroke, and every 15th sets off the shocker.",
+        "tags": [
+          "punishment"
+        ],
+        "slug": "pleasure-and-pain",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Shocker: punishment",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Strokes per jolt",
+            "about": "Every this many strokes, the shocker acts",
+            "value": "15 strokes",
+            "along": 0.737
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between jolts",
+            "value": "3 s",
+            "along": 0.034
+          },
+          {
+            "name": "Stroke depth",
+            "about": "How deep counts as a stroke",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the shocker acts",
+            "value": "30%",
+            "along": 0.3
+          },
+          {
+            "name": "Length",
+            "about": "How long the shocker acts",
+            "value": "0.5 s",
+            "along": 0.027
+          }
+        ]
       }
     ]
   },
   "by_slug": {
     "slow-burn": {
       "name": "Slow burn",
-      "group": "SPS",
-      "about": "Builds up slowly and dies away slowly, however fast they go.",
-      "slug": "slow-burn"
-    },
-    "edge-and-deny": {
-      "name": "Edge and deny",
-      "group": "SPS",
-      "about": "Deep for 8 seconds and it all stops. It comes back once they've left you alone for 4.",
-      "slug": "edge-and-deny"
-    },
-    "earn-it": {
-      "name": "Earn it",
-      "group": "SPS",
-      "about": "Every stroke teases a bit more. The 20th is 8 seconds at full. A 30 second break starts the count over.",
-      "slug": "earn-it"
+      "group": "Teasing",
+      "about": "Builds slowly and fades slowly, however fast they go.",
+      "tags": [
+        "gentle"
+      ],
+      "slug": "slow-burn",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Build and fade",
+          "about": "How slowly it builds up and dies away",
+          "value": "4 s",
+          "along": 0.798
+        },
+        {
+          "name": "Feel",
+          "about": "Above 1 stays gentle longer, below 1 comes on strong",
+          "value": "1.6",
+          "along": 0.306
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "aftershocks": {
-      "name": "Aftershocks",
-      "group": "SPS",
-      "about": "After 5 seconds or more, three fading pulses once they stop.",
-      "slug": "aftershocks"
+      "name": "Afterglow",
+      "group": "Teasing",
+      "about": "Three fading pulses after they pull out, if it lasted 5 seconds or more.",
+      "tags": [
+        "gentle",
+        "aftercare"
+      ],
+      "slug": "aftershocks",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "How long it has to stay in before the aftershocks come",
+          "value": "5 s",
+          "along": 0.167
+        },
+        {
+          "name": "First aftershock",
+          "about": "Strength of the first pulse after pulling out",
+          "value": "80%",
+          "along": 0.8
+        },
+        {
+          "name": "Second aftershock",
+          "about": "Strength of the second pulse",
+          "value": "50%",
+          "along": 0.5
+        },
+        {
+          "name": "Third aftershock",
+          "about": "Strength of the last pulse",
+          "value": "25%",
+          "along": 0.25
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "ping-pong": {
       "name": "Ping-pong",
-      "group": "SPS",
+      "group": "Teasing",
       "about": "Two motors take turns while you're touched.",
-      "slug": "ping-pong"
+      "tags": [
+        "two toys"
+      ],
+      "slug": "ping-pong",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "First toy",
+        "Second toy"
+      ],
+      "knobs": [
+        {
+          "name": "First motor's turn",
+          "about": "How long the first motor plays",
+          "value": "2 s",
+          "along": 0.032
+        },
+        {
+          "name": "Second motor's turn",
+          "about": "How long the second motor plays",
+          "value": "2 s",
+          "along": 0.032
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "headpats": {
       "name": "Headpats",
-      "group": "Touch",
-      "about": "A slow purr while you're being patted.",
-      "slug": "headpats"
-    },
-    "roulette": {
-      "name": "Roulette",
-      "group": "Touch",
-      "about": "Each touch is a small buzz, or, one time in five, 5 seconds at full.",
-      "slug": "roulette"
-    },
-    "one-more-touch": {
-      "name": "One more touch",
-      "group": "Touch",
-      "about": "Each touch is stronger than the last, up to full on the fourth. Then it starts over.",
-      "slug": "one-more-touch"
+      "group": "Teasing",
+      "about": "A slow purr while you're patted.",
+      "tags": [
+        "pets",
+        "cute",
+        "wholesome"
+      ],
+      "slug": "headpats",
+      "listens": [
+        "Head (an avatar parameter)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Purr speed",
+          "about": "How long one purr takes: shorter is faster",
+          "value": "1.5 s",
+          "along": 0.023
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "leash": {
       "name": "On a leash",
-      "group": "Touch",
-      "about": "A low hum while your leash is held, and more the harder it's pulled.",
-      "slug": "leash"
+      "group": "Teasing",
+      "about": "A low hum while your leash is held, stronger the harder it's pulled.",
+      "tags": [
+        "pet play",
+        "collar"
+      ],
+      "slug": "leash",
+      "listens": [
+        "Leash (a PhysBone)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Hum when held",
+          "about": "A soft buzz while someone holds the leash",
+          "value": "15%",
+          "along": 0.15
+        },
+        {
+          "name": "Pull feel",
+          "about": "Below 1 feels strong early, above 1 only when pulled hard",
+          "value": "0.8",
+          "along": 0.143
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "tail-tease": {
       "name": "Tail tease",
-      "group": "Touch",
-      "about": "Follows how much your tail is moved while someone holds it.",
-      "slug": "tail-tease"
-    },
-    "hold-still": {
-      "name": "Hold still",
-      "group": "Voice and movement",
-      "about": "Stay still for 3 seconds to be rewarded. Moving stops it.",
-      "slug": "hold-still"
-    },
-    "on-your-knees": {
-      "name": "On your knees",
-      "group": "Voice and movement",
-      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
-      "slug": "on-your-knees"
-    },
-    "hush": {
-      "name": "Hush",
-      "group": "Voice and movement",
-      "about": "Runs while you're quiet. Talking stops it for 8 seconds.",
-      "slug": "hush"
-    },
-    "loud-mouth": {
-      "name": "Loud mouth",
-      "group": "Voice and movement",
-      "about": "The louder you are, the stronger it gets.",
-      "slug": "loud-mouth"
-    },
-    "gagged": {
-      "name": "Gagged",
-      "group": "Voice and movement",
-      "about": "A heartbeat while your mic is muted.",
-      "slug": "gagged"
-    },
-    "chased": {
-      "name": "Chased",
-      "group": "Voice and movement",
-      "about": "The faster you run, the stronger it gets.",
-      "slug": "chased"
+      "group": "Teasing",
+      "about": "Follows your tail while someone holds and moves it.",
+      "tags": [
+        "pet play",
+        "cute"
+      ],
+      "slug": "tail-tease",
+      "listens": [
+        "Tail (a PhysBone)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How much each tail pull adds",
+          "value": "1",
+          "along": 0.2
+        },
+        {
+          "name": "Wind-down",
+          "about": "How quickly it fades after the pulls stop",
+          "value": "0.5",
+          "along": 0.5
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "loading-tease": {
       "name": "Loading tease",
-      "group": "VRChat",
+      "group": "Teasing",
       "about": "Slow waves while a world loads.",
-      "slug": "loading-tease"
+      "tags": [
+        "fun",
+        "worlds"
+      ],
+      "slug": "loading-tease",
+      "listens": [
+        "Worlds loading"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Wave speed",
+          "about": "How long one wave takes: shorter is faster",
+          "value": "4 s",
+          "along": 0.065
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "watch-your-mouth": {
-      "name": "Watch your mouth",
-      "group": "Shocker",
-      "about": "Being loud is a warning beep, and every third time a vibration instead. No shocks.",
-      "slug": "watch-your-mouth"
+    "loud-mouth": {
+      "name": "Loud mouth",
+      "group": "Teasing",
+      "about": "The louder you are, the stronger it gets.",
+      "tags": [
+        "voice",
+        "noise"
+      ],
+      "slug": "loud-mouth",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Smoothing",
+          "about": "How slowly it follows your voice: higher is calmer",
+          "value": "0.4 s",
+          "along": 0.071
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "kneel-in-time": {
-      "name": "Kneel in time",
-      "group": "Shocker",
-      "about": "A partner's touch starts three countdown beeps. Be on your knees 4.5 seconds after it, or else.",
-      "slug": "kneel-in-time"
+    "gagged": {
+      "name": "Muted heartbeat",
+      "group": "Teasing",
+      "about": "A heartbeat while your mic is muted.",
+      "tags": [
+        "voice",
+        "quiet"
+      ],
+      "slug": "gagged",
+      "listens": [
+        "Your mic, muted or not"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Heartbeat",
+          "about": "How long one beat takes: shorter is faster",
+          "value": "1.2 s",
+          "along": 0.018
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "drop-to-your-knees": {
-      "name": "Drop to your knees",
-      "group": "Shocker",
-      "about": "One press starts a 10 second countdown, beeping. Kneel before it ends and it stops.",
-      "slug": "drop-to-your-knees"
+    "chased": {
+      "name": "Run for it",
+      "group": "Teasing",
+      "about": "The faster you run, the stronger it gets.",
+      "tags": [
+        "chase",
+        "movement"
+      ],
+      "slug": "chased",
+      "listens": [
+        "How fast you move"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Smoothing",
+          "about": "How slowly it follows your speed: higher is calmer",
+          "value": "1 s",
+          "along": 0.192
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "kneel-or-else": {
-      "name": "Kneel or else",
-      "group": "Shocker",
-      "about": "Drop to your knees for those who refuse: after the countdown it acts every 7 seconds, stronger and longer each time, until you've knelt for 1.5 seconds. It gives up after 8.",
-      "slug": "kneel-or-else"
+    "thrust": {
+      "name": "Hip thrusts",
+      "group": "Teasing",
+      "about": "Your toy follows how hard you thrust, and every 30th is 5 seconds at full. Needs a hip tracker.",
+      "tags": [
+        "full body",
+        "movement"
+      ],
+      "slug": "thrust",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How strongly your thrusting turns into strength",
+          "value": "3",
+          "along": 0.263
+        },
+        {
+          "name": "Burst every",
+          "about": "This many thrusts set off a burst at full",
+          "value": "30 thrusts",
+          "along": 0.128
+        },
+        {
+          "name": "Burst length",
+          "about": "How long the burst runs at full",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "stay-down": {
-      "name": "Stay down",
-      "group": "Shocker",
-      "about": "Kneel for 3 seconds and you're to stay there. Standing up is a warning beep; get back down within 5 seconds.",
-      "slug": "stay-down"
+    "hold-still": {
+      "name": "Hold still",
+      "group": "Rewards",
+      "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, including your head, hands and trackers in VR.",
+      "tags": [
+        "obedience",
+        "patience"
+      ],
+      "slug": "hold-still",
+      "listens": [
+        "How fast you move",
+        "Your trackers (SteamVR)",
+        "How upright you are"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Still for",
+          "about": "How long to stay still to earn it",
+          "value": "3 s",
+          "along": 0.1
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes",
+          "value": "3 s",
+          "along": 0.048
+        },
+        {
+          "name": "Still",
+          "about": "Moving slower than this counts as still: your headset, hands and trackers, and walking",
+          "value": "3%",
+          "along": 0.03
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "freeze": {
-      "name": "Freeze",
-      "group": "Shocker",
-      "about": "While a toggle is on, don't walk. It beeps as it comes on, and you have 2 seconds to stop.",
-      "slug": "freeze"
+    "on-your-knees": {
+      "name": "Kneel for a reward",
+      "group": "Rewards",
+      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+      "tags": [
+        "obedience",
+        "submission"
+      ],
+      "slug": "on-your-knees",
+      "listens": [
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Kneel for",
+          "about": "How long to stay down before it rewards you",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes",
+          "value": "2.5 s",
+          "along": 0.04
+        },
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "silenced": {
-      "name": "Silenced",
-      "group": "Shocker",
-      "about": "While a gag or other toggle is on, don't talk. It beeps as it comes on, and you have 2 seconds to finish.",
-      "slug": "silenced"
-    },
-    "keep-begging": {
-      "name": "Keep begging",
-      "group": "Shocker",
-      "about": "Keep making noise. 10 seconds of silence is a warning beep, and 15 is too long.",
-      "slug": "keep-begging"
-    },
-    "edge-breaker": {
-      "name": "Edge breaker",
-      "group": "Shocker",
-      "about": "Edge and deny with teeth: deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once they've left you alone for 4.",
-      "slug": "edge-breaker"
-    },
-    "pleasure-and-pain": {
-      "name": "Pleasure and pain",
-      "group": "Shocker",
-      "about": "Your toy follows every stroke, and each 15th sets off the shocker.",
-      "slug": "pleasure-and-pain"
-    },
-    "four-strikes": {
-      "name": "Four strikes",
-      "group": "Shocker",
-      "about": "Each touch is worse than the last: a beep, then 20%, 40% and 60%. It's forgotten after 30 seconds without one.",
-      "slug": "four-strikes"
-    },
-    "shock-roulette": {
-      "name": "Shock roulette",
-      "group": "Shocker",
-      "about": "Each pull of the trigger is a click or a bang, like a six-shooter: 1 in 6, better with each click, and the sixth always goes off. Then it starts over. The bang is a vibration until you set it to Shock.",
-      "slug": "shock-roulette"
-    },
-    "arousal-meter": {
-      "name": "Arousal meter",
-      "group": "Stream",
-      "about": "Viewers watch your Arousal fill while you're being used and drain on a break. Your toy follows each stroke, stronger the fuller it is, and near the top 'On the edge!' pops up.",
-      "slug": "arousal-meter"
-    },
-    "denied": {
-      "name": "Denied",
-      "group": "Stream",
-      "about": "Edge and deny for your viewers: an Edge bar fills while they're deep. At 8 seconds 'Denied!' pops up and your toy stops, until they've left you alone for 4.",
-      "slug": "denied"
-    },
-    "good-pet": {
-      "name": "Good pet",
-      "group": "Stream",
-      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet! Reward time' with 5 seconds at full.",
-      "slug": "good-pet"
-    },
-    "composure": {
-      "name": "Composure",
-      "group": "Stream",
-      "about": "Hold still to fill your Composure bar, and you're rewarded once it's full. Move and 'Composure broken!' pops up.",
-      "slug": "composure"
-    },
-    "beg-for-it": {
-      "name": "Beg for it",
-      "group": "Stream",
-      "about": "Keep begging to fill the Begging bar, teased a little as it rises. Fill it and 'Begged well enough' pops up with 6 seconds at full.",
-      "slug": "beg-for-it"
-    },
-    "three-strikes": {
-      "name": "Three strikes",
-      "group": "Stream",
-      "about": "Being loud is a strike: the Strikes bar fills with a warning beep, and the third pops up 'Strike three!' with a vibration. No shocks.",
-      "slug": "three-strikes"
+    "hush": {
+      "name": "Hush",
+      "group": "Rewards",
+      "about": "Runs while you're quiet. Talking pauses it for 8 seconds.",
+      "tags": [
+        "quiet",
+        "obedience"
+      ],
+      "slug": "hush",
+      "listens": [
+        "Your voice",
+        "How upright you are"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Quiet for",
+          "about": "Talking stops it for this long",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Talking",
+          "about": "Louder than this counts as talking",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "hands-behind-your-head": {
       "name": "Hands behind your head",
-      "group": "SteamVR",
-      "about": "Lace your hands behind your head and hold it for 2 seconds to be rewarded. Dropping them stops it.",
-      "slug": "hands-behind-your-head"
+      "group": "Rewards",
+      "about": "Hold your hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
+      "tags": [
+        "pose",
+        "obedience"
+      ],
+      "slug": "hands-behind-your-head",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Hold it for",
+          "about": "How long you hold the position before the reward starts",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes: shorter is faster",
+          "value": "3 s",
+          "along": 0.048
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
     "bow-down": {
       "name": "Bow down",
-      "group": "SteamVR",
-      "about": "On your knees, bow your head and hold it for 2 seconds to be rewarded. Raising your head or getting up stops it.",
-      "slug": "bow-down"
+      "group": "Rewards",
+      "about": "Kneel and bow your head for 2 seconds to be rewarded. Looking up or standing stops it.",
+      "tags": [
+        "pose",
+        "submission"
+      ],
+      "slug": "bow-down",
+      "listens": [
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Bow at least",
+          "about": "How far your head is bowed: 100% is looking straight down",
+          "value": "40%",
+          "along": 0.333
+        },
+        {
+          "name": "Hold it for",
+          "about": "How long you hold the position before the reward starts",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes: shorter is faster",
+          "value": "2 s",
+          "along": 0.032
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
     },
-    "thrust": {
-      "name": "Thrust",
-      "group": "SteamVR",
-      "about": "Your toy follows how hard you thrust your hips, and every 30th thrust is 5 seconds at full. Needs a hip tracker.",
-      "slug": "thrust"
+    "good-pet": {
+      "name": "Good pet",
+      "group": "Rewards",
+      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet!' with 5 seconds at full.",
+      "tags": [
+        "pet play",
+        "praise"
+      ],
+      "slug": "good-pet",
+      "listens": [
+        "Head (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Good pet bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Pats for a reward",
+          "about": "How many headpats fill the bar",
+          "value": "10 pats",
+          "along": 0.259
+        },
+        {
+          "name": "Reward length",
+          "about": "How long the reward runs at full",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Purr",
+          "about": "How strong the purr is while you're patted",
+          "value": "40%",
+          "along": 0.4
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "composure": {
+      "name": "Composure",
+      "group": "Rewards",
+      "about": "Hold still to fill the Composure bar, and you're rewarded when it's full. Any movement pops up 'Composure broken!'",
+      "tags": [
+        "patience"
+      ],
+      "slug": "composure",
+      "listens": [
+        "How fast you move",
+        "Your trackers (SteamVR)",
+        "How upright you are"
+      ],
+      "drives": [
+        "Stream overlay: the Composure bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Still for",
+          "about": "How long you hold still to fill the bar and be rewarded",
+          "value": "5 s",
+          "along": 0.444
+        },
+        {
+          "name": "Reward speed",
+          "about": "How long one wave of the reward takes: shorter is faster",
+          "value": "3 s",
+          "along": 0.048
+        },
+        {
+          "name": "Still",
+          "about": "How little you may move and still be still: your headset, hands and trackers, and walking",
+          "value": "3%",
+          "along": 0.03
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "beg-for-it": {
+      "name": "Beg for it",
+      "group": "Rewards",
+      "about": "Beg to fill the Begging bar, teased a little as it rises. Fill it for 'Good job!' and 6 seconds at full.",
+      "tags": [
+        "begging",
+        "voice",
+        "submission"
+      ],
+      "slug": "beg-for-it",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Stream overlay: the Begging bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Beg for",
+          "about": "How long you must keep begging to fill the bar",
+          "value": "8 s",
+          "along": 0.75
+        },
+        {
+          "name": "Enough",
+          "about": "How full the bar must get: how much of the time you kept begging",
+          "value": "70%",
+          "along": 0.667
+        },
+        {
+          "name": "Reward length",
+          "about": "How long the reward runs at full",
+          "value": "6 s",
+          "along": 0.172
+        },
+        {
+          "name": "Talking",
+          "about": "How loud counts as begging",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Tease",
+          "about": "How strong the toy goes while you beg",
+          "value": "40%",
+          "along": 0.4
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "edge-and-deny": {
+      "name": "Edge and deny",
+      "group": "Edging and denial",
+      "about": "Deep for 8 seconds and it all stops. It comes back once you've been left alone for 4.",
+      "tags": [
+        "tease"
+      ],
+      "slug": "edge-and-deny",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "Staying this deep this long cuts it off",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Rest for",
+          "about": "How long to stay out before it comes back",
+          "value": "4 s",
+          "along": 0.133
+        },
+        {
+          "name": "Too deep",
+          "about": "Deeper than this starts the countdown",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "edge-breaker": {
+      "name": "Shock at the edge",
+      "group": "Edging and denial",
+      "about": "Deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once you've been left alone for 4.",
+      "tags": [
+        "punishment"
+      ],
+      "slug": "edge-breaker",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Shocker: punishment",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "Staying this deep this long cuts it off, with a jolt",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Rest for",
+          "about": "How long to stay out before it comes back",
+          "value": "4 s",
+          "along": 0.133
+        },
+        {
+          "name": "Too deep",
+          "about": "Deeper than this starts the countdown",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between jolts",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        },
+        {
+          "name": "Toy strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "denied": {
+      "name": "Denied",
+      "group": "Edging and denial",
+      "about": "Edge and deny with an Edge bar for viewers. At 8 seconds 'Denied!' pops up and your toy stops, until you've been left alone for 4.",
+      "tags": [
+        "tease"
+      ],
+      "slug": "denied",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stream overlay: the Edge bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Deep for",
+          "about": "How long they can stay deep before you're denied",
+          "value": "8 s",
+          "along": 0.778
+        },
+        {
+          "name": "Rest for",
+          "about": "How long they must leave you alone before your toy comes back",
+          "value": "4 s",
+          "along": 0.133
+        },
+        {
+          "name": "Too deep",
+          "about": "How deep counts as deep",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "earn-it": {
+      "name": "Twenty strokes",
+      "group": "Edging and denial",
+      "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets the count.",
+      "tags": [
+        "counting"
+      ],
+      "slug": "earn-it",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Strokes needed",
+          "about": "How many strokes earn the reward",
+          "value": "20 strokes",
+          "along": 1
+        },
+        {
+          "name": "Reward length",
+          "about": "How long the reward lasts",
+          "value": "8 s",
+          "along": 0.267
+        },
+        {
+          "name": "Give up after",
+          "about": "A break this long loses the count",
+          "value": "30 s",
+          "along": 1
+        },
+        {
+          "name": "Stroke depth",
+          "about": "How deep counts as a stroke",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "arousal-meter": {
+      "name": "Arousal meter",
+      "group": "Edging and denial",
+      "about": "An Arousal bar fills while you're used and drains on a break. Your toy gets stronger as it fills, and near the top 'On the edge!' pops up.",
+      "tags": [
+        "build-up"
+      ],
+      "slug": "arousal-meter",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stream overlay: the Arousal bar",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Build up",
+          "about": "How long being used takes to fill the meter, and a break to empty it",
+          "value": "10 s",
+          "along": 1
+        },
+        {
+          "name": "On the edge at",
+          "about": "How full the meter is when 'On the edge!' pops up",
+          "value": "90%",
+          "along": 0.889
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "kneel-in-time": {
+      "name": "Kneel in time",
+      "group": "Rules",
+      "about": "A partner's touch starts three beeps. Be on your knees within 4.5 seconds, or else.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "countdown"
+      ],
+      "slug": "kneel-in-time",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long before the next order counts",
+          "value": "15 s",
+          "along": 0.087
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "drop-to-your-knees": {
+      "name": "Kneel countdown",
+      "group": "Rules",
+      "about": "A button starts a 10 second countdown, beeping. Kneel before it ends.",
+      "tags": [
+        "obedience",
+        "punishment"
+      ],
+      "slug": "drop-to-your-knees",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long before the next order counts",
+          "value": "20 s",
+          "along": 0.051
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "kneel-or-else": {
+      "name": "Kneel or else",
+      "group": "Rules",
+      "about": "A countdown, then it acts every 7 seconds, stronger each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "safe word"
+      ],
+      "slug": "kneel-or-else",
+      "listens": [
+        "Order (an avatar parameter)",
+        "Let go (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneel for",
+          "about": "How long to stay down to be let off",
+          "value": "1.5 s",
+          "along": 0.05
+        },
+        {
+          "name": "Again every",
+          "about": "Time between punishments while you stand",
+          "value": "7 s",
+          "along": 0.102
+        },
+        {
+          "name": "Gives up after",
+          "about": "Punishments before it stops by itself",
+          "value": "8 times",
+          "along": 0.368
+        },
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long before the next order counts",
+          "value": "90 s",
+          "along": 0.136
+        },
+        {
+          "name": "First strength",
+          "about": "The first punishment's strength",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Last strength",
+          "about": "Punishments grow to this strength",
+          "value": "90%",
+          "along": 0.9
+        },
+        {
+          "name": "First length",
+          "about": "How long the first punishment lasts",
+          "value": "0.5 s",
+          "along": 0.027
+        },
+        {
+          "name": "Last length",
+          "about": "Punishments grow to this length",
+          "value": "1.5 s",
+          "along": 0.094
+        }
+      ]
+    },
+    "stay-down": {
+      "name": "Stay down",
+      "group": "Rules",
+      "about": "Kneel for 3 seconds, then stay down. Standing up is a warning beep: get back down within 5 seconds.",
+      "tags": [
+        "obedience",
+        "punishment"
+      ],
+      "slug": "stay-down",
+      "listens": [
+        "Let up (an avatar parameter)",
+        "How upright you are",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Kneel for",
+          "about": "How long you kneel before it locks you down",
+          "value": "3 s",
+          "along": 0.1
+        },
+        {
+          "name": "Back down within",
+          "about": "Time to kneel again after getting up",
+          "value": "5 s",
+          "along": 0.167
+        },
+        {
+          "name": "Kneeling height",
+          "about": "Your head lower than this counts as kneeling",
+          "value": "65%",
+          "along": 0.65
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "freeze": {
+      "name": "Freeze",
+      "group": "Rules",
+      "about": "While a toggle is on, don't walk. A beep, then 2 seconds to stop.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "movement"
+      ],
+      "slug": "freeze",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How fast you move"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Time to freeze",
+          "about": "How long you have to stop moving",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Moving",
+          "about": "Faster than this counts as moving",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between punishments",
+          "value": "5 s",
+          "along": 0.068
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "silenced": {
+      "name": "Silenced",
+      "group": "Rules",
+      "about": "While a gag or other toggle is on, don't talk. A beep, then 2 seconds to finish.",
+      "tags": [
+        "gag",
+        "voice",
+        "punishment"
+      ],
+      "slug": "silenced",
+      "listens": [
+        "Gag (an avatar parameter)",
+        "Your voice"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Time to stop",
+          "about": "How long you have to stop talking",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Talking",
+          "about": "Louder than this counts as talking",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Again every",
+          "about": "Time between punishments while you keep talking",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "keep-begging": {
+      "name": "Keep begging",
+      "group": "Rules",
+      "about": "Keep making noise. 10 seconds of quiet is a warning beep, and 15 is too long.",
+      "tags": [
+        "begging",
+        "voice",
+        "punishment"
+      ],
+      "slug": "keep-begging",
+      "listens": [
+        "Your voice",
+        "How upright you are"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Warning after",
+          "about": "Quiet this long gets a warning beep",
+          "value": "10 s",
+          "along": 0.333
+        },
+        {
+          "name": "Too quiet after",
+          "about": "Quiet this long gets the punishment",
+          "value": "15 s",
+          "along": 0.5
+        },
+        {
+          "name": "Quiet",
+          "about": "Softer than this counts as quiet",
+          "value": "15%",
+          "along": 0.15
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between punishments",
+          "value": "15 s",
+          "along": 0.087
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "watch-your-mouth": {
+      "name": "Watch your mouth",
+      "group": "Rules",
+      "about": "Being loud is a warning beep. Every third time, a vibration instead. No shocks.",
+      "tags": [
+        "voice",
+        "warnings"
+      ],
+      "slug": "watch-your-mouth",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Loud",
+          "about": "Louder than this counts as loud",
+          "value": "35%",
+          "along": 0.35
+        },
+        {
+          "name": "Punish every",
+          "about": "Every this many warnings is a punishment instead",
+          "value": "3 times",
+          "along": 0.5
+        },
+        {
+          "name": "Cooldown",
+          "about": "Time between warnings while you keep being loud",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
+    },
+    "three-strikes": {
+      "name": "Three strikes",
+      "group": "Rules",
+      "about": "Being loud is a strike and a warning beep. The third pops up 'Strike three!' with a vibration. No shocks.",
+      "tags": [
+        "voice",
+        "warnings"
+      ],
+      "slug": "three-strikes",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Stream overlay: the Strikes bar",
+        "Shocker: warning",
+        "Shocker: third strike"
+      ],
+      "knobs": [
+        {
+          "name": "Loud",
+          "about": "How loud is too loud",
+          "value": "35%",
+          "along": 0.35
+        },
+        {
+          "name": "Cooldown",
+          "about": "Talking on counts as another strike after this long",
+          "value": "10 s",
+          "along": 0.123
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the third strike is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the third strike lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
     },
     "bound-hands": {
       "name": "Bound hands",
-      "group": "SteamVR",
-      "about": "Keep your hands together, as if they're tied. Pulling them apart is a warning beep, and after 1.5 seconds a vibration, again every 5 seconds until they're back. No shocks.",
-      "slug": "bound-hands"
+      "group": "Rules",
+      "about": "Keep your hands together. Pulling them apart is a warning beep, then a vibration every 5 seconds until they're back. No shocks.",
+      "tags": [
+        "bondage",
+        "pose"
+      ],
+      "slug": "bound-hands",
+      "listens": [
+        "Your hands (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Apart at",
+          "about": "How far apart your hands may be, in metres",
+          "value": "0.3 m",
+          "along": 0.143
+        },
+        {
+          "name": "Grace",
+          "about": "How long it may last before the punishment",
+          "value": "1.5 s",
+          "along": 0.034
+        },
+        {
+          "name": "Again every",
+          "about": "While it lasts, how often the punishment comes again",
+          "value": "5 s",
+          "along": 0.035
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the punishment is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the punishment lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
     },
     "no-touching": {
       "name": "No touching",
-      "group": "SteamVR",
-      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, and after a second a vibration, again every 4 seconds. Needs a hip tracker. No shocks.",
-      "slug": "no-touching"
+      "group": "Rules",
+      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, then a vibration every 4 seconds. Needs a hip tracker. No shocks.",
+      "tags": [
+        "bondage",
+        "denial"
+      ],
+      "slug": "no-touching",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Close at",
+          "about": "How close a hand may come to your hip tracker, in metres",
+          "value": "0.25 m",
+          "along": 0.214
+        },
+        {
+          "name": "Grace",
+          "about": "How long it may last before the punishment",
+          "value": "1 s",
+          "along": 0.017
+        },
+        {
+          "name": "Again every",
+          "about": "While it lasts, how often the punishment comes again",
+          "value": "4 s",
+          "along": 0.018
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the punishment is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the punishment lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
     },
     "stay-put": {
       "name": "Stay put",
-      "group": "SteamVR",
-      "about": "Set your spot and stay there. Wandering more than half a metre is a warning beep, and after 2 seconds a vibration, again every 5 seconds until you're back. No shocks.",
-      "slug": "stay-put"
+      "group": "Rules",
+      "about": "Don't wander more than half a metre from your spot. A warning beep, then a vibration every 5 seconds until you're back. A partner's boop moves your spot. No shocks.",
+      "tags": [
+        "bondage",
+        "boop"
+      ],
+      "slug": "stay-put",
+      "listens": [
+        "Your spot (SteamVR)",
+        "Move my spot (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Leash",
+          "about": "How far from your spot you may go, in metres",
+          "value": "0.5 m",
+          "along": 0.082
+        },
+        {
+          "name": "Grace",
+          "about": "How long it may last before the punishment",
+          "value": "2 s",
+          "along": 0.051
+        },
+        {
+          "name": "Again every",
+          "about": "While it lasts, how often the punishment comes again",
+          "value": "5 s",
+          "along": 0.035
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the punishment is",
+          "value": "30%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long the punishment lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    "roulette": {
+      "name": "Jackpot",
+      "group": "Chance and escalation",
+      "about": "Each touch is a small buzz. One in five is 5 seconds at full.",
+      "tags": [
+        "random",
+        "luck"
+      ],
+      "slug": "roulette",
+      "listens": [
+        "Spin (an avatar parameter)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Jackpot chance",
+          "about": "How often a touch wins the long buzz",
+          "value": "20 %",
+          "along": 0.2
+        },
+        {
+          "name": "Jackpot length",
+          "about": "How long the long buzz lasts",
+          "value": "5 s",
+          "along": 0.167
+        },
+        {
+          "name": "Small buzz",
+          "about": "Strength of the short buzz when it misses",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between spins",
+          "value": "4 s",
+          "along": 0.051
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "one-more-touch": {
+      "name": "Stronger each touch",
+      "group": "Chance and escalation",
+      "about": "Each touch is stronger than the last, full on the fourth. Then it starts over.",
+      "tags": [
+        "build-up"
+      ],
+      "slug": "one-more-touch",
+      "listens": [
+        "Touch (an avatar parameter)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Starts over after",
+          "about": "Untouched this long goes back to the first step",
+          "value": "20 s",
+          "along": 0.667
+        },
+        {
+          "name": "First touch",
+          "about": "Strength after the first touch",
+          "value": "25%",
+          "along": 0.25
+        },
+        {
+          "name": "Second touch",
+          "about": "Strength after the second touch",
+          "value": "50%",
+          "along": 0.5
+        },
+        {
+          "name": "Third touch",
+          "about": "Strength after the third touch",
+          "value": "75%",
+          "along": 0.75
+        },
+        {
+          "name": "Fourth touch",
+          "about": "Strength after the fourth touch",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        }
+      ]
+    },
+    "four-strikes": {
+      "name": "Worse each touch",
+      "group": "Chance and escalation",
+      "about": "A beep, then 20%, 40% and 60%. It resets after 30 seconds untouched.",
+      "tags": [
+        "punishment",
+        "strikes"
+      ],
+      "slug": "four-strikes",
+      "listens": [
+        "Strike (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: first strike",
+        "Shocker: second strike",
+        "Shocker: third strike",
+        "Shocker: fourth strike"
+      ],
+      "knobs": [
+        {
+          "name": "Forgiven after",
+          "about": "Untouched this long starts over at the first strike",
+          "value": "30 s",
+          "along": 1
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between strikes",
+          "value": "5 s",
+          "along": 0.068
+        },
+        {
+          "name": "Second strike",
+          "about": "Strength of the second strike",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Third strike",
+          "about": "Strength of the third strike",
+          "value": "40%",
+          "along": 0.4
+        },
+        {
+          "name": "Fourth strike",
+          "about": "Strength of the last strike",
+          "value": "60%",
+          "along": 0.6
+        }
+      ]
+    },
+    "luck-of-the-draw": {
+      "name": "Luck of the draw",
+      "group": "Chance and escalation",
+      "about": "Each touch is a vibration at a random strength, 10% to 60%, at most once every 5 seconds. No shocks.",
+      "tags": [
+        "random"
+      ],
+      "slug": "luck-of-the-draw",
+      "listens": [
+        "Draw (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Cooldown",
+          "about": "Least time between draws",
+          "value": "5 s",
+          "along": 0.035
+        },
+        {
+          "name": "Lowest",
+          "about": "The weakest a draw can be",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Highest",
+          "about": "The strongest a draw can be",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Length",
+          "about": "How long each draw lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    "heat": {
+      "name": "Heat",
+      "group": "Chance and escalation",
+      "about": "Each touch vibrates and fills the Heat meter, and the fuller it is, the stronger the next, 10% to 60%. Left alone for 10 seconds, it cools a level at a time. No shocks.",
+      "tags": [
+        "meter",
+        "build-up"
+      ],
+      "slug": "heat",
+      "listens": [
+        "Touch (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Heat bar",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Cooldown",
+          "about": "Least time between shocks",
+          "value": "3 s",
+          "along": 0
+        },
+        {
+          "name": "Levels",
+          "about": "How many touches fill the meter",
+          "value": "5",
+          "along": 0.375
+        },
+        {
+          "name": "Reset time",
+          "about": "Untouched this long, the meter cools",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Cool all at once",
+          "about": "On: the meter empties at once. Off: it drops a level every Reset time",
+          "value": "0",
+          "along": 0
+        },
+        {
+          "name": "Lowest",
+          "about": "How strong a shock is with the meter empty",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Highest",
+          "about": "How strong a shock is with the meter full",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Length",
+          "about": "How long each shock lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    "shock-roulette": {
+      "name": "Shock roulette",
+      "group": "Chance and escalation",
+      "about": "Each pull of the trigger is a click or a bang, like a six-shooter. The sixth always goes off. The bang is a vibration until you set it to Shock.",
+      "tags": [
+        "random",
+        "risk"
+      ],
+      "slug": "shock-roulette",
+      "listens": [
+        "Trigger (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: click",
+        "Shocker: bang"
+      ],
+      "knobs": [
+        {
+          "name": "Cooldown",
+          "about": "Least time between pulls",
+          "value": "4 s",
+          "along": 0.018
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the bang is",
+          "value": "40%",
+          "along": 0.667
+        },
+        {
+          "name": "Length",
+          "about": "How long the bang is",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    "pleasure-and-pain": {
+      "name": "Pleasure and pain",
+      "group": "Chance and escalation",
+      "about": "Your toy follows every stroke, and every 15th sets off the shocker.",
+      "tags": [
+        "punishment"
+      ],
+      "slug": "pleasure-and-pain",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Shocker: punishment",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Strokes per jolt",
+          "about": "Every this many strokes, the shocker acts",
+          "value": "15 strokes",
+          "along": 0.737
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between jolts",
+          "value": "3 s",
+          "along": 0.034
+        },
+        {
+          "name": "Stroke depth",
+          "about": "How deep counts as a stroke",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the shocker acts",
+          "value": "30%",
+          "along": 0.3
+        },
+        {
+          "name": "Length",
+          "about": "How long the shocker acts",
+          "value": "0.5 s",
+          "along": 0.027
+        }
+      ]
     }
   }
 }

@@ -1,22 +1,32 @@
 {% extends "base.html" %}
+{#
+  A reading page (guide, features, terms): the section's topics on the left,
+  the page in a reading column, and its clip pinned beside it when it has one.
+#}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
 {% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
 {% block content %}
-{% set parent = get_section(path=page.ancestors | last) %}
-<div class="wrap page">
-  <a class="crumb" href="{{ parent.permalink }}">← {{ parent.title }}</a>
-  <h1>{{ page.title }}</h1>
-  {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-  {% if page.extra.video %}<video class="shot wide clip" src="{{ get_url(path=page.extra.video) }}" poster="{{ get_url(path=page.extra.image) }}" aria-label="{{ page.extra.alt | default(value=page.title) }}" muted loop playsinline preload="none"></video>
-  {% elif page.extra.image %}<img class="shot wide" src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}">{% endif %}
-  <div class="with-toc">
-    <div class="prose">{{ page.content | safe }}</div>
-    {% if page.toc | length > 1 %}
-    <nav class="toc"><b>On this page</b>
-      {% for h in page.toc %}<a href="{{ h.permalink }}">{{ h.title }}</a>{% endfor %}
-    </nav>
-    {% endif %}
-  </div>
-  {% if page.extra.soon %}<p class="note">Hedon Pro is coming soon: <a href="{{ config.extra.discord }}">join the Discord</a> to hear when it's out.</p>{% endif %}
+{% set sec = get_section(path=page.ancestors | last) %}
+{% set media = page.extra.video or page.extra.image %}
+<div class="guide{% if not media %} no-media{% endif %}">
+  {% set cur = page.path %}{% set toc = page.toc %}
+  {% include "partials/doc-side.html" %}
+  <article>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    {% if page.extra.points %}<ul class="points">{% for p in page.extra.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
+    {{ page.content | safe }}
+    {% if page.extra.soon %}<p class="soon-note">Hedon Pro is coming soon: <a href="{{ config.extra.discord }}">join the Discord</a> to hear when it's out.</p>{% endif %}
+  </article>
+  {% if media %}
+  <aside class="media">
+    <div class="clip">
+      {% if page.extra.video %}<video src="{{ get_url(path=page.extra.video) }}"{% if page.extra.image %} poster="{{ get_url(path=page.extra.image) }}"{% endif %} aria-label="{{ page.extra.alt | default(value=page.title) }}" muted loop playsinline preload="none" data-auto></video>
+      {% else %}<img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}">{% endif %}
+    </div>
+    <div class="cap" id="cap" data-title="{{ page.title }}" data-line="{{ page.extra.alt | default(value='') }}"></div>
+  </aside>
+  {% endif %}
 </div>
 {% endblock content %}
+{% block scripts %}{% include "partials/doc-script.html" %}{% endblock scripts %}

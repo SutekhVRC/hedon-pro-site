@@ -1,207 +1,313 @@
 {% extends "base.html" %}
 {#
-  The front page as a graph: a dot-grid canvas, sections as nodes like the
-  app's. It shows rather than tells: pick what Hedon hears and see what it
-  can drive, watch a template run, tick what each version connects. The
-  data is in content/_index.md; the script at the end only adds the
-  clicking, the wires and the motion (without it, the first input shows).
+  The front page as one story: the clip fills the window, then draws into
+  a stage where templates play by themselves (point at one on the rail to
+  swipe to it). Then what else it does, a lesson building Beg for it, and
+  the close. The words are in content/_index.md; the demos' timings are in
+  the script, true to the real templates.
 #}
+{% block body_class %}pg-home{% endblock body_class %}
 {% block content %}
-{% set features = get_section(path="features/_index.md") %}
 {% set tdata = load_data(path="data/templates.json") %}
 {% set tcount = tdata.templates | length %}
-{% set tpage = get_url(path='@/templates.md') %}
-<div class="canvas">
-<div class="wrap">
 
-  <section class="hero">
-    <div class="soon"><span class="pulse"></span>Coming soon</div>
-    <h1>{{ section.extra.headline }}</h1>
-    <p class="lead">{{ section.extra.lead }}</p>
-    <div class="buttons">
-      <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
-      <a class="button" href="{{ tpage }}">All {{ tcount }} templates</a>
-    </div>
 
-    <div class="bay" id="bay">
-      <svg class="wires" aria-hidden="true"></svg>
-      <div class="col ins" role="tablist" aria-label="What Hedon hears">
-        <div class="lbl">Hedon hears</div>
-        {% for h in section.extra.hears %}
-        <button class="chip{% if loop.first %} on{% endif %}" role="tab" aria-selected="{% if loop.first %}true{% else %}false{% endif %}" aria-controls="ex-{{ loop.index0 }}">
-          <svg viewBox="0 0 24 24">{{ h.icon | safe }}</svg>{{ h.name }}<span class="p"></span>
-        </button>
-        {% endfor %}
+<div class="story" id="story">
+  <div class="stage" id="stage" style="--e:0">
+    <div class="frame" id="frame">
+      <div class="ingame">
+        {# The template's clip, never cropped: its own poster, blurred,
+           fills whatever the frame's shape leaves #}
+        <img class="fill" id="tfill" alt="">
+        <video id="tclip" muted playsinline preload="auto"></video>
+        <div class="label"><b id="tName"></b><span id="tMood"></span></div>
+        <div class="caption"><span id="cap"></span></div>
       </div>
-      <div class="node graph">
-        <div class="head"><i></i>Your graph · examples from templates</div>
-        <div class="body">
-          {% for h in section.extra.hears %}
-          <div class="exset" id="ex-{{ loop.index0 }}" role="tabpanel" data-drives="{% for e in h.examples %}{% for d in e.drives %}{{ d }} {% endfor %}{% endfor %}"{% if not loop.first %} hidden{% endif %}>
-            {% for e in h.examples %}
-            <div class="ex">
-              <div class="name">
-                {% if e.template %}{% set t = tdata.by_slug[e.template] %}<span>{{ t.name }}</span><a href="{{ tpage }}#{{ t.slug }}">Template →</a>
-                {% else %}<span>{{ e.name }}</span>{% endif %}
-              </div>
-              {% for s in e.steps %}{% if not loop.first %}<span class="ar">→</span>{% endif %}<span class="st {{ s[0] }}">{{ s[1] }}</span>{% endfor %}
-            </div>
-            {% endfor %}
+      <div class="right-side">
+                <div class="hedon">
+          <div class="hedon-top"><span class="light"></span><b>Hedon</b><span id="hUses"></span></div>
+          <div class="outs">
+            <div class="out" id="oToy"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="20" rx="4"/></svg>Toy</div><div class="big-n" id="vToy">0%</div><div class="mrow"><span>Nora</span></div><div class="meter"><i id="mToy"></i></div></div>
+            <div class="out" id="oShock"><div class="t"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Shocker</div><div class="chips"><span class="chip" id="cBeep">Beep</span><span class="chip" id="cVib">Vibrate</span><span class="chip">Shock</span></div></div>
+            <div class="out" id="oIn"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5 21c1.3-4 3.9-6 7-6s5.7 2 7 6"/></svg><span id="inName">Input</span></div><div class="big-n" id="vIn">0%</div><div class="mrow"><span id="inSub"></span></div><div class="meter"><i id="mIn"></i></div></div>
+            <div class="out" id="oStream"><div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8"/></svg>Stream</div><div class="big-n" id="vBar">0%</div><div class="mrow"><span id="barName">Bar</span></div><div class="meter"><i id="mBar"></i></div><div class="popwrap"><div class="pop" id="pop"></div></div></div>
           </div>
-          {% endfor %}
-          <div class="hint">One of {{ tcount }} templates, or build your own</div>
+          <div class="steps" id="steps"></div>
         </div>
       </div>
-      <div class="col outs">
-        <div class="lbl">And drives</div>
-        {% for d in section.extra.drives %}
-        <div class="chip" data-id="{{ d.id }}"><span class="p"></span><svg viewBox="0 0 24 24">{{ d.icon | safe }}</svg>{{ d.name }}</div>
-        {% endfor %}
+    </div>
+    <div class="shade"></div>
+    <div class="hero-words">
+      <h1>{{ section.extra.headline }}</h1>
+      <div class="acts">
+        <p class="lead">{{ section.extra.lead }}</p>
+        <span class="soon" style="font-size:14px;color:var(--muted)">{{ section.extra.soon }}</span>
       </div>
     </div>
-  </section>
-
-  <section class="blk">
-    <h2>Watch one run</h2>
-    <p class="sub">A template is a few steps. Pick one, then choose what starts it and what it drives.</p>
-    <div class="node run" id="run">
-      <div class="pick" role="tablist" aria-label="Templates">
-        {% for r in section.extra.runs %}
-        <button class="{% if loop.first %}on{% endif %}" role="tab" aria-selected="{% if loop.first %}true{% else %}false{% endif %}">{{ tdata.by_slug[r.template].name }}</button>
-        {% endfor %}
-      </div>
-      {% for r in section.extra.runs %}
-      <div class="runrow"{% if not loop.first %} hidden{% endif %}>
-        {% for s in r.steps %}
-        <div class="stp" data-toy="{{ s.toy | default(value=0) }}" data-shock="{{ s.shock | default(value=0) }}" data-stream="{{ s.stream | default(value=0) }}"><b>{{ s.label }}</b><span>{{ s.text }}</span></div>
-        {% endfor %}
-      </div>
-      {% endfor %}
-      <div class="meters" aria-hidden="true">
-        <div class="meter">Toy <div class="bar"><i data-m="toy"></i></div></div>
-        <div class="meter">Shocker <div class="bar shock"><i data-m="shock"></i></div></div>
-        <div class="meter">Stream <div class="bar stream"><i data-m="stream"></i></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="blk" id="features">
-    <h2>What Pro adds</h2>
-    <p class="sub">{{ features.description }}</p>
-    <div class="feats">
-      {% for page in features.pages %}
-      <a class="node feat" href="{{ page.permalink }}">
-        <div class="head"><i></i>{{ page.title }}<span class="go">Read more →</span></div>
-        <div class="body">
-          <h3>{{ page.extra.short | default(value=page.title) }}</h3>
-          <p>{{ page.extra.line | default(value=page.description) }}</p>
-          {% if page.extra.tags %}<div class="tags">{% for t in page.extra.tags %}<span>{{ t }}</span>{% endfor %}</div>{% endif %}
-        </div>
-        {% if page.extra.video %}<video class="clip" src="{{ get_url(path=page.extra.video) }}" poster="{{ get_url(path=page.extra.image) }}" aria-label="{{ page.extra.alt | default(value=page.title) }}" muted loop playsinline preload="none"></video>
-        {% else %}<img src="{{ get_url(path=page.extra.image) }}" alt="{{ page.extra.alt | default(value=page.title) }}" loading="lazy">{% endif %}
-      </a>
-      {% endfor %}
-    </div>
-    <div class="also">
-      {% for a in section.extra.also %}<div><b>{{ a.title }}</b><span>{{ a.text }}</span></div>{% endfor %}
-    </div>
-  </section>
-
-  <section class="blk">
-    <h2>Free stays free</h2>
-    <p class="sub">{{ section.extra.free.text }}</p>
-    <table class="tick">
-      <thead><tr><th>Core Feature Comparison</th><th class="c">Hedon</th><th class="c">Hedon Pro</th></tr></thead>
-      <tbody>
-        {% for c in section.extra.compare %}
-        <tr><td>{{ c.what }}</td>
-          <td class="c">{% if c.free %}<span class="y" aria-label="Yes"></span>{% else %}<span class="n" aria-label="No"></span>{% endif %}</td>
-          <td class="c"><span class="y" aria-label="Yes"></span></td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-    <a class="more" href="{{ config.extra.free_app }}">Get the free app →</a>
-  </section>
-
-  <section class="blk end">
-    <div class="node">
-      <div class="head"><i></i>Coming soon</div>
-      <div class="body">
-        <h2>Be there when it's out</h2>
-        <p class="sub">{{ section.extra.get_text }}</p>
-        <a class="button main" href="{{ config.extra.discord }}">Join the Discord</a>
-      </div>
-    </div>
-  </section>
-
-</div>
-<div class="statusbar"><div class="wrap">
-  <span class="l"><i></i>Coming soon</span>
-  <span>{% for f in section.extra.facts %}{% if not loop.first %} · {% endif %}{{ f }}{% endfor %}</span>
-</div></div>
+    <div class="rail" id="rail"></div>
+  </div>
 </div>
 
-<script>
-(() => {
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+<div class="feats" id="feats">
+  <ul class="fnames reveal" id="fnames"></ul>
+  <div class="fshow reveal d1">
+    <div class="fclips" id="fclips"></div>
+    <div class="fdetail" id="fdetail"></div>
+  </div>
+</div>
 
-  // The bay: pick an input, its examples show and the outputs they drive light up
-  const bay = document.getElementById("bay");
-  const ins = [...bay.querySelectorAll(".ins .chip")];
-  const outs = [...bay.querySelectorAll(".outs .chip")];
-  const sets = [...bay.querySelectorAll(".exset")];
-  const graph = bay.querySelector(".graph");
-  const svg = bay.querySelector(".wires");
-  let cur = 0, cycle;
-  const wires = () => {
-    if (getComputedStyle(svg).display === "none") return;
-    const b = bay.getBoundingClientRect(), g = graph.getBoundingClientRect();
-    const gx1 = g.left - b.left, gx2 = g.right - b.left, gy = g.top - b.top + g.height / 2;
-    const mid = (r) => r.top - b.top + r.height / 2;
-    svg.innerHTML =
-      ins.map((c) => { const r = c.getBoundingClientRect(), x = r.right - b.left, y = mid(r);
-        return `<path class="wire${c.classList.contains("on") ? " on" : ""}" d="M${x} ${y} C${x + 40} ${y} ${gx1 - 40} ${gy} ${gx1} ${gy}"/>`; }).join("") +
-      outs.map((c) => { const r = c.getBoundingClientRect(), x = r.left - b.left, y = mid(r);
-        return `<path class="wire out${c.classList.contains("on") ? " on" : ""}" d="M${gx2} ${gy} C${gx2 + 40} ${gy} ${x - 40} ${y} ${x} ${y}"/>`; }).join("");
-  };
-  const show = (i) => {
-    cur = i;
-    ins.forEach((c, j) => { c.classList.toggle("on", j === i); c.setAttribute("aria-selected", j === i); });
-    sets.forEach((s, j) => (s.hidden = j !== i));
-    const used = sets[i].dataset.drives.split(" ");
-    outs.forEach((c) => c.classList.toggle("on", used.includes(c.dataset.id)));
-    const col = ins[0].parentElement;
-    if (col.scrollWidth > col.clientWidth) col.scrollTo({ left: ins[i].offsetLeft - 20, behavior: still ? "auto" : "smooth" });
-    wires();
-  };
-  ins.forEach((c, i) => c.addEventListener("click", () => { clearInterval(cycle); show(i); }));
-  addEventListener("resize", wires);
-  show(0);
-  // Goes round the inputs by itself until someone picks one
-  if (!still) cycle = setInterval(() => show((cur + 1) % ins.length), 5000);
+<div class="build reveal" id="build">
+  <svg class="wires" id="wires"></svg>
+  <div class="big">Or build your own.</div>
+  <div class="node" id="nVoice" style="left:36%; top:30%"><div class="nh"><i style="background:#6fa8ff"></i>Your voice</div><div class="nb">Hears when you talk<div class="meter"><i id="mVoice"></i></div></div><span class="port o"></span></div>
+  <div class="node" id="nBar" style="left:54%; top:56%"><div class="nh"><i style="background:#ffc37a"></i>Begging bar</div><div class="nb">Fills while you beg, drains when you stop<div class="meter"><i id="mBeg"></i></div></div><span class="port i"></span><span class="port o"></span></div>
+  <div class="node" id="nToy" style="left:76%; top:22%"><div class="nh"><i style="background:#f86878"></i>Nora</div><div class="nb">Teases, then rewards<div class="meter"><i id="mNora"></i></div></div><span class="port i"></span></div>
+  <div class="node" id="nStream" style="left:78%; top:68%"><div class="nh"><i style="background:#8fdcb4"></i>Stream overlay</div><div class="nb">The bar, then "Good job!"</div><span class="port i"></span></div>
+  <div class="toast" id="toast">Good job!</div>
+  <div class="card">
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+    <h3 id="tTitle"></h3>
+    <p id="tText"></p>
+    <div class="row"><button class="key" id="tDo"></button><button class="key" id="begBtn" style="display:none;touch-action:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Hold to beg</button><button class="link" id="tBack" style="border:0;background:none;cursor:pointer">Back</button></div>
+  </div>
+</div>
 
-  // Watch one run: the steps light in turn and the meters follow
-  const run = document.getElementById("run");
-  const picks = [...run.querySelectorAll(".pick button")];
-  const rows = [...run.querySelectorAll(".runrow")];
-  const meters = [...run.querySelectorAll("[data-m]")];
-  let r = 0, step = 0;
-  const tick = () => {
-    const steps = [...rows[r].children];
-    steps.forEach((s, i) => s.classList.toggle("on", i <= step));
-    meters.forEach((m) => (m.style.width = steps[step].dataset[m.dataset.m] + "%"));
-  };
-  picks.forEach((b, i) => b.addEventListener("click", () => {
-    r = i; step = 0;
-    picks.forEach((p, j) => { p.classList.toggle("on", j === i); p.setAttribute("aria-selected", j === i); });
-    rows.forEach((row, j) => (row.hidden = j !== i));
-    tick();
-  }));
-  // Clicking a step jumps to it (and stops the clock, so it stays there)
-  let clock;
-  rows.forEach((row) => [...row.children].forEach((st, i) => st.addEventListener("click", () => { clearInterval(clock); step = i; tick(); })));
-  tick();
-  if (!still) clock = setInterval(() => { step = (step + 1) % rows[r].children.length; tick(); }, 1400);
-})();
-</script>
+<div class="close">
+  <video src="{{ get_url(path='videos/calm.mp4') }}" poster="{{ get_url(path='images/clips/calm.jpg') }}" muted loop playsinline data-auto></video>
+  <div class="words">
+    <h2 class="reveal">{{ section.extra.close_title }}</h2>
+    <p class="lead reveal d1">{{ section.extra.close_text }}</p>
+    <div class="acts reveal d2"><a class="key lg" href="{{ config.extra.discord }}">{% include "partials/discord.html" %}Join the Discord</a><a class="link" href="{{ get_url(path='@/pricing.md') }}">Get Hedon<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</div>
+
 {% endblock content %}
+{% block scripts %}
+{% set tdata = load_data(path="data/templates.json") %}
+{% set tcount = tdata.templates | length %}
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* Each template is keyframes over its clip (t from 0 at its start to 1 at
+   its end), so the panel follows the footage. Numbers ease between
+   keyframes; anything else holds until the next. */
+const T = [
+  { name: "Kneel in time", clip: "kneel", mood: "Dominance", used: ["In", "Shock"], in: ["How upright", "you"], uses: "Partner's touch · how upright you are · shocker",
+    steps: ["Partner's touch", "Three beeps", "Kneeling?", "Or else"],
+    // Timed to the clip (11 s): booped at 2 s, beeps at 2, 3.5 and 5 s, still up at 6.5 s, down by 7.5 s
+    caps: [[0, "Your partner boops your nose."], [.18, "Three beeps. Kneel."], [.47, "Still standing?"], [.59, "The collar decides."], [.66, "Down. Good."]],
+    keys: [[0, { In: 100, step: 0 }], [.18, { beep: 1, step: 1 }], [.22, { beep: 0 }], [.32, { beep: 1 }], [.36, { beep: 0 }], [.45, { beep: 1 }], [.49, { beep: 0, step: 2 }], [.59, { In: 100, vib: 1, step: 3 }], [.64, { vib: 0, In: 100 }], [.69, { In: 15 }], [.94, { In: 15 }], [1, { In: 55 }]] },
+  { name: "Beg for it", clip: "beg", mood: "Submission", used: ["In", "Toy", "Stream"], in: ["Your voice", "begging"], bar: "Begging", uses: "Your voice · toy · stream overlay",
+    steps: ["Begging", "The bar fills", "A little tease", "Good job!"],
+    // Timed to the clip (7.4 s): begging from the start, hands together at 2 s, leaning in at 4 s, rewarded at 5.3 s
+    caps: [[0, "Beg for it."], [.27, "Every word fills the bar for chat."], [.54, "Louder."], [.72, "Good job!"]],
+    keys: [[0, { In: 0, Toy: 0, Bar: 0, step: 0 }], [.04, { In: 70 }], [.1, { In: 35 }], [.16, { In: 80, Bar: 12 }], [.22, { In: 40, Toy: 15, step: 1 }], [.3, { In: 85, Bar: 35, Toy: 20, step: 2 }], [.38, { In: 45, Toy: 25 }], [.46, { In: 95, Bar: 60, Toy: 35 }], [.54, { In: 60 }], [.6, { In: 100, Bar: 85, Toy: 45 }], [.7, { In: 90, Bar: 100, Toy: 50 }], [.72, { In: 0, Toy: 100, pop: "Good job!", step: 3 }], [.98, { Toy: 100 }]] },
+  { name: "Silenced", clip: "silenced", mood: "Voice", used: ["In", "Shock"], in: ["Your voice", "gag on"], uses: "Avatar toggle · your voice · shocker",
+    steps: ["Gag on", "Beep: 2 s to finish", "Still talking", "It acts"],
+    // Timed to the clip (10.6 s): gag on at 0.5 s, talking at 4 s, it acts at 5.3 s, hands over the mouth from 7 s
+    caps: [[0, "The gag goes on."], [.14, "One beep: two seconds to finish."], [.36, "Still talking?"], [.5, "It buzzes."], [.66, "Quiet now."]],
+    keys: [[0, { In: 0, step: 0 }], [.14, { beep: 1, step: 1 }], [.19, { beep: 0 }], [.36, { In: 70, step: 2 }], [.41, { In: 30 }], [.46, { In: 90 }], [.5, { vib: 1, step: 3 }], [.6, { vib: 0 }], [.62, { In: 40 }], [.66, { In: 0 }]] },
+  { name: "Denied", clip: "denied", mood: "Edging", used: ["Toy", "Stream"], bar: "Edge", uses: "SPS / TPS · toy · stream overlay",
+    steps: ["Deep, with SPS", "The Edge bar fills", "Denied!", "Back after 4 s"],
+    // Timed to the clip (9.2 s): building from 2 s, cut off at 5 s, again at 6.5 s
+    caps: [[0, "Your partner keeps going."], [.22, "The Edge bar fills for chat."], [.54, "Eight seconds: denied."], [.71, "Left alone for four, it comes back."]],
+    keys: [[0, { Toy: 70, Bar: 0, step: 0 }], [.22, { Toy: 90, step: 1 }], [.52, { Bar: 100, Toy: 95 }], [.54, { Toy: 0, pop: "Denied!", step: 2 }], [.71, { Bar: 0, Toy: 0, step: 3 }], [.82, { Toy: 60 }]] },
+  { name: "On a leash", clip: "leash", mood: "Cute", used: ["In", "Toy"], in: ["Leash", "held"], uses: "PhysBone · toy",
+    steps: ["Leash held", "A low hum", "Harder pulls, more"],
+    // Timed to the clip (8 s): taken at 1.5 s, a hard pull at 3 s, led away at 6 s
+    caps: [[0, "Someone takes your leash."], [.22, "A low hum."], [.37, "Pull harder, and it answers."], [.76, "Come along."]],
+    keys: [[0, { In: 0, Toy: 0, step: 0 }], [.19, { In: 20, Toy: 15, step: 1 }], [.33, { In: 25, Toy: 18 }], [.37, { In: 80, Toy: 75, step: 2 }], [.45, { In: 30, Toy: 30 }], [.7, { In: 25, Toy: 20 }], [.76, { In: 100, Toy: 95 }], [.88, { In: 60, Toy: 55 }]] },
+  { name: "Loading tease", clip: "loading", mood: "Fun", used: ["Toy"], uses: "VRChat world events · toy",
+    steps: ["A world loads", "Slow waves", "Loaded: it stops"],
+    // Timed to the clip (12.6 s): the load starts at 1.2 s and ends at 8.8 s; a wave every 4 s
+    caps: [[0, "You hop to a new world."], [.12, "The loading screen is a treat."], [.7, "Loaded. Hop again?"]],
+    keys: [[0, { Toy: 0, step: 0 }], [.1, { Toy: 0, step: 1 }], [.22, { Toy: 75 }], [.38, { Toy: 20 }], [.54, { Toy: 75 }], [.68, { Toy: 30 }], [.7, { Toy: 0, step: 2 }]] },
+];
+const INTRO = 0.9;          // the opening: clip full window, drawing into the stage
+const HOLD = 0.5;           // a short pinned beat after it, then the page moves on
+const DUR = 9000;           // how long one shows if its clip won't play
+const CLIPS = "{{ get_url(path='videos') }}/", POSTERS = "{{ get_url(path='images/clips') }}/";
+const V = $("tclip");
+$("story").style.height = `calc(${INTRO + HOLD} * 100svh + 100svh)`;
+
+let cur = 0, started = false, settled = false, held = false, shown = -1, lastCap = "", hoverT, stuck;
+function go(i) {
+  if (i === cur && started) return;
+  cur = i; start();
+  $("frame").classList.remove("swipe"); void $("frame").offsetWidth; $("frame").classList.add("swipe");
+  setTimeout(() => { show(i); shown = i; lastCap = ""; }, 300);
+}
+T.forEach((t, i) => {
+  const b = document.createElement("button"); b.textContent = t.name;
+  // Point at one to swipe to it, or click
+  b.onmouseenter = () => { clearTimeout(hoverT); hoverT = setTimeout(() => go(i), 120); };
+  b.onmouseleave = () => clearTimeout(hoverT);
+  b.onclick = () => go(i);
+  $("rail").append(b);
+});
+$("rail").insertAdjacentHTML("beforeend", '<a href="{{ get_url(path='@/templates.md') }}">All {{ tcount }}</a>');
+// Once the stage has settled, pointing at the clips holds them, so you can
+// read the panel (the full-window opening keeps playing)
+$("frame").onmouseenter = () => { if (!settled) return; held = true; V.pause(); };
+$("frame").onmouseleave = () => { if (!held) return; held = false; V.play().catch(() => {}); };
+
+// The opening loops the first clip; once the stage settles, each clip plays
+// once from the start and the next one follows
+function start() {
+  started = true; V.loop = false;
+  if (shown === cur) { V.currentTime = 0; if (!held) V.play().catch(() => {}); }
+}
+function load(i) {
+  const c = T[i].clip;
+  V.src = CLIPS + c + ".mp4"; V.poster = $("tfill").src = POSTERS + c + ".jpg";
+  V.loop = !started; clearTimeout(stuck);
+  if (!held) V.play().catch(() => {});
+}
+V.onended = () => { if (started && !held) go((cur + 1) % T.length); };
+V.onerror = () => { clearTimeout(stuck); stuck = setTimeout(() => go((cur + 1) % T.length), DUR); };
+
+function at(keys, t) {
+  // The state at t: numbers eased between keyframes, the rest held
+  const s = {};
+  for (let i = 0; i < keys.length; i++) {
+    const [kt, kv] = keys[i];
+    if (kt > t) break;
+    for (const [k, v] of Object.entries(kv)) s[k] = v;
+    const next = keys[i + 1];
+    if (next) for (const [k, v] of Object.entries(next[1])) if (typeof v === "number" && typeof s[k] === "number" && k !== "step" && k !== "beep" && k !== "vib") {
+      const f = Math.min(1, (t - kt) / (next[0] - kt)); s[k] = s[k] + (v - s[k]) * f;
+    }
+  }
+  return s;
+}
+const tile = { Toy: "oToy", In: "oIn", Bar: "oStream" };
+const meter = (k, v) => { $(tile[k]).style.setProperty("--v", (v || 0) + "%"); $("m" + k).style.width = (v || 0) + "%"; $("v" + k).textContent = Math.round(v || 0) + "%"; };
+
+function show(i) {
+  const t = T[i];
+  load(i);
+  $("tName").textContent = t.name; $("tMood").textContent = t.mood; $("hUses").textContent = t.uses;
+  for (const k of ["Toy", "Shock", "In", "Stream"]) $("o" + k).classList.toggle("idle", !t.used.includes(k));
+  $("inName").textContent = t.in ? t.in[0] : "Input"; $("inSub").textContent = t.in ? t.in[1] : "";
+  $("barName").textContent = t.bar || "Bar";
+  $("steps").innerHTML = t.steps.map((s) => `<div class="step">${s}</div>`).join("");
+}
+function frame() {
+  // Scroll only drives the opening; the templates play by themselves
+  const y = scrollY - $("story").offsetTop, H = innerHeight;
+  const e = Math.max(0, Math.min(1, y / (INTRO * H * .8)));
+  $("stage").style.setProperty("--e", 1 - Math.pow(1 - e, 3));
+  settled = e > .9;
+  if (!started && settled) start();
+  // Scrolled back up to the opening: it plays, even under the pointer
+  if (!settled && held) { held = false; V.play().catch(() => {}); }
+}
+function play(now) {
+  requestAnimationFrame(play);
+  if (shown === -1) { show(0); shown = 0; }
+  if (shown !== cur) return;
+  const t = started && V.duration ? Math.min(1, V.currentTime / V.duration) : 0;
+  const tp = T[cur], s = at(tp.keys, t);
+  meter("Toy", s.Toy); meter("In", s.In); meter("Bar", s.Bar);
+  $("cBeep").classList.toggle("beep", !!s.beep); $("cVib").classList.toggle("vib", !!s.vib);
+  $("pop").textContent = s.pop || ""; $("pop").classList.toggle("show", !!s.pop);
+  document.querySelectorAll(".step").forEach((el, j) => { el.classList.toggle("on", j <= (s.step ?? -1)); el.style.setProperty("--f", j <= (s.step ?? -1) ? "100%" : "0%"); });
+  const cap = [...tp.caps].reverse().find(([ct]) => ct <= t)?.[1] ?? tp.caps[0][1];
+  if (cap !== lastCap) { const c = $("cap"); c.textContent = cap; c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); lastCap = cap; }
+  document.querySelectorAll(".rail button").forEach((b, j) => { b.classList.toggle("on", j === cur); b.style.setProperty("--f", j === cur ? t * 100 + "%" : "0%"); });
+}
+addEventListener("scroll", () => requestAnimationFrame(frame), { passive: true });
+addEventListener("resize", frame);
+frame(); requestAnimationFrame(play);
+
+/* What else it does (true to the feature pages) */
+const F = [{% for f in section.extra.feats %}
+  { n: {{ f.name | json_encode | safe }}, clip: {{ f.clip | default(value="") | json_encode | safe }}, tag: {{ f.tag | json_encode | safe }}, line: {{ f.line | json_encode | safe }}, facts: {{ f.facts | json_encode | safe }}, link: {% if f.page %}{{ get_url(path=f.page) | json_encode | safe }}{% else %}""{% endif %} },{% endfor %}
+];
+const VIDEOS = "{{ get_url(path='videos') }}/";
+
+F.forEach((f, i) => {
+  const b = document.createElement("button"); b.innerHTML = `${f.n}<i></i>`;
+  b.onmouseenter = () => { clearTimeout(fHover); fHover = setTimeout(() => feat(i), 120); };
+  b.onmouseleave = () => clearTimeout(fHover);
+  b.onclick = () => feat(i);
+  const li = document.createElement("li"); li.append(b); $("fnames").append(li);
+  const c = document.createElement("div"); c.className = "fclip";
+  c.innerHTML = `<span class="tag">${f.tag}</span>` + (f.clip ? `<video src="${VIDEOS}${f.clip}" poster="${POSTERS}${f.clip.replace(/\.mp4$/, ".jpg")}" muted loop playsinline preload="metadata"></video>` : `<div class="ingame"></div>`);
+  $("fclips").append(c);
+});
+let fCur = -1, fT0 = 0, fHover, fHeld = false, fSeen = false;
+function feat(i) {
+  if (i === fCur) return; fCur = i; fT0 = performance.now();
+  document.querySelectorAll("#fnames button").forEach((b, j) => b.classList.toggle("on", j === i));
+  document.querySelectorAll(".fclip").forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.querySelector("video"); if (v) j === i ? v.play().catch(() => {}) : v.pause(); });
+  const f = F[i], d = $("fdetail");
+  d.innerHTML = `<p>${f.line}${f.link ? `<a class="link more" href="${f.link}">More about it</a>` : ""}</p>` + f.facts.map((x) => `<p>${x}</p>`).join("");
+  d.classList.remove("in"); void d.offsetWidth; d.classList.add("in");
+}
+$("feats").onmouseenter = () => { fHeld = performance.now(); };
+$("feats").onmouseleave = () => { if (fHeld) fT0 += performance.now() - fHeld; fHeld = false; };
+// Moves on by itself every 6 s while it's on screen, unless you're pointing at it
+new IntersectionObserver(([e]) => { fSeen = e.isIntersecting; }, { threshold: .4 }).observe($("feats"));
+function fTick(now) {
+  requestAnimationFrame(fTick);
+  if (fCur < 0) return;
+  if (!fSeen || fHeld) { fT0 += now - (fTick.last || now); }
+  fTick.last = now;
+  const t = Math.min(1, (now - fT0) / 6000);
+  document.querySelectorAll("#fnames button").forEach((b, j) => b.style.setProperty("--f", j === fCur ? t * 100 + "%" : "0%"));
+  if (t >= 1) feat((fCur + 1) % F.length);
+}
+feat(0); requestAnimationFrame(fTick);
+
+/* The lesson: build Beg for it on the canvas (the real template, simplified) */
+const STEPS = [
+  { t: "Something happens", p: "Start with what starts it: your voice. Hedon hears when you talk.", b: "Add Your voice", show: [] },
+  { t: "Keep score", p: "Hold to beg and watch your voice. Then add a bar that fills while you keep begging and drains when you go quiet.", b: "Add the Begging bar", show: ["nVoice"], tryIt: true },
+  { t: "Tease", p: "Beg to fill the bar. Then wire it to Nora, so the fuller it gets, the more she teases.", b: "Wire it to Nora", show: ["nVoice", "nBar"], wires: ["w1"], tryIt: true },
+  { t: "Give a reward", p: "Fill it well enough and it's six seconds at full, with chat watching the bar on stream.", b: "Add the reward", show: ["nVoice", "nBar", "nToy"], wires: ["w1", "w2"], tryIt: true },
+  { t: "That's Beg for it.", p: "The real template, knobs and all. Beg until you've earned it. Hedon Pro has {{ tcount }} like it.", b: "Start again", show: ["nVoice", "nBar", "nToy", "nStream"], wires: ["w1", "w2", "w3"], tryIt: true },
+];
+let ts = 0, begging = false, fill = 0, reward = 0, earned = false, last = performance.now();
+function wires() {
+  const c = $("build").getBoundingClientRect();
+  const port = (id, side) => { const r = $(id).getBoundingClientRect(); return [side === "o" ? r.right - c.left : r.left - c.left, r.top - c.top + r.height / 2]; };
+  const curve = ([x1, y1], [x2, y2]) => { const dx = Math.max(60, Math.abs(x2 - x1) / 2); return `M${x1} ${y1}C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`; };
+  const W = { w1: ["nVoice", "nBar"], w2: ["nBar", "nToy"], w3: ["nBar", "nStream"] };
+  $("wires").innerHTML = Object.entries(W).map(([id, [a, b]]) => `<path id="${id}" d="${curve(port(a, "o"), port(b, "i"))}"/>`).join("");
+}
+function lesson(i) {
+  ts = i; const s = STEPS[i];
+  document.querySelectorAll("#dots i").forEach((d, j) => d.classList.toggle("on", j <= i));
+  $("tTitle").textContent = `${i + 1}. ${s.t}`; $("tText").textContent = s.p; $("tDo").textContent = s.b;
+  $("tBack").style.visibility = i ? "visible" : "hidden";
+  ["nVoice", "nBar", "nToy", "nStream"].forEach((n) => $(n).classList.toggle("in", s.show.includes(n)));
+  $("begBtn").style.display = s.tryIt ? "inline-flex" : "none";
+  const draw = () => { wires(); document.querySelectorAll("#wires path").forEach((p) => p.classList.toggle("in", (s.wires || []).includes(p.id))); };
+  draw(); setTimeout(draw, 380);
+}
+$("tDo").onclick = () => { if (ts === STEPS.length - 1) { fill = 0; reward = 0; earned = false; lesson(0); } else lesson(ts + 1); };
+$("tBack").onclick = () => lesson(Math.max(0, ts - 1));
+// Hold the key to beg; let go and the bar drains
+const beg = (on) => (e) => { e.preventDefault(); begging = on; };
+$("begBtn").addEventListener("pointerdown", beg(true));
+["pointerup", "pointerleave", "pointercancel"].forEach((ev) => $("begBtn").addEventListener(ev, beg(false)));
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  const voice = begging ? 55 + Math.sin(now / 90) * 25 + Math.sin(now / 37) * 15 : 0;
+  $("mVoice").style.width = voice + "%";
+  // The real template fills over 8 s; the lesson is quicker so it doesn't drag
+  if (ts >= 2) fill = Math.max(0, Math.min(1, fill + (begging ? dt / 4 : -dt / 5)));
+  $("mBeg").style.width = fill * 100 + "%";
+  if (ts >= 4 && fill >= .7 && !earned) { earned = true; reward = 6; $("toast").classList.add("show"); }
+  if (fill < .55) earned = false;
+  reward = Math.max(0, reward - dt);
+  if (!reward) $("toast").classList.remove("show");
+  $("mNora").style.width = (ts >= 3 ? (reward ? 100 : fill * 40) : 0) + "%";
+}
+requestAnimationFrame(tick);
+lesson(0);
+addEventListener("resize", () => lesson(ts));
+</script>
+{% endblock scripts %}

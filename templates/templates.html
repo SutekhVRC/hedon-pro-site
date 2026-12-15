@@ -1,46 +1,120 @@
 {% extends "base.html" %}
+{#
+  Every template down the left; the one you point at plays on the right,
+  which stays put while the list scrolls by: what it does, what it listens
+  to and drives, and its knobs at their defaults. All of it comes from
+  data/templates.json, made from the app's own templates. A link with
+  #slug opens on that template.
+#}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
 {% block description %}{{ page.description }}{% endblock description %}
+{% block body_class %}pg-templates{% endblock body_class %}
 {% block content %}
 {% set data = load_data(path="data/templates.json") %}
-<div class="wrap page">
-  <a class="crumb" href="{{ get_url(path='@/features/graphs.md') }}">← Graphs and templates</a>
-  <h1>{{ data.templates | length }} templates</h1>
-  <p class="lead">{{ page.description }} Each one is a graph you can open, tune with a few knobs, or take apart to build your own.</p>
-
-  <div class="filters" role="group" aria-label="Show templates for">
-    <button type="button" class="on" data-group="all" aria-pressed="true">All <span>{{ data.templates | length }}</span></button>
+<div class="tpl">
+  <div class="list" id="list">
+    <h1>{{ data.templates | length }} templates.</h1>
+    <p class="lead">Add one, choose what starts it and what it drives, and it runs. Change anything in it, or build your own.</p>
+    <label class="find"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="find" type="search" placeholder="Search names, tags, what it uses" autocomplete="off" aria-label="Search templates"></label>
     {% for g in page.extra.groups %}
-    <button type="button" data-group="{{ g.id }}" aria-pressed="false">{{ g.name }} <span>{{ data.by_group[g.id] | length }}</span></button>
+    <div class="grp" title="{{ g.text }}"><h3>{{ g.name }}</h3><ul>
+      {% for t in data.by_group[g.id] %}<li data-find="{{ t.name }} {{ t.about }} {{ g.name }} {{ t.tags | join(sep=' ') }} {{ t.listens | join(sep=' ') }} {{ t.drives | join(sep=' ') }}"><button id="{{ t.slug }}" data-slug="{{ t.slug }}" title="{{ t.about }}">{{ t.name }}</button></li>{% endfor %}
+    </ul></div>
     {% endfor %}
+    <p class="none" id="none" hidden>No template matches that. <button type="button" id="clear">Show all</button></p>
+    <a class="link own" href="{{ get_url(path='/') }}#build">Or build your own<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
-
-  {% for g in page.extra.groups %}
-  <section class="tgroup" data-group="{{ g.id }}">
-    <div class="label">{{ g.name }}</div>
-    <p class="sub">{{ g.text }}</p>
-    <div class="cards">
-      {% for t in data.by_group[g.id] %}
-      <article class="card" id="{{ t.slug }}">
-        <h3>{{ t.name }}</h3>
-        <p>{{ t.about }}</p>
-      </article>
-      {% endfor %}
+  <div class="view" id="view" aria-live="polite">
+    <div class="ingame">
+      {% include "partials/avatar.html" %}
+      {# One photo per group, shown for all its templates: it changes only
+         when you move to another group #}
+      {% for g in page.extra.groups %}{% if g.photo %}<img class="shot" data-group="{{ g.id }}" src="{{ get_url(path=g.photo) }}" alt="" loading="lazy">{% endif %}{% endfor %}
+      <div class="label" id="vGroup"></div>
+      <div class="title"><b id="vName"></b><span id="vCap"></span><div class="tags" id="vT"></div></div>
     </div>
-  </section>
-  {% endfor %}
-
-  <p class="note">Hedon Pro is coming soon: <a href="{{ config.extra.discord }}">join the Discord</a> to hear when it's out. Want to build your own instead? See <a href="{{ get_url(path='@/features/graphs.md') }}">Graphs and templates</a>.</p>
+    <div class="facts">
+      <div><div class="k">Listens to</div><ul id="vL"></ul></div>
+      <div><div class="k">Drives</div><ul id="vD"></ul></div>
+      <div class="tune"><div class="k">You can tune</div><div class="knobs" id="vK"></div></div>
+    </div>
+  </div>
 </div>
-<script>
-  // Show one group at a time; without this script every group shows
-  (() => {
-    const buttons = document.querySelectorAll(".filters button");
-    const groups = document.querySelectorAll(".tgroup");
-    buttons.forEach((b) => b.addEventListener("click", () => {
-      buttons.forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
-      groups.forEach((g) => { g.hidden = b.dataset.group !== "all" && g.dataset.group !== b.dataset.group; });
-    }));
-  })();
-</script>
 {% endblock content %}
+{% block scripts %}
+{% set data = load_data(path="data/templates.json") %}
+<script>
+(() => {
+  const T = {{ data.templates | json_encode | safe }};
+  const NAMES = { {% for g in page.extra.groups %}{{ g.id | json_encode | safe }}: {{ g.name | json_encode | safe }},{% endfor %} };
+  const $ = (id) => document.getElementById(id);
+  const bySlug = Object.fromEntries(T.map((t) => [t.slug, t]));
+  const buttons = [...document.querySelectorAll(".grp button")];
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  let cur = "", capT, hoverT;
+
+  function caps(t) {
+    // What it does, a sentence at a time, over the clip
+    const parts = t.about.split(/(?<=[.!?])\s+(?=[A-Z'"])/); let j = 0;
+    const step = () => { const c = $("vCap"); c.textContent = parts[j % parts.length].trim(); c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); j++; };
+    clearInterval(capT); step(); if (parts.length > 1) capT = setInterval(step, 3200);
+  }
+  function fill(t) {
+    $("vGroup").textContent = NAMES[t.group] || t.group; $("vName").textContent = t.name;
+    // The group's photo (cross-fades only when the group changes)
+    let shown = false;
+    document.querySelectorAll(".view .shot").forEach((img) => { const on = img.dataset.group === t.group; img.classList.toggle("on", on); shown ||= on; });
+    $("view").classList.toggle("has-shot", shown);
+    $("vL").innerHTML = t.listens.map((x) => `<li>${esc(x)}</li>`).join("");
+    $("vD").innerHTML = t.drives.map((x) => `<li>${esc(x)}</li>`).join("");
+    const ks = t.knobs.slice(0, 6);
+    $("vK").innerHTML = ks.map((k) => `<div class="knob" title="${esc(k.about)}"><div class="top"><span>${esc(k.name)}</span><b>${esc(k.value)}</b></div><div class="bar"><i style="width:0"></i></div></div>`).join("");
+    requestAnimationFrame(() => document.querySelectorAll("#vK .bar i").forEach((el, j) => el.style.width = ks[j].along * 100 + "%"));
+    $("vT").innerHTML = (t.tags || []).map((x) => `<button type="button" data-tag="${esc(x)}">#${esc(x)}</button>`).join("");
+    caps(t);
+  }
+  // Search: names, what it does, its category, tags, and what it listens to
+  // and drives; a tag in the view searches for it
+  const find = $("find");
+  function filter() {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let any = false;
+    document.querySelectorAll(".grp").forEach((g) => {
+      let shown = 0;
+      g.querySelectorAll("li").forEach((li) => {
+        const hay = li.dataset.find.toLowerCase();
+        const ok = words.every((w) => hay.includes(w));
+        li.hidden = !ok; if (ok) shown++;
+      });
+      g.hidden = shown === 0; if (shown) any = true;
+    });
+    $("none").hidden = any;
+  }
+  find.oninput = filter;
+  find.onkeydown = (e) => { if (e.key === "Escape" && find.value) { find.value = ""; filter(); } };
+  $("clear").onclick = () => { find.value = ""; filter(); find.focus(); };
+  $("vT").onclick = (e) => {
+    const b = e.target.closest("button[data-tag]"); if (!b) return;
+    find.value = b.dataset.tag; filter();
+    find.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  function pick(slug) {
+    if (slug === cur || !bySlug[slug]) return;
+    const first = !cur; cur = slug;
+    buttons.forEach((b) => b.classList.toggle("on", b.dataset.slug === slug));
+    if (first) return fill(bySlug[slug]);
+    // Only the words move; the photo stays while the group does
+    document.querySelectorAll(".view .label, .view .title, .view .facts").forEach((el) => { el.classList.remove("swap"); void el.offsetWidth; el.classList.add("swap"); });
+    setTimeout(() => fill(bySlug[slug]), 240);
+  }
+  buttons.forEach((b) => {
+    b.onmouseenter = () => { clearTimeout(hoverT); hoverT = setTimeout(() => pick(b.dataset.slug), 120); };
+    b.onmouseleave = () => clearTimeout(hoverT);
+    b.onclick = () => { pick(b.dataset.slug); history.replaceState(null, "", "#" + b.dataset.slug); if (innerWidth <= 900) $("view").scrollIntoView({ behavior: "smooth" }); };
+  });
+  const want = decodeURIComponent(location.hash.slice(1));
+  pick(bySlug[want] ? want : "beg-for-it");
+  if (bySlug[want] && innerWidth > 900) document.getElementById(want).scrollIntoView({ block: "center" });
+})();
+</script>
+{% endblock scripts %}
