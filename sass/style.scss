@@ -279,12 +279,12 @@ body.pg-home {
 .ingame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(0 0 0 / .55)); }
 
 /* Which template, along the bottom; click to jump */
-.rail { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(26px * var(--k)); display: flex; gap: calc(8px * var(--k)); align-items: center; opacity: calc(var(--e) * 2 - 1); }
+.rail { position: absolute; left: var(--pad); right: var(--pad); bottom: calc(26px * var(--k)); display: flex; gap: calc(8px * var(--k)); align-items: flex-start; opacity: calc(var(--e) * 2 - 1); }
 .rail button { flex: 1; border: 0; background: none; cursor: pointer; text-align: left; padding: 12px 0 0; color: var(--faint); font-size: calc(15px * var(--k)); font-weight: 600; position: relative; transition: color .2s; }
 .rail button::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; border-radius: 3px; background: var(--line); }
 .rail button::after { content: ""; position: absolute; top: 0; left: 0; height: 3px; width: var(--f, 0%); border-radius: 3px; background: var(--pink); }
 .rail button.on, .rail button:hover { color: var(--text); }
-.rail a { flex: none; font-size: calc(15px * var(--k)); font-weight: 700; color: var(--pink); padding: 12px 0 0 12px; }
+.rail a { flex: none; white-space: nowrap; font-size: calc(15px * var(--k)); font-weight: 700; color: var(--pink); padding: 12px 0 0 12px; }
 
 /* Building your own: a full-window canvas with the lesson floating on it */
 .build { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background-color: var(--bg2);

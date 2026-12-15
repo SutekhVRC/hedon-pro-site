@@ -130,7 +130,7 @@ const CLIPS = "{{ get_url(path='videos') }}/", POSTERS = "{{ get_url(path='image
 const V = $("tclip");
 $("story").style.height = `calc(${INTRO + HOLD} * 100svh + 100svh)`;
 
-let cur = 0, started = false, settled = false, held = false, shown = -1, lastCap = "", hoverT, stuck;
+let cur = 0, started = false, settled = false, shown = -1, lastCap = "", hoverT, stuck;
 function go(i) {
   if (i === cur && started) return;
   cur = i; start();
@@ -146,24 +146,27 @@ T.forEach((t, i) => {
   $("rail").append(b);
 });
 $("rail").insertAdjacentHTML("beforeend", '<a href="{{ get_url(path='@/templates.md') }}">All {{ tcount }}</a>');
-// Once the stage has settled, pointing at the clips holds them, so you can
-// read the panel (the full-window opening keeps playing)
-$("frame").onmouseenter = () => { if (!settled) return; held = true; V.pause(); };
-$("frame").onmouseleave = () => { if (!held) return; held = false; V.play().catch(() => {}); };
+// A mouse moving over it holds it; the page scrolling under a still
+// pointer, a tap, or scrolling on lets go
+function holds(el, on, off) {
+  el.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) on(); });
+  el.addEventListener("pointerleave", off);
+  addEventListener("scroll", off, { passive: true });
+}
 
 // The opening loops the first clip; once the stage settles, each clip plays
 // once from the start and the next one follows
 function start() {
   started = true; V.loop = false;
-  if (shown === cur) { V.currentTime = 0; if (!held) V.play().catch(() => {}); }
+  if (shown === cur) { V.currentTime = 0; V.play().catch(() => {}); }
 }
 function load(i) {
   const c = T[i].clip;
   V.src = CLIPS + c + ".mp4"; V.poster = $("tfill").src = POSTERS + c + ".jpg";
   V.loop = !started; clearTimeout(stuck);
-  if (!held) V.play().catch(() => {});
+  V.play().catch(() => {});
 }
-V.onended = () => { if (started && !held) go((cur + 1) % T.length); };
+V.onended = () => { if (started) go((cur + 1) % T.length); };
 V.onerror = () => { clearTimeout(stuck); stuck = setTimeout(() => go((cur + 1) % T.length), DUR); };
 
 function at(keys, t) {
@@ -199,8 +202,6 @@ function frame() {
   $("stage").style.setProperty("--e", 1 - Math.pow(1 - e, 3));
   settled = e > .9;
   if (!started && settled) start();
-  // Scrolled back up to the opening: it plays, even under the pointer
-  if (!settled && held) { held = false; V.play().catch(() => {}); }
 }
 function play(now) {
   requestAnimationFrame(play);
@@ -245,8 +246,7 @@ function feat(i) {
   d.innerHTML = `<p>${f.line}${f.link ? `<a class="link more" href="${f.link}">More about it</a>` : ""}</p>` + f.facts.map((x) => `<p>${x}</p>`).join("");
   d.classList.remove("in"); void d.offsetWidth; d.classList.add("in");
 }
-$("feats").onmouseenter = () => { fHeld = performance.now(); };
-$("feats").onmouseleave = () => { if (fHeld) fT0 += performance.now() - fHeld; fHeld = false; };
+holds($("feats"), () => { fHeld = true; }, () => { fHeld = false; });
 // Moves on by itself every 6 s while it's on screen, unless you're pointing at it
 new IntersectionObserver(([e]) => { fSeen = e.isIntersecting; }, { threshold: .4 }).observe($("feats"));
 function fTick(now) {
