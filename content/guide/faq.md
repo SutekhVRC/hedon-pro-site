@@ -15,8 +15,8 @@ group = "Help"
   - You either have no WebView2 runtime installed OR your WebView2 runtime install is broken. [Install WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section), or if it shows up as installed in your program list in Control Panel, try clicking Repair on it.
 
 - **App fails to bind or seems to not receive any OSC data.**
-  - Hover the **VRChat** icon in the status bar. Its light is green when VRChat's data arrives, and red when VRChat is running but nothing arrives (a yellow banner says so too).
-  - Open [Diagnostics](@/guide/diagnostics.md) (just above Settings in the sidebar) while Hedon is on. If the OSC log stays empty while you move in VRChat, nothing is reaching Hedon.
+  - Hover the **VRChat** icon in the status bar. It shows a link when VRChat's data arrives, and turns red when VRChat is running but nothing arrives (a banner says so too).
+  - Open [Diagnostics](@/guide/diagnostics.md) (just above Settings in the sidebar) while Hedon is on. If **OSC messages** stays empty while you move in VRChat, nothing is reaching Hedon.
   - Make sure you don't have two instances of Hedon open at the same time!
   - In **Settings > VRChat**, check that **VRChat** shows as found (automatic mode; hover its icon). If it doesn't, make sure VRChat is running with OSC on; turning OSC off and on again in VRChat's Action Menu can help.
   - In **Manual** mode, you may have multiple OSC apps binding to the same ports. Switch **Connect** to **Automatic**, which gives Hedon its own port, or use [VOR](https://github.com/SutekhVRC/VOR/releases/latest) to route VRChat data to both apps.
@@ -25,13 +25,13 @@ group = "Help"
   - Hedon needs to be on before it can search. Turn it on with **Power** (the ring) at the top of the sidebar, or switch on **Auto-on** in **Settings > Toys** to have the button do it for you.
 
 - **I can't find Idle speed, Flip input or the mode levels for a motor.**
-  - Click **More** at the bottom of the motor's **Output** section. To keep it open by default, switch on **Advanced** in **Settings > General**.
+  - Click **More** at the bottom of the motor's **Output** section. To keep it open by default, switch on **Open More** in **Settings > General**.
 
 - **I can't find OSC data, Anatomy or Update rate for a toy.**
-  - Press **Toy settings** (the toy icon) in the toy page's header. To show them by default, switch on **Toy settings open** in **Settings > General**.
+  - Press **Toy settings** (the toy icon) in the toy page's header. To show them by default, switch on **Open toy settings** in **Settings > General**.
 
 - **I can't find a setting.**
-  - Settings have short names now. Type what you're after in **Find a setting** at the top of the Settings page (for example `scan` or `port`), and hover a setting for what it does.
+  - Settings have short names. Type what you're after in **Find a setting** at the top of the Settings page (for example `scan` or `port`), and hover a setting for what it does.
 
 - **The Input heading says "VRChat not found", or the parameter list doesn't open.**
   - Hedon reads your avatar's parameters from VRChat's OSCQuery. Make sure VRChat is running with OSC on (Action Menu > Options > OSC), on the same computer, and that nothing blocks local network discovery (mDNS). Press the refresh button next to the message to try again. You can still type parameter names yourself.
@@ -39,7 +39,7 @@ group = "Help"
 - **A toy starts moving as soon as I turn Hedon on.**
   - Hedon now reads your avatar's current values when it turns on, so toys match your avatar straight away. If a motor has **Idle speed** set, it starts at that level; if a contact is already active, the toy follows it. Set Idle speed to 0 if you want the toy to stay still until something happens.
 
-- **My toys stopped on their own, and the Diagnostics log says `vrchat disconnected`.**
+- **My toys stopped on their own, and the Diagnostics App log says VRChat disconnected.**
   - Hedon stops every toy when VRChat closes or crashes, so nothing keeps running at its last level. It notices by checking VRChat's OSCQuery every few seconds; VRChat counts as gone after about 6 to 9 seconds without an answer. When VRChat is back, toys follow your avatar again. If this happens while VRChat is still running, something kept Hedon from reaching VRChat for a few seconds; please report it with your log file.
 
 - **My toys pause for a moment when I load a world or change avatar.**
@@ -55,7 +55,7 @@ group = "Help"
   - **Settings > Troubleshooting > Reset Hedon settings** puts every app setting back to its default. Your toys' settings are kept.
 
 - **The sidebar is just a column of icons.**
-  - It is collapsed. Click the icon at the top to expand it.
+  - It is collapsed. Click the logo at the top, or **Expand** at the bottom, to open it again.
 
 - **A toy's battery shows a waiting icon ("Reading the battery").**
   - Toys show up as soon as they connect, and Hedon reads the battery a few seconds later. If it stays that way, the toy didn't answer; Hedon tries again regularly while it's connected.
@@ -84,16 +84,6 @@ group = "Help"
   - Windows updates will sometimes re-enable previously disabled devices. So if you disabled your onboard Bluetooth before and are having issues where toys disconnect, you may need to re-disable your onboard Bluetooth.
   - Windows only supports the use of 1 generic Bluetooth interface at a time.
 
-## How to connect
-
-### Bluetooth
-  - The Bluetooth interface you are using must support LE.
-  - I recommend using an adapter that can handle more than one device and has a **strong/long-range** connection.
-  - Make sure Bluetooth is enabled.
-  - If using a Bluetooth adapter, make sure to disable your onboard Bluetooth device in Device Manager if you have one.
-  - Plug in the Bluetooth adapter.
-  - Start Hedon, turn it on, and press **Look for toys**. See [Connecting toys](@/guide/connecting-toys.md).
-
 ## Avatar issues
 
 - **My SPS 3 plug (penetrator) never makes the toy react, but sockets work.**
@@ -103,10 +93,4 @@ group = "Help"
 - **My SPS Input Filter stopped matching after updating.**
   - Tags now match the socket's, plug's or touch zone's **name** (usually its menu label), not anywhere in the parameter. Change the tag to the zone's name. See [Avatar setup](@/guide/avatar-setup.md#sps-input-filter).
 
-## Avatar Configuration
-
-### OSC
-
-  - Each feature/motor of a toy can be assigned to different OSC parameters.
-  - Hedon reads float and boolean parameters for toy input.
-  - If you add a parameter to an avatar, remember to refresh VRChat's OSC config with **Settings > Troubleshooting > Reset VRChat OSC configs**, then reload your avatar.
+Setting up parameters, SPS and TPS is in [Avatar setup](@/guide/avatar-setup.md), and connecting toys in [Connecting toys](@/guide/connecting-toys.md).

@@ -20,7 +20,7 @@ Hedon normally connects to toys with your computer's own Bluetooth. If your comp
 2. Note the server address it shows, for example `192.168.1.20:12345`. On the same computer as Hedon, it's `127.0.0.1:12345`.
 3. In Hedon, open **Settings > Toys** and set **Toy connection** to **Intiface**.
 4. Type the address into **Intiface address** and press **Enter**. You don't need the `ws://` in front.
-5. The light next to **Toy connection** turns green (hover it to see *Connected to Intiface*).
+5. The **Toy connection** icon lights up (hover it to see *Connected to Intiface*).
 6. Connect your toys in Intiface (its device list), or press **Look for toys** in Hedon, which asks Intiface to search. They show up in Hedon's sidebar as usual, with their settings.
 
 Your toys' settings are the same as with Bluetooth, so a toy you set up before picks them up again.
@@ -39,7 +39,7 @@ Set **Toy connection** to **Bluetooth** in **Settings > Toys**. Toys connected t
 
 ## If it won't connect
 
-Hover the light next to **Toy connection** to see why. Common causes:
+Hover the **Toy connection** icon to see why. Common causes:
 
 - **Intiface's server isn't started.** Press **Start Server** in Intiface.
 - **The address is wrong.** Check it against what Intiface shows; the number after the colon (the port) matters too.

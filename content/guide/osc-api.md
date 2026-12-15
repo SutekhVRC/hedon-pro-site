@@ -75,7 +75,7 @@ A menu button or a "safe word" contact works well for this. More in [Panic stop]
 
 Hedon sends the toy's battery level to your avatar, where `0.0` is empty and `1.0` is full. Turn it on per toy with **OSC data** in [Toy settings](@/guide/toy-options.md#osc-data).
 
-The easy way to get the name right is to click the clipboard icon next to *OSC Data* while the toy is connected. If you're writing it by hand:
+The easy way to get the name right is the **...** (More) button at the top of the toy's page. Pick **Copy its OSC battery address**. If you're writing it by hand:
 
 - `toy_name` is the toy's name in lowercase, with spaces turned into underscores.
 - `toy_duplicate_id` tells two of the same toy apart. It starts at `0`, so with only one of that toy it's always `0`. Keep it in mind if you own a matching pair.

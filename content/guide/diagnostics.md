@@ -18,9 +18,13 @@ While Hedon is on, it listens on its OSC port (shown in **Settings > VRChat**), 
 
 Switching between tools while VRChat is running can leave the port with nobody listening for a moment. VRChat counts every failed send, and after a few it logs "OSC sending failed too often" and **stops sending OSC until you restart VRChat**. This is especially likely on Linux through Proton. Using Diagnostics avoids that completely.
 
-## Values
+## The four views
 
-**Avatar parameters** lists every parameter VRChat has sent since your avatar loaded:
+Pick one with the buttons at the top of the page.
+
+### Avatar parameters
+
+Every parameter VRChat has sent since your avatar loaded.
 
 | Column | What it shows |
 |---|---|
@@ -34,7 +38,9 @@ Things to know:
 - The list starts over when you change avatar, so it only ever shows your current avatar.
 - When Hedon turns on, and after each avatar change, it reads your avatar's current values from VRChat's OSCQuery, so toys match your avatar straight away (and SPS settings VRChat never sends, such as an SPS 3 plug's length, are known). Values read that way have a small **OSCQuery** tag, which goes away once VRChat sends the parameter itself.
 
-Below that there's a section for **each connected toy**. For each motor, you can follow every input step by step:
+### Toy debug
+
+A section for **each connected toy**. For each motor, you can follow every input step by step:
 - the input processor (SPS or TPS) or each parameter;
 - what each step makes of it (its mode, such as Smooth or Rate, then its levels);
 - what it last **sent** to the motor.
@@ -43,18 +49,26 @@ The sent value is before **Intensity** (in Settings) is applied.
 
 If the parameter is changing but the toy isn't, this shows where it stops, for example a parameter name that doesn't match, an SPS input filter that filters everything out, or a range that keeps the level at 0.
 
-## OSC log
+### OSC messages
 
 Every OSC message Hedon receives, newest first, including:
 - parameters **no toy uses**, so you can find the name you need;
 - values the toys can't use, such as Int or text values;
 - avatar changes, highlighted;
-- values Hedon read from VRChat's **OSCQuery**, such as SPS settings one by one, marked "from OSCQuery" in a different colour, and one line for how many other values were read. It also says if Hedon couldn't reach VRChat's OSCQuery. If you use SPS 3 and a plug or socket doesn't react, check here that its `LengthMult2` or `DepthRadius` was found;
-- **events**, in italics, such as VRChat or a toy **connected** or **disconnected**, and a toy **started** or **stopped** moving. A toy counts as stopped once all its motors have been off for a second. Toys are shown by Hedon's internal name, such as `toy:lovense_lush:0`. If a toy stops when you didn't expect it to, look here for `vrchat disconnected` or the toy disconnecting.
+- values Hedon read from VRChat's **OSCQuery**, marked with an **OSCQuery** tag. If you use SPS 3 and a plug or socket doesn't react, check here that its `LengthMult2` or `DepthRadius` was found.
+
+### App log
+
+What Hedon notices, newest first, with where it came from:
+- VRChat starting or stopping sending, and Hedon's avatar lookups over OSCQuery (including when it couldn't reach VRChat's OSCQuery);
+- a toy **connecting** or **disconnecting**, and **starting** or **stopping** moving. A toy counts as stopped once all its motors have been off for a second;
+- errors.
+
+If a toy stops when you didn't expect it to, look here for VRChat stopping or the toy disconnecting.
 
 ## Tools
 
-- **Filter** shows only matching values or messages when you type part of a name, such as `OGB/` for SPS or `Boop`.
+- **Filter** shows only matching lines when you type part of a name, such as `OGB/` for SPS or `Boop`.
 - **Pause** freezes the page so you can read it. Hedon keeps working while it's paused, and resuming shows the latest values.
 - **Clear** empties the page. Values come back as soon as they next change.
 - **Copy** copies what's shown as text, ready to paste into a bug report or the [Discord](https://discord.gg/C8ACSGSyfq).

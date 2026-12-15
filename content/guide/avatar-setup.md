@@ -16,7 +16,7 @@ Hedon isn't tied to any Unity prefabs/setups. You can use Hedon with any animato
 
 ## Supported Penetration Systems
 
-Choose a penetration system per feature with the **System** dropdown under **Input > Processor** on the toy's page, and its processing **Mode** next to it.
+Pick a penetration system for each motor under **Input > Processor** on the toy's page (**None**, **SPS** or **TPS**), and its **Mode** in the list next to it.
 
 Switching avatars starts every processor over, so nothing from your old avatar (depths, sockets, plug lengths) carries over to the new one.
 

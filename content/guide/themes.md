@@ -10,20 +10,20 @@ Dress Hedon up however you like. Pick a theme in **Settings > Appearance**. It c
 
 ![Themes](/images/guide/themes.png)
 
-| Theme | Vibe |
+| Theme | Look |
 |---|---|
-| **Hedon** (default) | The logo's coral and purple on deep wine, with soft neon glows and faint kiss marks |
-| **Comfy** | Warm charcoal with apricot and oat, and a soft knitted texture. Sweater weather |
-| **Cute** | Pastel pink and lilac on dark plum, with cat ears and paw prints |
-| **Fox Den** | Warm browns, orange and cream, with fox ears, leaves and paw prints |
-| **Midnight** | Deep blue and teal under a faint starfield |
-| **Dark** | Flat near-black charcoal with crisp text and one muted pink accent. No glows, patterns or ears |
-| **Hardline** | Brutalist cyberpunk: black and grey with hazard yellow and red, sharp corners, hard shadows, monospace text and circuit traces |
+| **Hedon** (default) | The logo's coral and purple on deep wine, with soft glows and faint kiss marks |
+| **Bubblegum** | The light theme. Hot pink and lilac on pale pink, with cat ears, bows, hearts and sparkles |
+| **Cute** | Pastel pink and lilac on dark plum, with cat ears and paw prints. It "sniffs" for toys |
+| **Frostbite** | Ice cyan and frosted white on deep navy, with sharp corners, neon glows and drifting snowflakes |
+| **Latex** | Shiny black with latex red and chrome silver, O-rings, chains and heart padlocks. It finds "playthings" |
 | **Neon Kitten** | Hot pink and cyan neon on deep violet, with kitten ears, hearts and sparkles |
-| **Hellfire** | Crimson and hot pink on near-black with gold embers, devil horns, flames and pitchforks. It "summons" toys |
-| **Latex** | Shiny black with latex red and chrome silver, glossy panels, O-rings, chains and heart padlocks. It finds "playthings" |
+| **Sigil** | Acid green and chrome on blue-black, with thorned sigils and neon glows. You "jack in" to find toys |
+| **Velvet** | Deep wine velvet and warm gold, with serif type, roses, hearts and glints of gold |
+| **Voltage** | Blue and violet current on blue-black, with lightning bolts and sparks |
 
-Themes also recolour the logo, and a few have their own way of saying things. Fox Den, for example, "sniffs" for toys instead of scanning.
+Themes also recolour the logo, and some change how Hedon talks. Sigil, for
+example, says "Jack in" instead of "Look for toys".
 
 ## Making your own theme
 

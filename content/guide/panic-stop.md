@@ -10,23 +10,24 @@ Something too much, or just need everything to stop right now? The panic stop ha
 
 ![Stop button](/images/guide/panic-stop.png)
 
-## Three ways to stop everything
+## Four ways to stop everything
 
 | How | Where |
 |---|---|
 | **Stop** button | The square in a red ring at the top of the sidebar, next to Power |
 | **Ctrl + Alt + P** | Anywhere on your computer, even when Hedon isn't the focused window |
+| **Stop all toys** in the tray menu | The Hedon icon in your system tray, even with the window hidden |
 | **`hedon/api/panic`** avatar parameter | From VRChat, e.g. a button in your expression menu. See [OSC API](@/guide/osc-api.md#panic-stop) |
 
-All three do the same thing:
+All four do the same thing:
 
 - every toy stops straight away;
 - anything Hedon was about to send is thrown away, so a toy can't start up again a moment later;
-- the Stop button glows red and shows a play symbol, and Power can't be used until you resume.
+- the Stop button glows red, and Power can't be used until you resume.
 
 ## Resuming
 
-Click the Stop button again when you're ready.
+Click the Stop button again when you're ready, or pick **Resume toys** in the tray menu.
 
 - **Only the app can resume.** The hotkey and the avatar parameter can only stop, so a stray parameter or an accidental keypress can never start your toys again.
 - **Toys don't jump back to where they were.** After resuming, each toy stays still until its input changes, for example the next touch or the next movement.
@@ -39,7 +40,7 @@ The hotkey is shared with your whole computer, so occasionally it can't be used:
 - another app already uses **Ctrl + Alt + P**;
 - on some Linux desktops (especially Wayland) apps aren't allowed global hotkeys.
 
-Hedon still starts normally either way, and the button and the avatar parameter keep working. If you'd like a way to stop from inside VRChat, add the `hedon/api/panic` parameter to your avatar.
+Hedon still starts normally either way, and the button, the tray menu and the avatar parameter keep working. If you'd like a way to stop from inside VRChat, add the `hedon/api/panic` parameter to your avatar.
 
 ## Related
 

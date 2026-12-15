@@ -16,7 +16,7 @@ Click a toy in the sidebar to open its page.
   - **Test** runs the motor you picked (see [The motor switch and Test](#the-motor-switch-and-test)).
   - **Toy settings** (the toy icon) shows the [settings for the whole toy](#toy-settings).
   - **More** (the three dots) has **Copy its OSC battery address** and **Delete toy** ([Removing a toy](#removing-a-toy)).
-- **The motor tabs** sit under the header, one per motor (*Vibrator 1*, *Rotator 1* and so on), each with its motor's icon. A light on the icon shows whether that motor is on, and the number beside its name is how many parameters drive it. Hover a tab to see, while Hedon runs, how hard the motor is going. The motor's **On/Off** switch is at the right end of the tabs.
+- **The motor tabs** sit under the header, one per motor (*Vibrator 1*, *Rotator 1* and so on), each with its motor's icon. The icon is lit while that motor is on, and the number beside its name is how many parameters drive it. Hover a tab to see, while Hedon runs, how hard the motor is going. The motor's **On/Off** switch is at the right end of the tabs.
 - **Under the tabs** are the settings for the motor you picked, in two sections, **Input** and **Output**.
 
 ![Toy page](/images/guide/toy_page.png)
@@ -42,7 +42,7 @@ That's all you need to get going. The rest of this page is about tuning the feel
 
 ## Toy settings
 
-These apply to the whole toy rather than one motor. Press **Toy settings** (the toy icon) in the header to show them above the motor's settings. If you'd rather they were always open, switch on **Toy settings open** in [Settings > General](@/guide/settings.md#general).
+These apply to the whole toy rather than one motor. Press **Toy settings** (the toy icon) in the header to show them above the motor's settings. If you'd rather they were always open, switch on **Open toy settings** in [Settings > General](@/guide/settings.md#general).
 
 ### OSC data
 
@@ -91,7 +91,7 @@ The avatar parameters that drive this motor. Floats and booleans both work.
 - Whole-number (int) parameters are listed but greyed out, since Hedon can only use floats and booleans.
 - Parameters this motor already uses are marked "in use".
 
-You can always type a name yourself (after the `/avatar/parameters/` prefix shown in the box), for example to set a toy up for another avatar. The **Input** heading shows whether Hedon can see your avatar ("Your avatar: 142 parameters", or "Avatar parameters unavailable, VRChat not found"), with a button to read it again. It notices avatar changes by itself.
+You can always type a name yourself (after the `/avatar/parameters/` prefix shown in the box), for example to set a toy up for another avatar. The **Input** heading shows whether Hedon can see your avatar ("Your avatar: 142 parameters", or "Avatar parameters unavailable: VRChat not found"), with a button to read it again. It notices avatar changes by itself.
 
 **Warnings.** Once you leave the box, Hedon checks the parameter against your current avatar:
 
@@ -167,7 +167,7 @@ Only for linear (stroker) motors, this is how quickly to ask the toy to move, in
 
 ### More
 
-Click **More** at the bottom of **Output** to open these. To keep it open, switch on **Advanced** in [Settings > General](@/guide/settings.md#general).
+Click **More** at the bottom of **Output** to open these. To keep it open, switch on **Open More** in [Settings > General](@/guide/settings.md#general).
 
 | Setting | What it does | Range | Shows up when |
 |---|---|---|---|

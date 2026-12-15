@@ -19,9 +19,10 @@ Little quality-of-life switches.
 | Setting | When it's on |
 |---|---|
 | **Minimize on exit** | Closing the window sends Hedon to the system tray instead of quitting it |
+| **Start minimized** | Hedon opens hidden in the tray. Click the tray icon, or open Hedon again, to show it |
 | **Notifications** | You get a desktop notification when a toy connects or disconnects |
-| **Toy settings open** | A toy's page opens with its [Toy settings](@/guide/toy-options.md#toy-settings) (OSC data, anatomy, update rate) already showing |
-| **Advanced** | Each motor's [More](@/guide/toy-options.md#more) settings (idle speed, flip input, smoothing) are already open |
+| **Open toy settings** | A toy's page opens with its [Toy settings](@/guide/toy-options.md#toy-settings) (OSC data, anatomy, update rate) already showing |
+| **Open More** | Each motor's [More](@/guide/toy-options.md#more) settings (idle speed, flip input, smoothing) are already open |
 
 Every setting on this page, including your theme and whether the sidebar is collapsed, is saved in Hedon's config file (`Config.json`). They're kept when you update, and come along if you copy your config to another computer.
 
@@ -60,13 +61,13 @@ How Hedon reaches your toys:
 - **Bluetooth**, the default, uses this computer's own Bluetooth (and the Lovense USB dongle).
 - **Intiface** connects through the Intiface Central app on your phone or a computer, for computers without Bluetooth. Enter the address Intiface shows in **Intiface address** and press **Enter**. See [Intiface Central](@/guide/intiface-central.md).
 
-The light next to it shows how it's doing (hover it), such as Bluetooth ready or connected to Intiface, connecting, or why it isn't connected. Switching disconnects the toys on the old connection.
+Its icon shows how it's doing (hover it), such as Bluetooth ready or connected to Intiface, connecting, or why it isn't connected. Switching disconnects the toys on the old connection.
 
 Intiface addresses that connected are remembered. Open the list next to the address to pick one again, give it a name (such as *Phone*), or forget it.
 
 ## VRChat
 
-How Hedon and VRChat find each other. **Connect** has two choices, and its light shows whether VRChat's data is arriving.
+How Hedon and VRChat find each other. **Connect** has two choices, and its icon shows whether VRChat's data is arriving.
 
 ### Automatic, the default
 
@@ -96,6 +97,10 @@ Switching between Automatic and Manual also reconnects on its own.
 
 Pick how Hedon looks. See [Themes](@/guide/themes.md) for what's on offer, and how to make your own.
 
+- **Window frame** uses Hedon's own frame, with its own title strip and window buttons, or your system's title bar and border. A change shows when Hedon restarts.
+- **See-through** sets how much of the background shows through the panels. Menus and pop-ups stay solid.
+- **Background art** puts the theme's pattern, large and in its colours, behind the panels. It looks best with See-through turned up.
+
 ## Troubleshooting
 
 ### Reset VRChat OSC configs
@@ -121,4 +126,6 @@ Hedon keeps a log of what it's doing, for bug reports. Press **Open folder** nex
 
 ## About
 
-Shows which version of Hedon you have. When there's an update, the light next to it turns green and an **Update** button shows up here (the Settings icon in the sidebar gets a green light too). Press it and Hedon downloads the update, installs it and restarts.
+Shows which version of Hedon you have. When there's an update, an **Update** button shows up here, and the Settings button in the sidebar shows that one is ready. Press it and Hedon downloads the update, installs it and restarts.
+
+**Open-source licenses** lists the open-source software Hedon is built with, and their licenses.

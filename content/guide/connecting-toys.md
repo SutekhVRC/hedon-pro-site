@@ -8,8 +8,8 @@ group = "Getting started"
 
 > **No Bluetooth on your computer?** You can connect your toys to [Intiface Central](@/guide/intiface-central.md) on your phone instead, and Hedon drives them through it.
 
-**I RECOMMEND READING BPIO's HARDWARE DOC**
-[ButtplugIO's Bluetooth hardware documentation](https://how.do.i.get.buttplug.in/hardware/bluetooth.html#what-type-of-bluetooth-dongle-should-i-use)
+Before buying a Bluetooth adapter, have a read of
+[Buttplug.io's Bluetooth hardware guide](https://how.do.i.get.buttplug.in/hardware/bluetooth.html#what-type-of-bluetooth-dongle-should-i-use).
 
 ## Requirements
 
@@ -31,15 +31,15 @@ group = "Getting started"
 2. Turn Hedon on with **Power** (the ring) at the top of the sidebar.
 3. Press **Look for toys** under the toys in the sidebar. (When no toys are online, the same button is in step 2 of the checklist on the home screen.)
 4. Hedon searches for the **Scan time** set in [Settings > Toys](@/guide/settings.md#scan-time) (30 seconds by default); the button shows the seconds left, with a line under it that empties. Press the button again to stop early.
-5. Each toy appears at the top of the list, with a green light, as soon as it connects, while the search carries on. Its battery shows a waiting icon (hover it to see *Reading the battery*) for a few seconds until Hedon has read it.
+5. Each toy appears at the top of the list as soon as it connects, while the search carries on. Its battery shows a waiting icon (hover it to see *Reading the battery*) for a few seconds until Hedon has read it.
 
 Notes:
 
-- Hedon must be on before it can search. If it is off, pressing the button shows a reminder instead. To have the button turn Hedon on for you, switch on **Auto-on** in [Settings > Toys](@/guide/settings.md#auto-on).
+- Hedon must be on before it can search. If it's off, pressing the button reminds you to turn it on. To have the button turn Hedon on for you, switch on **Auto-on** in [Settings > Toys](@/guide/settings.md#auto-on).
 - With **Rescan** on (in Settings > Toys), Hedon searches automatically when a toy disconnects, to try to reconnect it. That search stops after the scan time too.
 - Lovense toys can also connect through Lovense's USB dongle. Only the newer dongle (the kind your computer sees as an input device) is supported; the older serial dongle no longer is.
 - Toys you have connected before stay in the sidebar, greyed out, while they are offline, with their settings kept. To forget one, open it and use **More > Delete toy** ([Removing a toy](@/guide/toy-options.md#removing-a-toy)).
-- The scan button's wording changes with the [theme](@/guide/themes.md) (for example "Scan for toys" or "SCAN").
+- The scan button's wording changes with the [theme](@/guide/themes.md) (for example "Find toys", "Find playthings" or "Jack in").
 
 ## Common Bluetooth Issues
 
