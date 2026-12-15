@@ -19,7 +19,7 @@ From top to bottom:
 - **Logo**, with the button that **collapses the sidebar** next to it.
 - **Power and Stop**, side by side:
   - **Power** (the ring) turns Hedon on or off. Its ring glows green while it's on, and part of it turns amber while Hedon reconnects.
-  - **Stop** (the square in a red ring) is the [Panic stop](@/guide/panic-stop.md). It stops every toy at once (also **Ctrl + Alt + P**). It then shows a ▶ until you click it again to resume.
+  - **Stop** (the square in a red ring) is the [Panic stop](@/guide/panic-stop.md). It stops every toy at once (also **Ctrl + Alt + P**). It stays lit until you click it again to resume.
 - **Toys** lists every toy Hedon knows, connected ones first. A green light means connected; on the right is its battery, coloured from red to green (hover it for the exact level). Toys that aren't connected are greyed out, with a sleeping icon instead of a battery, and you can still change their settings.
 - **Look for toys**, under the toys, searches for toys. While it searches it shows the seconds left; click it again to stop.
 - **Diagnostics** shows live values from VRChat. See [Diagnostics](@/guide/diagnostics.md).

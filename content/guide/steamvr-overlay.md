@@ -32,7 +32,7 @@ it does meanwhile:
   [Hiding it](#hiding-it)).
 
 Across the top are the title (grab it to move the panel), the **On / Off**
-switch, whether Hedon sees VRChat, and the resize and **−** buttons. Down
+switch, whether Hedon sees VRChat, and the resize and minimise buttons. Down
 the left, a button for each page. Down the right, **Panic**.
 
 ### Panic
@@ -73,7 +73,7 @@ this avatar or for all of them.
 
 ## Hiding it
 
-The **−** button shrinks the panel to a small round **Hedon mark**. It
+The minimise button shrinks the panel to a small round **Hedon mark**. It
 glows while Hedon is on and is grey while it's off. To open the panel
 again, touch the mark with your other controller for a moment (**Touch to
 open** sets how long). Turn on **Minimized** to have the panel start that

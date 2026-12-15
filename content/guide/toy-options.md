@@ -13,7 +13,7 @@ This is where you decide how your toy reacts to your avatar, from what it listen
 Click a toy in the sidebar to open its page.
 
 - **The header** shows the toy's name and its battery. On the right:
-  - **Test** (the ▶) runs the motor you picked (see [The motor switch and Test](#the-motor-switch-and-test)).
+  - **Test** runs the motor you picked (see [The motor switch and Test](#the-motor-switch-and-test)).
   - **Toy settings** (the toy icon) shows the [settings for the whole toy](#toy-settings).
   - **More** (the three dots) has **Copy its OSC battery address** and **Delete toy** ([Removing a toy](#removing-a-toy)).
 - **The motor tabs** sit under the header, one per motor (*Vibrator 1*, *Rotator 1* and so on), each with its motor's icon. A light on the icon shows whether that motor is on, and the number beside its name is how many parameters drive it. Hover a tab to see, while Hedon runs, how hard the motor is going. The motor's **On/Off** switch is at the right end of the tabs.

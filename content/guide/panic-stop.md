@@ -22,11 +22,11 @@ All three do the same thing:
 
 - every toy stops straight away;
 - anything Hedon was about to send is thrown away, so a toy can't start up again a moment later;
-- the Stop button glows red and shows a ▶, and Power can't be used until you resume.
+- the Stop button glows red and shows a play symbol, and Power can't be used until you resume.
 
 ## Resuming
 
-Click the Stop button again (now showing ▶) when you're ready.
+Click the Stop button again when you're ready.
 
 - **Only the app can resume.** The hotkey and the avatar parameter can only stop, so a stray parameter or an accidental keypress can never start your toys again.
 - **Toys don't jump back to where they were.** After resuming, each toy stays still until its input changes, for example the next touch or the next movement.
