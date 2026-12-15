@@ -362,6 +362,8 @@ body.pg-pricing {
 .half .price { font-size: clamp(64px, 8vw, calc(150px * var(--k))); font-weight: 900; letter-spacing: -.04em; line-height: .92; margin: 0; white-space: nowrap; }
 .half .per { font-size: calc(20px * var(--k)); color: var(--muted); margin: 14px 0 0; }
 .half .says { font-size: clamp(17px, 1.3vw, calc(22px * var(--k))); max-width: 40ch; margin: 22px 0 30px; color: var(--text); }
+.half .keep { display: flex; gap: 10px; align-items: flex-start; max-width: 46ch; margin: -14px 0 26px; font-size: clamp(15px, 1.05vw, calc(18px * var(--k))); color: var(--muted); }
+.half .keep svg { flex: none; width: 1.15em; height: 1.15em; margin-top: .2em; color: var(--pink); }
 .half .acts { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
 .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(10px * var(--k)); margin: 0 0 30px; max-width: calc(620px * var(--k)); }
 .tier { background: rgb(28 17 26 / .75); backdrop-filter: blur(8px); border-radius: calc(12px * var(--k)); padding: calc(14px * var(--k)); font-size: calc(15px * var(--k)); }

@@ -17,6 +17,8 @@ tiers = [
 
 free_line = "Your avatar's parameters and SPS/TPS, driving your toys over Bluetooth or Intiface."
 pro_line = "Everything on this site: 43 templates, poses, your voice, shockers and the stream overlay."
+# Under the Pro line, with a tick
+pro_keep = "Whatever you pay for is yours forever: every build you get while supporting keeps working, even if you stop."
 
 # The comparison: everything in both first, then what Pro adds
 compare = [
