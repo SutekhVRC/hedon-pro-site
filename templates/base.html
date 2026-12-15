@@ -42,7 +42,7 @@
 {% set tpage = get_url(path='@/templates.md') %}
 {% set fpage = get_url(path='@/features/_index.md') %}
 <header class="topbar">
-  <a href="{{ get_url(path='/') }}" aria-label="Hedon Pro home">{% include "partials/wordmark.html" %}</a>
+  <a href="{{ get_url(path='/') }}" aria-label="Hedon home">{% include "partials/wordmark.html" %}</a>
   <nav class="menus" aria-label="Site">
     <div class="menu"><button aria-expanded="false"{% if "/features" in here %} class="here"{% endif %}>Features{{ chev | safe }}</button><div class="panel"><div class="panel-grid">
       <a class="panel-item" href="{{ get_url(path='@/features/graphs.md') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7 7l4 9M17 7l-4 9"/></svg><div><b>Graphs and templates</b><span>Rules for what happens, 43 ready-made</span></div></a>
