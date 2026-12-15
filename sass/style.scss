@@ -231,8 +231,14 @@ body.pg-home {
 .right-side { background: var(--surface); }
 .hedon { position: absolute; inset: 0; padding: calc(22px * var(--k)); display: grid; grid-template-rows: auto 1fr auto; gap: calc(16px * var(--k)); opacity: calc(var(--e) * 2 - 1); min-width: calc(480px * var(--k)); }
 .hedon-top { display: flex; align-items: center; gap: 10px; }
-.hedon-top .light { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
 .hedon-top b { font-size: calc(19px * var(--k)); }
+/* The app's mark, its rings turning as they do in Hedon while it's on */
+.spin-mark { width: calc(24px * var(--k)); height: calc(24px * var(--k)); color: var(--pink); flex: none; }
+.spin-mark g { transform-origin: 50px 50px; }
+.spin-mark .out-ring { animation: mark-spin 9s linear infinite; }
+.spin-mark .in-ring { animation: mark-spin 6s linear infinite reverse; }
+@keyframes mark-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin-mark g { animation: none; } }
 .hedon-top span:last-child { margin-left: auto; font-size: calc(14px * var(--k)); color: var(--faint); }
 .outs { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: calc(12px * var(--k)); }
 .out { background: var(--bg2); border-radius: calc(12px * var(--k)); padding: calc(18px * var(--k)); transition: opacity .3s; display: flex; flex-direction: column; }
