@@ -14,7 +14,7 @@ PiShock or OpenShock account, and needs no internet for this.
 
 ## Connecting your hub
 
-1. Plug the hub in and open **Shocker hub** in the sidebar.
+1. Plug the hub in and open **Hub**, under **Shockers** in the sidebar.
 2. Pick its **Serial port**. Press the refresh button if it isn't listed
    yet. On Windows it's a COM port; on Linux usually `/dev/ttyUSB0` or
    `/dev/ttyACM0`.
@@ -37,12 +37,21 @@ the hub's port chosen.
 id (below).
 
 Nothing reaches a shocker until you **arm** it on its page, and it starts
-unarmed every time. Its **safety limits** (max intensity, max duration, time
-between shocks, shocks per minute) apply to everything sent to it.
+unarmed every time. Its **Safety limits** apply to everything sent to it:
+
+- **Allow shock** is off until you turn it on. Until then, the shocker only
+  beeps and vibrates.
+- **Max intensity** is the strongest it ever gets (25 to start with).
+- **Longest** is the longest a single beep, vibration or shock can last
+  (1 second to start with). Longer steps are cut to this.
+- **Gap** is how long after a shock before another can come (5 seconds to
+  start with). Beeps and vibrations don't wait.
+- **Per minute** is the most shocks in any 60 seconds (3 to start with).
+- **High limits** lets you set those last three higher than usual.
 
 ## PiShock firmware
 
-Each shocker needs its **Id on the hub**, which the PiShock app shows.
+Each shocker needs its **Shocker id**, which the PiShock app shows.
 
 ## OpenShock firmware
 

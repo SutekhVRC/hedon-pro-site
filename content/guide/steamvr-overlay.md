@@ -79,6 +79,19 @@ again, touch the mark with your other controller for a moment (**Touch to
 open** sets how long). Turn on **Minimized** to have the panel start that
 way.
 
+## Starting and closing with SteamVR
+
+Also in **Settings > SteamVR**:
+
+- **Start with SteamVR** has SteamVR start Hedon Pro when it starts. It
+  also shows up in SteamVR's **Settings > Startup / Shutdown > Choose
+  Startup Overlay Apps**, where you can turn it off too.
+- **Close with SteamVR** closes Hedon Pro when SteamVR shuts down, but only
+  if SteamVR started it. If you opened Hedon yourself, it stays open.
+- **Headset off stops toys** stops your toys a second after you take the
+  headset off, as with Stop. Put it back on and they carry on, unless you
+  stopped or resumed them yourself meanwhile.
+
 ## Controllers
 
 Pointing, the trigger and the buzz work out of the box on Steam Frame,

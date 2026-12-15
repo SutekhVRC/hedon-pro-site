@@ -54,7 +54,7 @@ settings for that toy:
 Lists every avatar with settings of its own. Type in a name to rename
 one. If one is still called "Avatar 1" or similar and you're in that
 avatar, **Call it** (its VRChat name) renames it in one click.
-**Delete** (click twice) forgets that avatar's settings; it uses Default
+**Delete profile** (then **Click again to delete**) forgets that avatar's settings, and it uses Default
 again.
 
 Hedon reads avatar names from the files VRChat writes for OSC, so a

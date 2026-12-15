@@ -17,8 +17,8 @@ and what you can tune.
 1. Open **Graphs**, click **New graph** under the list, then **From a
    template…**. Search finds templates by name, tag or what they use.
 2. Pick a template. Under **What starts it** and **What it drives**, choose
-   what it needs, such as a parameter, a PhysBone, a toy motor, a shocker. **Choose
-   later** leaves one for the graph itself.
+   what it needs, such as a parameter, a PhysBone, a toy motor or a shocker.
+   **Choose later** leaves one to pick in the graph's **Configure** view.
 3. Click **Add to my graphs**. It opens switched off.
 4. Turn it on with the switch at the top right, and turn Hedon on.
 
@@ -43,11 +43,20 @@ toy would carry on while you're being denied.
 Templates that drive a shocker need it armed. Those that drive a stream
 bar need the [stream overlay](@/features/stream-overlay.md) on in OBS.
 
-## Tuning
+## Configure and tune
 
-**Show Tune** beside the graph lists its knobs, like how long, how strong and how
-loud counts. Each says what it does. To change more, double-click any box
-in the graph.
+A template's graph opens on **Configure**, in three columns:
+
+- **Inputs** is what starts it, such as the avatar parameter or PhysBone it
+  listens to.
+- **Tune** lists its knobs, like how long, how strong and how loud counts.
+  Each says what it does.
+- **Outputs** is what it drives, its toy motors, shockers, the avatar
+  parameters it sends and its stream overlay label. Use **+** beside a toy
+  motor, a shocker or a parameter to drive more than one, and the **X** to
+  remove an extra one.
+
+To change more, switch to **Edit** and open any box's settings.
 
 ## Shockers
 
@@ -63,8 +72,8 @@ always within its limits.
   within reach, and give Kneel or else its release parameter, because if tracking
   drops, kneeling may not be noticed.
 - **The shocker's limits win.** Kneel or else's last step is 1.5 seconds,
-  longer than the default **Max duration** of 1 second, and its 8 steps are
-  more than the default 3 **Shocks per minute**. Raise those to let them
+  longer than the starting **Longest** of 1 second, and its 8 steps are
+  more than the starting 3 **Per minute**. Raise those to let them
   all through.
 
 ## Good to know
