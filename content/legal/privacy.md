@@ -16,6 +16,10 @@ account, no analytics, no crash reports, no usage data.
 - **Settings > About** downloads the supporters and testers list from this website. Like
   any visit to the site, GitHub may log your IP address (see *This website*
   below); nothing else is sent.
+- To tell you when a newer build is out, it reads which build is newest from
+  this website, at start and every few hours. GitHub may log your IP address
+  for this too, and nothing else is sent. Turn it off with **Tell me about
+  new builds** in Settings > About.
 
 If you send us a log to get help, it's only used to help you.
 

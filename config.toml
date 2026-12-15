@@ -9,6 +9,9 @@ compile_sass = true
 minify_html = true
 build_search_index = false
 generate_feeds = false
+# Only the changelog has a "feed": changelog/latest.json, the newest Pro
+# build, which Pro reads to say a newer one is out (templates/latest.json)
+feed_filenames = ["latest.json"]
 
 [markdown]
 smart_punctuation = true
