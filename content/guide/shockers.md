@@ -1,8 +1,9 @@
 +++
 title = "Shockers"
 description = "Connecting a PiShock or OpenShock hub, arming, and safety limits."
-weight = 2
+weight = 3
 [extra]
+group = "Hedon Pro"
 soon = true
 +++
 

@@ -1,8 +1,9 @@
 +++
 title = "Graph templates"
 description = "Adding a ready-made graph, setting it up, and tuning it."
-weight = 1
+weight = 2
 [extra]
+group = "Hedon Pro"
 soon = true
 +++
 

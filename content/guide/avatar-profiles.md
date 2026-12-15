@@ -1,8 +1,9 @@
 +++
 title = "Avatar profiles"
 description = "Giving an avatar its own toy settings."
-weight = 4
+weight = 5
 [extra]
+group = "Hedon Pro"
 soon = true
 +++
 

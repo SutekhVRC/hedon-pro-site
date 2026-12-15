@@ -1,8 +1,9 @@
 +++
 title = "The wrist panel in VR"
 description = "Using, moving and hiding the panel on your wrist."
-weight = 3
+weight = 4
 [extra]
+group = "Hedon Pro"
 soon = true
 +++
 

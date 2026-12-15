@@ -1,8 +1,9 @@
 +++
 title = "Your license key"
 description = "Getting your key, entering it once, and using Pro on another PC."
-weight = 0
+weight = 1
 [extra]
+group = "Hedon Pro"
 soon = true
 +++
 
