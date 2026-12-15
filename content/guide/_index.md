@@ -1,6 +1,6 @@
 +++
 title = "Guide"
-description = "Everything about Hedon: setting it up, connecting toys and avatars, every setting, and what Pro adds."
+description = "Everything about Hedon, from setting it up and connecting toys and avatars to every setting and what Pro adds."
 sort_by = "weight"
 [extra]
 # The topics beside each guide page, in these groups (each page names its

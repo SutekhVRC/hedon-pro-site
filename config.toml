@@ -3,7 +3,7 @@ base_url = "https://hedon.sutekh.gay"
 title = "Hedon"
 # What search results and link previews show under the title (about 150
 # characters at most, or it gets cut)
-description = "Hedon connects your VRChat avatar to your toys, shocker and stream: headpats, SPS/TPS, poses and your voice. Free and open source, with Pro for supporters."
+description = "Hedon connects your VRChat avatar to your toys, shocker and stream, reacting to headpats, SPS/TPS, poses and your voice. Free and open source, with Pro for supporters."
 default_language = "en"
 compile_sass = true
 minify_html = true
@@ -21,7 +21,7 @@ theme = "github-dark"
 [extra]
 # The front page's headline in search results and link previews: what it
 # is, in the words people search for
-headline = "Hedon: VRChat haptics for your toys, shocker and stream"
+headline = "Hedon · VRChat haptics for your toys, shocker and stream"
 discord = "https://discord.gg/C8ACSGSyfq"
 patreon = "https://www.patreon.com/SutekhVRC"
 vrchat_group = "https://vrc.group/VIBE.9503"

@@ -1,6 +1,6 @@
 +++
 title = "Toy options"
-description = "Every setting for each toy and each motor: what it listens to, how hard it goes, and what it does when nothing happens."
+description = "Every setting for each toy and each motor, from what it listens to and how hard it goes to what it does when nothing happens."
 weight = 1
 [extra]
 group = "Using Hedon"

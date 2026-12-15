@@ -1,6 +1,6 @@
 +++
 title = "OSC API"
-description = "Control Hedon from your avatar: turn it on, switch toys by anatomy, panic stop, and show toy batteries."
+description = "Control Hedon from your avatar. Turn it on, switch toys by anatomy, panic stop, and show toy batteries."
 weight = 5
 [extra]
 group = "Using Hedon"
