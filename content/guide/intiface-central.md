@@ -6,7 +6,7 @@ weight = 3
 group = "Getting started"
 +++
 
-Hedon normally connects to toys with your computer's own Bluetooth. If your computer has no Bluetooth (or a weak one), it can use **[Intiface Central](https://intiface.com/central/)** instead: an app for your phone (or computer) that connects to your toys. Your toys pair with Intiface, and Hedon drives them through it over your Wi-Fi.
+Hedon normally connects to toys with your computer's own Bluetooth. If your computer has no Bluetooth (or a weak one), it can use **[Intiface Central](https://intiface.com/central/)** instead, an app for your phone (or computer) that connects to your toys. Your toys pair with Intiface, and Hedon drives them through it over your Wi-Fi.
 
 ## What you need
 
@@ -20,18 +20,18 @@ Hedon normally connects to toys with your computer's own Bluetooth. If your comp
 2. Note the server address it shows, for example `192.168.1.20:12345`. On the same computer as Hedon, it's `127.0.0.1:12345`.
 3. In Hedon, open **Settings > Toys** and set **Toy connection** to **Intiface**.
 4. Type the address into **Intiface address** and press **Enter**. You don't need the `ws://` in front.
-5. The light next to **Toy connection** turns green (hover it: *Connected to Intiface*).
+5. The light next to **Toy connection** turns green (hover it to see *Connected to Intiface*).
 6. Connect your toys in Intiface (its device list), or press **Look for toys** in Hedon, which asks Intiface to search. They show up in Hedon's sidebar as usual, with their settings.
 
-Your toys' settings are the same as with Bluetooth: a toy you set up before picks them up again.
+Your toys' settings are the same as with Bluetooth, so a toy you set up before picks them up again.
 
 Hedon remembers addresses that connected. Next time, open the list next to **Intiface address** to pick one, name it (for example *Phone*), or forget it.
 
 ## While you play
 
-- **Keep Intiface open and the phone awake.** If the phone sleeps or Intiface closes, Hedon loses the connection: your toys disconnect and stop, Hedon tells you once, and it keeps trying to reconnect every few seconds. Start Intiface's server again and your toys come back.
+- **Keep Intiface open and the phone awake.** If the phone sleeps or Intiface closes, Hedon loses the connection. Your toys disconnect and stop, Hedon tells you once, and it keeps trying to reconnect every few seconds. Start Intiface's server again and your toys come back.
 - **Wi-Fi adds a little delay** compared with Bluetooth on your computer. If toys feel laggy, a lower **Update rate** in the toy's settings can help.
-- Use it on a **network you trust**: the connection between Hedon and Intiface isn't encrypted.
+- Use it on a **network you trust**, as the connection between Hedon and Intiface isn't encrypted.
 
 ## Going back to Bluetooth
 
@@ -45,4 +45,4 @@ Hover the light next to **Toy connection** to see why. Common causes:
 - **The address is wrong.** Check it against what Intiface shows; the number after the colon (the port) matters too.
 - **The phone and computer aren't on the same network**, or the network keeps devices apart (guest networks often do).
 - **A firewall** on the computer running Intiface blocks it.
-- **The version:** update Intiface Central.
+- **The version.** Update Intiface Central.

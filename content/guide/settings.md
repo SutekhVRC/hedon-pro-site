@@ -8,7 +8,7 @@ group = "Using Hedon"
 
 Press **Settings** at the bottom of the sidebar. Almost everything here saves the moment you change it; the tick in the status bar shows each save.
 
-The page is in sections: **General**, **Toys**, **VRChat**, **Appearance**, **Troubleshooting** and **About**. Jump to one from the list on the left, or type in **Find a setting** at the top to show only matching settings (for example `port` or `scan`). Each setting has a short name; hover it for what it does.
+The page is in sections, **General**, **Toys**, **VRChat**, **Appearance**, **Troubleshooting** and **About**. Jump to one from the list on the left, or type in **Find a setting** at the top to show only matching settings (for example `port` or `scan`). Each setting has a short name, so hover it for what it does.
 
 ![Settings page](/images/guide/settings.png)
 
@@ -29,18 +29,18 @@ Every setting on this page, including your theme and whether the sidebar is coll
 
 ### Intensity
 
-Turns every toy up or down at once, from 0 to 100%. Unlike lowering **Range**, it keeps the full range of feel, just gentler: at 60%, full power becomes 60% and half power becomes 30%.
+Turns every toy up or down at once, from 0 to 100%. Unlike lowering **Range**, it keeps the full range of feel, just gentler. At 60%, full power becomes 60% and half power becomes 30%.
 
 - It changes straight away, even while toys are running.
 - It also applies to the **Test** button.
-- It works the same for toys that use **Flip input**: lower always means weaker.
+- It works the same for toys that use **Flip input**, and lower always means weaker.
 - It's remembered when you restart Hedon.
 
 To stop everything instead, use the [Panic stop](@/guide/panic-stop.md).
 
 ### Scan time
 
-How long **Look for toys** keeps searching before it stops by itself: 10 s, 30 s (the default), 1 min, 2 min, 5 min, or **Until stopped**.
+How long **Look for toys** keeps searching before it stops by itself, from 10 s, 30 s (the default), 1 min, 2 min, 5 min, or **Until stopped**.
 
 - Toys show up as soon as they connect, so a longer scan never makes you wait. Press the button again to stop early.
 - It also applies to **Rescan** and to turning Hedon on from your avatar.
@@ -57,10 +57,10 @@ Pressing **Look for toys** also turns Hedon on. With it off, you need to turn He
 
 How Hedon reaches your toys:
 
-- **Bluetooth**, the default: this computer's own Bluetooth (and the Lovense USB dongle).
-- **Intiface**: through the Intiface Central app on your phone or a computer, for computers without Bluetooth. Enter the address Intiface shows in **Intiface address** and press **Enter**. See [Intiface Central](@/guide/intiface-central.md).
+- **Bluetooth**, the default, uses this computer's own Bluetooth (and the Lovense USB dongle).
+- **Intiface** connects through the Intiface Central app on your phone or a computer, for computers without Bluetooth. Enter the address Intiface shows in **Intiface address** and press **Enter**. See [Intiface Central](@/guide/intiface-central.md).
 
-The light next to it shows how it's doing (hover it): Bluetooth ready or connected to Intiface, connecting, or why it isn't connected. Switching disconnects the toys on the old connection.
+The light next to it shows how it's doing (hover it), such as Bluetooth ready or connected to Intiface, connecting, or why it isn't connected. Switching disconnects the toys on the old connection.
 
 Intiface addresses that connected are remembered. Open the list next to the address to pick one again, give it a name (such as *Phone*), or forget it.
 
@@ -75,7 +75,7 @@ Hedon picks its own port and VRChat finds it on its own over OSCQuery, so Hedon 
 - **Listening** shows Hedon's port, with a button to copy it. It's picked once and kept, so it's the same every time you start Hedon.
 - **VRChat** shows whether VRChat was found. Once it is, battery levels are sent to the port VRChat says it listens on.
 - **Port 9001** is VRChat's default port. VRChat keeps sending there too, so Hedon holds it (and ignores what arrives) unless another app is using it. On Linux, VRChat stops sending OSC altogether if nothing listens on 9001.
-  - **Let go** hands port 9001 to another app until Hedon restarts. Start that app soon: while nothing uses the port, VRChat's sends there fail, and on Linux VRChat can stop sending OSC until it restarts. **Hold again** takes it back.
+  - **Let go** hands port 9001 to another app until Hedon restarts. Start that app soon, because while nothing uses the port, VRChat's sends there fail, and on Linux VRChat can stop sending OSC until it restarts. **Hold again** takes it back.
 - VRChat sends to your computer's network address rather than `127.0.0.1`, so in this mode Hedon's OSC port is reachable from your local network. Use **Manual** if you'd rather keep it on `127.0.0.1` only.
 - If VRChat doesn't seem to send anything, turn OSC off and on again in VRChat's Action Menu (VRChat sometimes gets stuck when OSC is toggled), or check [Diagnostics](@/guide/diagnostics.md).
 
@@ -106,7 +106,7 @@ Use it when your avatar's parameters stop reaching Hedon, or after you add new p
 
 ### Reset Hedon settings
 
-Puts every setting on this page back to its default: intensity, scan time, the switches, toy connection (back to Bluetooth), the VRChat connection, theme and the sidebar. Press **Reset**, then **Click again** within a few seconds to confirm. Hedon turns off, so turn it back on afterwards.
+Puts every setting on this page back to its default, including intensity, scan time, the switches, toy connection (back to Bluetooth), the VRChat connection, theme and the sidebar. Press **Reset**, then **Click again** within a few seconds to confirm. Hedon turns off, so turn it back on afterwards.
 
 - Your toys' settings are kept. To forget a toy, see [Removing a toy](@/guide/toy-options.md#removing-a-toy).
 - The connection goes back to **Automatic**, but Hedon keeps the same port, so VRChat can still find it. If you used **Manual** with your own addresses (for example for VOR), set them again.
@@ -117,7 +117,7 @@ Hedon keeps a log of what it's doing, for bug reports. Press **Open folder** nex
 
 - `Hedon.log` is the current session, and `Hedon.old.log` the one before. After a crash, restart Hedon and send `Hedon.old.log`.
 - The folder is `~/.local/share/com.hedon/logs` on Linux and `%LOCALAPPDATA%\com.hedon\logs` on Windows. It never grows past about 10 MB.
-- Before anything is written, Hedon leaves out personal details: your home folder and account name, your computer's name, IP and Bluetooth addresses, and VRChat user, avatar and world IDs. Toy names and avatar parameter names stay in, as they're needed to find problems. Have a look before posting it if you like; it's plain text.
+- Before anything is written, Hedon leaves out personal details, like your home folder and account name, your computer's name, IP and Bluetooth addresses, and VRChat user, avatar and world IDs. Toy names and avatar parameter names stay in, as they're needed to find problems. Have a look before posting it if you like, it's plain text.
 
 ## About
 

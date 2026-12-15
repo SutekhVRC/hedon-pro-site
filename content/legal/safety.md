@@ -17,9 +17,9 @@ Electric shocks can hurt you, and for some people they're dangerous.
 device, a heart condition, epilepsy or a history of seizures, or if you're
 pregnant. If you're unsure, ask a doctor first.
 
-**Where it goes:** never on your head, neck or face, never across your chest
+**Where it goes.** Never on your head, neck or face, never across your chest
 or near your heart, and never on broken, irritated or wet skin. Follow your
-shocker maker's own safety instructions: they know their device.
+shocker maker's own safety instructions, since they know their device.
 
 **Start low.** Begin on beep or vibrate, then the lowest shock strength, and
 raise it slowly. Pain that gets worse, numbness, burns or skin marks mean
@@ -42,7 +42,7 @@ shocker off.
   breaks, and stop if anything hurts.
 - Haptic devices connect over Bluetooth or through other apps. A connection can drop
   or lag, and a haptic device may keep going or stop on its own. Don't rely on the
-  software to stop a haptic device: know how to turn it off by hand.
+  software to stop a haptic device. Know how to turn it off by hand.
 
 ## Other people
 
@@ -58,7 +58,7 @@ anyone who can touch your avatar, grab its bones or trigger its parameters.
 
 ## In VR
 
-- Clear your play space: kneeling, bowing and moving to a graph's rules
+- Clear your play space. Kneeling, bowing and moving to a graph's rules
   shouldn't make you walk into a wall.
 - Don't play when you're drunk, high, very tired, or alone with a shocker
   you can't take off quickly.
@@ -67,7 +67,7 @@ anyone who can touch your avatar, grab its bones or trigger its parameters.
 
 ## No software is a safety device
 
-Hedon Pro tries hard to be safe: limits, arming, panic, haptic devices stopping
+Hedon Pro tries hard to be safe, with limits, arming, panic, haptic devices stopping
 when VRChat closes. But software has bugs, computers freeze, and wireless
 connections drop. **You are responsible for your own safety and for how you
 use it.** It isn't a medical device, and it isn't made for any medical,

@@ -1,6 +1,6 @@
 +++
 title = "Stream overlay"
-description = "Show your viewers what your toys are doing: levels, pop-ups when a shocker fires, messages from your graphs, and stats."
+description = "Show your viewers what your toys are doing, with levels, pop-ups when a shocker fires, messages from your graphs, and stats."
 weight = 3
 [extra]
 image = "images/stream-overlay.png"
@@ -19,16 +19,16 @@ line = "A Browser Source in OBS, in your theme."
 tags = ["Levels", "Pop-ups", "Bars from graphs"]
 +++
 
-A page for OBS: add it as a Browser Source, and your viewers see what's
+A page for OBS. Add it as a Browser Source, and your viewers see what's
 going on, on a see-through background.
 
-- **Levels** as bars, round meters, a beating heart or plain text: your
+- **Levels** as bars, round meters, a beating heart or plain text, for your
   toys, each motor, graphs and patterns playing.
 - **Pop-ups** when a shocker beeps, vibrates or shocks, and messages your
   graphs send.
-- **Stats** since you started: how long the toys ran, the peak, shocks and
+- **Stats** since you started, like how long the toys ran, the peak, shocks and
   events.
 
 Make an overlay per Browser Source and place them apart. The link never
-changes: change the look in Hedon, and OBS follows straight away. It's
+changes, so change the look in Hedon, and OBS follows straight away. It's
 only reachable from your own computer.

@@ -31,7 +31,7 @@ group = "Getting started"
 2. Turn Hedon on with **Power** (the ring) at the top of the sidebar.
 3. Press **Look for toys** under the toys in the sidebar. (When no toys are online, the same button is in step 2 of the checklist on the home screen.)
 4. Hedon searches for the **Scan time** set in [Settings > Toys](@/guide/settings.md#scan-time) (30 seconds by default); the button shows the seconds left, with a line under it that empties. Press the button again to stop early.
-5. Each toy appears at the top of the list, with a green light, as soon as it connects, while the search carries on. Its battery shows a waiting icon (hover: *Reading the battery*) for a few seconds until Hedon has read it.
+5. Each toy appears at the top of the list, with a green light, as soon as it connects, while the search carries on. Its battery shows a waiting icon (hover it to see *Reading the battery*) for a few seconds until Hedon has read it.
 
 Notes:
 

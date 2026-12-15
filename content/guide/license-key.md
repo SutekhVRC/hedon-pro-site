@@ -20,7 +20,7 @@ page to enter one.
    link your Discord account in Patreon, so you get the Pro role in the
    [Hedon Discord](https://discord.gg/C8ACSGSyfq).
 2. In the Hedon Discord, run **/key**.
-3. The reply is only shown to you: your key as text, and as a file.
+3. The reply is only shown to you, with your key as text and as a file.
 
 Your key is tied to your Discord account and shows your Discord name, so
 keep it to yourself.

@@ -3,7 +3,7 @@ title = "Changelog"
 description = "What's new in each Hedon Pro release."
 +++
 
-Hedon Pro isn't out yet: the first release is coming soon.
+Hedon Pro isn't out yet. The first release is coming soon.
 [Join the Discord](https://discord.gg/C8ACSGSyfq) to follow along.
 
 The free app's own releases are on

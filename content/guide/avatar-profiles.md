@@ -7,7 +7,7 @@ group = "Hedon Pro"
 soon = true
 +++
 
-Hedon Pro can keep your toys' settings **per avatar**: what each toy
+Hedon Pro can keep your toys' settings **per avatar**, so what each toy
 listens to, its processors, filters and levels. Switch avatars in VRChat
 and your toys switch to that avatar's settings straight away.
 
@@ -28,7 +28,7 @@ The avatar starts with a copy of your Default settings. From then on, any
 change you make while you're in that avatar stays with it, and your other
 avatars keep theirs.
 
-The button at the top of a toy's page shows which settings it's using: the
+The button at the top of a toy's page shows which settings it's using, the
 avatar's name (highlighted) for its own, or **Default**.
 
 ## Toys you connect later
@@ -42,11 +42,11 @@ click **Default** and choose **Separate settings on** (the avatar's name).
 From the button at the top of a toy's page, on an avatar with its own
 settings for that toy:
 
-- **Copy to Default (other avatars):** copies this avatar's settings for
+- **Copy to Default (other avatars)** copies this avatar's settings for
   the toy over the Default ones. Every avatar on Default gets them (the
   next time its settings load, e.g. when you switch to it); avatars with
   their own settings keep theirs.
-- **Use the Default on** (the avatar's name): forgets this avatar's
+- **Use the Default on** (the avatar's name) forgets this avatar's
   settings for the toy.
 
 ## Settings > Avatar profiles
@@ -59,7 +59,7 @@ again.
 
 Hedon reads avatar names from the files VRChat writes for OSC, so a
 name can take a moment to appear after an avatar loads. If VRChat's OSC
-is off, there's no name: type one.
+is off, there's no name, so type one.
 
 ## Good to know
 

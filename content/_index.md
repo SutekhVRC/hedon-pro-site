@@ -6,7 +6,7 @@ description = "Build your own interactions for your avatar in VRChat, or start f
 # to the close. The demos' timings live in the template's script.
 [extra]
 headline = "Spice up your interactions!"
-lead = "A headpat, an order to kneel, a world loading: your toys, your shocker and your stream answer, live."
+lead = "A headpat, an order to kneel, a world loading. Your toys, your shocker and your stream answer, live."
 soon = "Coming soon for Windows and Linux"
 close_title = "Be there when it's out."
 close_text = "Join the Discord to follow updates and hear when it's released."
@@ -18,8 +18,8 @@ close_text = "Join the Discord to follow updates and hear when it's released."
 name = "Your trackers."
 clip = "trackers.mp4"
 tag = "SteamVR"
-line = "Kneeling, bowing, hands behind your head: what SteamVR tracks is an input."
-facts = ["Headset on or off, how low you are, how far you bow", "Trackers by their role: hips, feet, knees, chest", "A tracker losing tracking never counts as a move"]
+line = "Kneeling, bowing, hands behind your head. What SteamVR tracks is an input."
+facts = ["Headset on or off, how low you are, how far you bow", "Trackers by their role, like hips, feet, knees and chest", "A tracker losing tracking never counts as a move"]
 page = "@/features/full-body-play.md"
 
 [[extra.feats]]
@@ -43,14 +43,14 @@ name = "Your stream."
 clip = "stream-overlay.mp4"
 tag = "Stream overlay"
 line = "Bars, pop-ups and stats, as a Browser Source in OBS."
-facts = ["Bars from your graphs: Begging, Edge, Strikes", "Pop-ups when a shocker beeps, vibrates or shocks", "Change the look in Hedon, OBS follows at once"]
+facts = ["Bars from your graphs, like Begging, Edge and Strikes", "Pop-ups when a shocker beeps, vibrates or shocks", "Change the look in Hedon, OBS follows at once"]
 page = "@/features/stream-overlay.md"
 
 [[extra.feats]]
 name = "Your voice."
 clip = "voice.mp4"
 tag = "Voice in VRChat"
-line = "Begging, going quiet, getting loud, being muted: your voice is an input."
+line = "Begging, going quiet, getting loud, being muted. Your voice is an input."
 facts = ["Beg for it, Silenced, Hush, Loud mouth", "How loud counts is yours to set", "Muted in VRChat counts too"]
 page = "@/templates.md"
 +++

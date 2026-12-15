@@ -1,6 +1,6 @@
 +++
 title = "Graphs and templates"
-description = "Wire up your own rules: a touch starts a toy, talking sets off a shocker, a kneel earns a reward."
+description = "Wire up your own rules. A touch starts a toy, talking sets off a shocker, a kneel earns a reward."
 weight = 1
 [extra]
 image = "images/templates.png"
@@ -19,9 +19,9 @@ line = "Or start from 43 templates and tune a few knobs."
 tags = ["Timers", "Counters", "Chance", "Logic", "No wiring needed"]
 +++
 
-A graph is boxes wired together. On the left, what Hedon listens to: a
-touch, your voice, how you move (in VRChat or SteamVR). On the right, what
-it drives: a toy, a shocker, your avatar. In between, boxes that decide
+A graph is boxes wired together. On the left is what Hedon listens to, a
+touch, your voice, how you move (in VRChat or SteamVR). On the right is what
+it drives, a toy, a shocker, your avatar. In between, boxes that decide
 when, how strong and for how long. Each toy's own settings are already a small graph; Pro lets
 you make your own, or start from a template.
 
@@ -29,8 +29,8 @@ you make your own, or start from a template.
 
 Pick one, choose what starts it (a parameter, a PhysBone, SPS or TPS,
 your voice, how you move) and what it drives (a toy, a shocker), and it
-runs. The rest is tucked into one box with a few knobs: how long, how
-strong, how often.
+runs. The rest is tucked into one box with a few knobs, like how long, how
+strong and how often.
 
 - **SPS and touch:** slow burns, edge and deny, twenty strokes, roulette, headpats,
   a leash that hums when it's pulled.

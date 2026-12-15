@@ -17,16 +17,16 @@ and what you can tune.
 1. Open **Graphs**, click **New graph** under the list, then **From a
    template…**. Search finds templates by name, tag or what they use.
 2. Pick a template. Under **What starts it** and **What it drives**, choose
-   what it needs: a parameter, a PhysBone, a toy motor, a shocker. **Choose
+   what it needs, such as a parameter, a PhysBone, a toy motor, a shocker. **Choose
    later** leaves one for the graph itself.
 3. Click **Add to my graphs**. It opens switched off.
 4. Turn it on with the switch at the top right, and turn Hedon on.
 
-You get your own copy: change it, remove it, or add the template again for
+You get your own copy. Change it, remove it, or add the template again for
 a fresh one (e.g. for a second toy).
 
 **Switch the toy's own feature off first.** If the toy's settings also
-drive that motor, the two get in each other's way: with Edge and deny, the
+drive that motor, the two get in each other's way. With Edge and deny, the
 toy would carry on while you're being denied.
 
 ## What they need
@@ -34,7 +34,7 @@ toy would carry on while you're being denied.
 | A template that listens to | Needs |
 |---|---|
 | SPS / TPS | An avatar with SPS or TPS |
-| Your voice, how fast you move, how upright you are | Nothing: every avatar has these |
+| Your voice, how fast you move, how upright you are | Nothing, every avatar has these |
 | An avatar parameter (a touch, an order, a gag) | A parameter on your avatar, such as a contact |
 | A PhysBone (leash, tail) | That PhysBone, and your avatar sending its parameters |
 | SteamVR (your pose, trackers, hands) | SteamVR running; see [Full-body play](@/features/full-body-play.md) |
@@ -45,7 +45,7 @@ bar need the [stream overlay](@/features/stream-overlay.md) on in OBS.
 
 ## Tuning
 
-**Show Tune** beside the graph lists its knobs: how long, how strong, how
+**Show Tune** beside the graph lists its knobs, like how long, how strong and how
 loud counts. Each says what it does. To change more, double-click any box
 in the graph.
 
@@ -56,11 +56,11 @@ change a **Shocker action** box's **Action** to shock, which the shocker's own
 settings must also allow. They only act while the shocker is armed, and
 always within its limits.
 
-- **Others can set some of these off:** anyone who can touch your avatar or
+- **Others can set some of these off** if they can touch your avatar or
   reach its parameters. Use parameters only people you trust can reach, and
   VRChat's interaction settings.
 - **Panic disarms everything,** and so does turning Hedon off. Keep panic
-  within reach, and give Kneel or else its release parameter: if tracking
+  within reach, and give Kneel or else its release parameter, because if tracking
   drops, kneeling may not be noticed.
 - **The shocker's limits win.** Kneel or else's last step is 1.5 seconds,
   longer than the default **Max duration** of 1 second, and its 8 steps are
@@ -73,8 +73,8 @@ always within its limits.
   Set master intensity low the first time.
 - **Nothing happens until VRChat sends something,** so starting Hedon
   doesn't start them. Some run without anyone touching you (Hush, Muted
-  heartbeat, Hold still): turn those off when you're done.
-- **AFK:** the ones that watch you stop or wait, and the kneeling ones
+  heartbeat, Hold still), so turn those off when you're done.
+- **If you go AFK,** the ones that watch you stop or wait, and the kneeling ones
   spare you.
 - **When VRChat closes,** toys stop and every graph starts over. So do
   counts when you turn Hedon or the graph off and on, change avatar, or
@@ -87,13 +87,13 @@ always within its limits.
 1. Is Hedon on, and the graph's switch on?
 2. Is the toy connected, and is it the one the graph drives?
 3. With the graph open, are values moving? If the first box stays at 0,
-   VRChat isn't sending it: check the parameter, PhysBone or SPS on your
+   VRChat isn't sending it. Check the parameter, PhysBone or SPS on your
    avatar.
-4. **Shockers:** armed, and the hub connected? Open **Diagnostics > App
-   log** and type `pishock` in the filter: every command is listed as sent
+4. **Shockers.** Is it armed, and the hub connected? Open **Diagnostics > App
+   log** and type `pishock` in the filter. Every command is listed as sent
    or skipped, and why. "Sent" means the hub was told; it doesn't say
    whether the collar reacted.
-5. **Edge and deny:** you may be denied. Stop for 4 seconds.
+5. **Edge and deny.** You may be denied. Stop for 4 seconds.
 
 ## Sharing
 

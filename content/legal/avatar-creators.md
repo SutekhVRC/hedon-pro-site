@@ -1,6 +1,6 @@
 +++
 title = "For avatar creators"
-description = "Selling an avatar with Hedon support: what's required, and what's appreciated."
+description = "Selling an avatar with Hedon support, what's required and what's appreciated."
 weight = 5
 +++
 

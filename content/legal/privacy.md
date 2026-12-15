@@ -6,7 +6,7 @@ weight = 3
 
 ## The app
 
-Hedon Pro runs on your own computer, and **sends us nothing**: no
+Hedon Pro runs on your own computer, and **sends us nothing**. No
 account, no analytics, no crash reports, no usage data.
 
 - Your settings, graphs and logs stay on your computer.

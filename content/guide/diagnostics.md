@@ -41,7 +41,7 @@ Below that there's a section for **each connected toy**. For each motor, you can
 
 The sent value is before **Intensity** (in Settings) is applied.
 
-If the parameter is changing but the toy isn't, this shows where it stops: for example a parameter name that doesn't match, an SPS input filter that filters everything out, or a range that keeps the level at 0.
+If the parameter is changing but the toy isn't, this shows where it stops, for example a parameter name that doesn't match, an SPS input filter that filters everything out, or a range that keeps the level at 0.
 
 ## OSC log
 
@@ -49,14 +49,14 @@ Every OSC message Hedon receives, newest first, including:
 - parameters **no toy uses**, so you can find the name you need;
 - values the toys can't use, such as Int or text values;
 - avatar changes, highlighted;
-- values Hedon read from VRChat's **OSCQuery**: SPS settings one by one, marked "from OSCQuery" in a different colour, and one line for how many other values were read. It also says if Hedon couldn't reach VRChat's OSCQuery. If you use SPS 3 and a plug or socket doesn't react, check here that its `LengthMult2` or `DepthRadius` was found;
-- **events**, in italics: VRChat or a toy **connected** or **disconnected**, and a toy **started** or **stopped** moving. A toy counts as stopped once all its motors have been off for a second. Toys are shown by Hedon's internal name, such as `toy:lovense_lush:0`. If a toy stops when you didn't expect it to, look here for `vrchat disconnected` or the toy disconnecting.
+- values Hedon read from VRChat's **OSCQuery**, such as SPS settings one by one, marked "from OSCQuery" in a different colour, and one line for how many other values were read. It also says if Hedon couldn't reach VRChat's OSCQuery. If you use SPS 3 and a plug or socket doesn't react, check here that its `LengthMult2` or `DepthRadius` was found;
+- **events**, in italics, such as VRChat or a toy **connected** or **disconnected**, and a toy **started** or **stopped** moving. A toy counts as stopped once all its motors have been off for a second. Toys are shown by Hedon's internal name, such as `toy:lovense_lush:0`. If a toy stops when you didn't expect it to, look here for `vrchat disconnected` or the toy disconnecting.
 
 ## Tools
 
-- **Filter:** type part of a name, such as `OGB/` for SPS or `Boop`, to show only matching values or messages.
-- **Pause:** freezes the page so you can read it. Hedon keeps working while it's paused, and resuming shows the latest values.
-- **Clear:** empties the page. Values come back as soon as they next change.
-- **Copy:** copies what's shown as text, ready to paste into a bug report or the [Discord](https://discord.gg/C8ACSGSyfq).
+- **Filter** shows only matching values or messages when you type part of a name, such as `OGB/` for SPS or `Boop`.
+- **Pause** freezes the page so you can read it. Hedon keeps working while it's paused, and resuming shows the latest values.
+- **Clear** empties the page. Values come back as soon as they next change.
+- **Copy** copies what's shown as text, ready to paste into a bug report or the [Discord](https://discord.gg/C8ACSGSyfq).
 
 Diagnostics only runs while the page is open, so it doesn't slow Hedon down the rest of the time.

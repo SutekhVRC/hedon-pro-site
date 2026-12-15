@@ -37,9 +37,9 @@ All the addresses below are avatar parameter names. On the wire they start with 
 | `true` | **Off** | Hedon turns on and scans for toys for the [Scan time](@/guide/settings.md#scan-time) set in Settings > Toys (30 seconds by default) |
 | `false` | **On** | Hedon turns off and stops any scan in progress |
 
-Anything else does nothing: `true` while it's already on, or `false` while it's already off. That makes it safe to wire to a menu toggle.
+Anything else does nothing, like `true` while it's already on, or `false` while it's already off. That makes it safe to wire to a menu toggle.
 
-Before 0.9.0, when the app was called VibeCheck, these parameters started with `vibecheck/` instead of `hedon/` (e.g. `vibecheck/api/state`). Rename them on your avatar to the `hedon/` names above. Older versions also used `vibecheck/state` to turn the app on: use `hedon/api/state` instead.
+Before 0.9.0, when the app was called VibeCheck, these parameters started with `vibecheck/` instead of `hedon/` (e.g. `vibecheck/api/state`). Rename them on your avatar to the `hedon/` names above. Older versions also used `vibecheck/state` to turn the app on. Use `hedon/api/state` instead.
 
 ## Switch toys by anatomy
 
@@ -65,7 +65,7 @@ Vagina      Vulva       Wrist
 
 Set it to `true` to stop every toy at once, exactly like the **Stop** button in the sidebar or **Ctrl + Alt + P**. A float of `0.5` or more also counts as `true`. Works while Hedon is on.
 
-It can only stop: setting it back to `false` does nothing, so toys stay stopped until you press **Resume** in the app. That way a parameter that gets stuck or flips by accident can never start your toys again.
+It can only stop. Setting it back to `false` does nothing, so toys stay stopped until you press **Resume** in the app. That way a parameter that gets stuck or flips by accident can never start your toys again.
 
 A menu button or a "safe word" contact works well for this. More in [Panic stop](@/guide/panic-stop.md).
 

@@ -9,13 +9,13 @@ group = "Help"
 ## Problems with the app
 
 - **How do I report a bug?**
-  - Open an issue on [GitHub](https://github.com/SutekhVRC/Hedon/issues) or ask in the [Discord](https://discord.gg/C8ACSGSyfq), and attach your log file: **Settings > Troubleshooting > Logs > Open folder**, then `Hedon.log` (or `Hedon.old.log` if Hedon crashed and you've restarted it). Personal details are left out of it; see [Log files](@/guide/settings.md#log-files).
+  - Open an issue on [GitHub](https://github.com/SutekhVRC/Hedon/issues) or ask in the [Discord](https://discord.gg/C8ACSGSyfq), and attach your log file. It's in **Settings > Troubleshooting > Logs > Open folder**, called `Hedon.log` (or `Hedon.old.log` if Hedon crashed and you've restarted it). Personal details are left out of it (see [Log files](@/guide/settings.md#log-files)).
 
 - **App instantly closes/crashes when starting (Windows).**
   - You either have no WebView2 runtime installed OR your WebView2 runtime install is broken. [Install WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section), or if it shows up as installed in your program list in Control Panel, try clicking Repair on it.
 
 - **App fails to bind or seems to not receive any OSC data.**
-  - Hover the **VRChat** icon in the status bar: its light is green when VRChat's data arrives, and red when VRChat is running but nothing arrives (a yellow banner says so too).
+  - Hover the **VRChat** icon in the status bar. Its light is green when VRChat's data arrives, and red when VRChat is running but nothing arrives (a yellow banner says so too).
   - Open [Diagnostics](@/guide/diagnostics.md) (just above Settings in the sidebar) while Hedon is on. If the OSC log stays empty while you move in VRChat, nothing is reaching Hedon.
   - Make sure you don't have two instances of Hedon open at the same time!
   - In **Settings > VRChat**, check that **VRChat** shows as found (automatic mode; hover its icon). If it doesn't, make sure VRChat is running with OSC on; turning OSC off and on again in VRChat's Action Menu can help.
@@ -43,7 +43,7 @@ group = "Help"
   - Hedon stops every toy when VRChat closes or crashes, so nothing keeps running at its last level. It notices by checking VRChat's OSCQuery every few seconds; VRChat counts as gone after about 6 to 9 seconds without an answer. When VRChat is back, toys follow your avatar again. If this happens while VRChat is still running, something kept Hedon from reaching VRChat for a few seconds; please report it with your log file.
 
 - **My toys pause for a moment when I load a world or change avatar.**
-  - That's on purpose: Hedon stops toys on every avatar change, so nothing from the old avatar carries over. Loading a world reloads your avatar, so toys stop briefly, then pick up your avatar's values again.
+  - That's on purpose. Hedon stops toys on every avatar change, so nothing from the old avatar carries over. Loading a world reloads your avatar, so toys stop briefly, then pick up your avatar's values again.
 
 - **The Test button is greyed out.**
   - Testing only works for a connected toy whose motor has **Idle speed** set to 0. Hover the button to see which applies.
@@ -72,10 +72,10 @@ group = "Help"
 ## Connection issues
 
 ### No Bluetooth on my PC
-  - Use [Intiface Central](@/guide/intiface-central.md) on your phone: pair your toys with it, then set **Toy connection** to **Intiface** in **Settings > Toys** and enter the address it shows. Your phone and PC need to be on the same Wi-Fi.
+  - Use [Intiface Central](@/guide/intiface-central.md) on your phone. Pair your toys with it, then set **Toy connection** to **Intiface** in **Settings > Toys** and enter the address it shows. Your phone and PC need to be on the same Wi-Fi.
 
 ### My toys disconnected and Hedon says it lost the connection to Intiface
-  - Intiface closed, the phone went to sleep, or the Wi-Fi dropped. Hedon keeps trying to reconnect every few seconds: open Intiface and start its server again, and your toys come back.
+  - Intiface closed, the phone went to sleep, or the Wi-Fi dropped. Hedon keeps trying to reconnect every few seconds. Open Intiface and start its server again, and your toys come back.
 
 ### Common Bluetooth Issues
   - Your Bluetooth adapter may just be really weak. (Feel free to ask for Bluetooth adapter recommendations.)
@@ -98,7 +98,7 @@ group = "Help"
 
 - **My SPS 3 plug (penetrator) never makes the toy react, but sockets work.**
   - Hedon reads the plug's length from VRChat's OSCQuery, because VRChat never sends it over OSC. Make sure Hedon and VRChat are on the same computer and nothing blocks local network discovery (mDNS, used to find VRChat's OSCQuery). Turning Hedon off and on, or switching avatars, makes it look again.
-  - The same applies to an older SPS plug in an SPS 3 socket: the socket's size also comes from OSCQuery.
+  - The same applies to an older SPS plug in an SPS 3 socket, since the socket's size also comes from OSCQuery.
 
 - **My SPS Input Filter stopped matching after updating.**
   - Tags now match the socket's, plug's or touch zone's **name** (usually its menu label), not anywhere in the parameter. Change the tag to the zone's name. See [Avatar setup](@/guide/avatar-setup.md#sps-input-filter).
@@ -109,4 +109,4 @@ group = "Help"
 
   - Each feature/motor of a toy can be assigned to different OSC parameters.
   - Hedon reads float and boolean parameters for toy input.
-  - If you add a parameter to an avatar, remember to refresh VRChat's OSC config: **Settings > Troubleshooting > Reset VRChat OSC configs**, then reload your avatar.
+  - If you add a parameter to an avatar, remember to refresh VRChat's OSC config with **Settings > Troubleshooting > Reset VRChat OSC configs**, then reload your avatar.

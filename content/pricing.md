@@ -16,7 +16,7 @@ tiers = [
 ]
 
 free_line = "Your avatar's parameters and SPS/TPS, driving your toys over Bluetooth or Intiface."
-pro_line = "Everything on this site: 43 templates, poses, your voice, shockers and the stream overlay."
+pro_line = "Everything on this site, with 43 templates, poses, your voice, shockers and the stream overlay."
 # Under the Pro line, with a tick
 pro_keep = "Whatever you pay for is yours forever. Every build you get while supporting keeps working, even if you stop."
 
@@ -41,7 +41,7 @@ compare = [
 
 questions = [
   { q = "Do I need an account?", a = "No. Hedon runs on your PC and works offline." },
-  { q = "How do I unlock Pro?", a = "With a license key: run /key in the Hedon Discord and paste the key into Hedon Pro once. It's checked on your PC, and works on every PC you use." },
+  { q = "How do I unlock Pro?", a = "With a license key. Run /key in the Hedon Discord and paste the key into Hedon Pro once. It's checked on your PC, and works on every PC you use." },
   { q = "Do I keep my settings?", a = "Yes. Pro replaces the free app and keeps your toys and settings." },
   { q = "What if I stop supporting?", a = "Every build you already have keeps working, forever. You lose access to new builds until you support again.", terms = true },
   { q = "Which platforms?", a = "Windows and Linux, on PC." },

@@ -8,9 +8,9 @@ group = "Getting started"
 
 ## A quick tour
 
-The window has three parts: the **sidebar** on the left, the **main panel** on the right, and the **status bar** along the bottom.
+The window has three parts, the **sidebar** on the left, the **main panel** on the right, and the **status bar** along the bottom.
 
-Hedon says most things with icons and coloured lights rather than words: green is fine, amber is partly there, red is a problem, grey is off. **Hover any icon** for what it means.
+Hedon says most things with icons and coloured lights rather than words. Green is fine, amber is partly there, red is a problem and grey is off. **Hover any icon** for what it means.
 
 ### Sidebar
 
@@ -19,11 +19,11 @@ From top to bottom:
 - **Logo**, with the button that **collapses the sidebar** next to it.
 - **Power and Stop**, side by side:
   - **Power** (the ring) turns Hedon on or off. Its ring glows green while it's on, and part of it turns amber while Hedon reconnects.
-  - **Stop** (the square in a red ring) is the [Panic stop](@/guide/panic-stop.md): it stops every toy at once (also **Ctrl + Alt + P**). It then shows a ▶ until you click it again to resume.
-- **Toys**: every toy Hedon knows, connected ones first. A green light means connected; on the right is its battery, coloured from red to green (hover it for the exact level). Toys that aren't connected are greyed out, with a sleeping icon instead of a battery, and you can still change their settings.
-- **Look for toys**, under the toys: searches for toys. While it searches it shows the seconds left; click it again to stop.
-- **Diagnostics**: live values from VRChat. See [Diagnostics](@/guide/diagnostics.md).
-- **Settings**: opens the [Settings page](@/guide/settings.md). A small green light on its icon means an update is ready.
+  - **Stop** (the square in a red ring) is the [Panic stop](@/guide/panic-stop.md). It stops every toy at once (also **Ctrl + Alt + P**). It then shows a ▶ until you click it again to resume.
+- **Toys** lists every toy Hedon knows, connected ones first. A green light means connected; on the right is its battery, coloured from red to green (hover it for the exact level). Toys that aren't connected are greyed out, with a sleeping icon instead of a battery, and you can still change their settings.
+- **Look for toys**, under the toys, searches for toys. While it searches it shows the seconds left; click it again to stop.
+- **Diagnostics** shows live values from VRChat. See [Diagnostics](@/guide/diagnostics.md).
+- **Settings** opens the [Settings page](@/guide/settings.md). A small green light on its icon means an update is ready.
 
 Collapsed, the sidebar is a narrow bar of icons; hover one to see what it is, and click the icon at the top to expand it again. Hedon remembers which you prefer.
 
@@ -64,17 +64,17 @@ When no toys are online, the main panel shows three steps and ticks them off as 
 Then:
 
 4. **Configure your toy.** Click it in the sidebar, pick a motor tab (for example *Vibrator 1*), and add the avatar parameters it should listen to under **Input > Parameters** (float and boolean parameters work). Use **Test** at the top right to feel the motor. All of this is explained in the [Toy options](@/guide/toy-options.md).
-5. **Enable OSC in VRChat** from the Action Menu (**Options > OSC**). If you have used OSC with your avatar before, or added new parameters, VRChat needs to refresh its saved OSC config for that avatar: go to **Settings > Troubleshooting**, press **Reset** next to *Reset VRChat OSC configs* (press again to confirm), then reload your avatar.
+5. **Enable OSC in VRChat** from the Action Menu (**Options > OSC**). If you have used OSC with your avatar before, or added new parameters, VRChat needs to refresh its saved OSC config for that avatar. Go to **Settings > Troubleshooting**, press **Reset** next to *Reset VRChat OSC configs* (press again to confirm), then reload your avatar.
 6. You should be all set now. Enjoyyyyyy ;}
 
-There's nothing to set up for the connection: Hedon connects to VRChat on its own over OSCQuery, on a port of its own, so it works alongside other OSC apps. If you'd rather set the ports yourself, see [Settings > VRChat](@/guide/settings.md#vrchat).
+There's nothing to set up for the connection. Hedon connects to VRChat on its own over OSCQuery, on a port of its own, so it works alongside other OSC apps. If you'd rather set the ports yourself, see [Settings > VRChat](@/guide/settings.md#vrchat).
 
-Settings save automatically as you change them. There is no Save button: the tick in the status bar shows each save.
+Settings save automatically as you change them. There is no Save button, and the tick in the status bar shows each save.
 
 ## Tips
 
-- **Typing exact values:** every slider has its value shown next to it. Click the number to type an exact value, then press Enter. This is much easier than dragging a slider with a VR pointer.
-- **Help on any setting:** settings have short names; hover one for what it does. Settings with a full guide have a small book icon next to their name that opens the matching part of this guide.
-- **Finding a setting:** type in **Find a setting** at the top of the Settings page.
+- **Typing exact values.** Every slider has its value shown next to it. Click the number to type an exact value, then press Enter. This is much easier than dragging a slider with a VR pointer.
+- **Help on any setting.** Settings have short names, so hover one for what it does. Settings with a full guide have a small book icon next to their name that opens the matching part of this guide.
+- **Finding a setting.** Type in **Find a setting** at the top of the Settings page.
 - **If VRChat's data isn't arriving**, a yellow banner says so, with what to try. See the [FAQ](@/guide/faq.md).
-- **Changing the look:** pick a theme in **Settings > Appearance**. See [Themes](@/guide/themes.md).
+- **Changing the look.** Pick a theme in **Settings > Appearance**. See [Themes](@/guide/themes.md).
