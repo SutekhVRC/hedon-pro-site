@@ -8,7 +8,7 @@ weight = 4
 
 - **[Tini](https://vrchat.com/home/user/usr_7d526959-f3ab-4226-aa82-dba613df998e):** frontend UI mockups and testing.
 
-Thanks to Googii, Buneskapp, MikuLove, Kali and Nitro for testing and
+Thanks to Hazel, Tini for testing and
 suggestions.
 
 ## Built on
