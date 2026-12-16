@@ -2,5 +2,5 @@
     app/src/new_build.rs). Built from the changelog's pages, newest first;
     `yarn release pro` adds a page once the build is in the Discord. -#}
 {%- if pages -%}{%- set p = pages | first -%}
-{"version":{{ p.extra.version | json_encode | safe }},"date":{{ p.date | json_encode | safe }},"summary":{{ p.description | default(value="") | json_encode | safe }},"url":{{ p.permalink | json_encode | safe }}}
+{"version":{{ p.extra.version | json_encode | safe }},"date":{{ p.date | date(format="%Y-%m-%d") | json_encode | safe }},"summary":{{ p.description | default(value="") | json_encode | safe }},"url":{{ p.permalink | json_encode | safe }}}
 {%- else -%}{}{%- endif %}
