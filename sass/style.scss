@@ -116,6 +116,8 @@ footer.foot { padding: 50px var(--pad) 60px; border-top: 1px solid var(--line); 
 footer.foot .inner { display: flex; gap: 40px; flex-wrap: wrap; justify-content: space-between; }
 footer.foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
 footer.foot nav a:hover { color: var(--text); }
+/* Not open yet (Patreon, until Pro is out) */
+footer.foot nav .off { color: var(--faint); cursor: not-allowed; }
 
 /* Bigger windows get a bigger layout, in steps */
 @media (min-width: 1800px) { :root { --k: 1.12; } }
