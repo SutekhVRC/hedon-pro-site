@@ -6,20 +6,27 @@ weight = 4
 
 ## Hedon
 
-- **TutiDore:** frontend developer.
-- **[DigiGhost](https://twitter.com/digi_ghost):** commissioned artist (icons and banners).
 - **[Tini](https://vrchat.com/home/user/usr_7d526959-f3ab-4226-aa82-dba613df998e):** frontend UI mockups and testing.
-- **[The Buttplug.io developers](https://buttplug.io/),** for all their work making Bluetooth toys easier for apps to use.
 
 Thanks to Googii, Buneskapp, MikuLove, Kali and Nitro for testing and
 suggestions.
+
+## Built on
+
+Hedon builds on the work of these projects:
+
+- **[The Buttplug.io developers](https://buttplug.io/):** for all their work making Bluetooth toys easier for apps to use.
+- **[The PiShock developers](https://pishock.com/):** for the shockers and hubs Hedon works with.
+- **[The OpenShock developers](https://openshock.org/):** for their open-source shocker hubs and firmware.
+- **[VRChat](https://docs.vrchat.com/docs/osc-overview):** for OSC and OSCQuery, which let Hedon follow your avatar.
+- **[Valve](https://github.com/ValveSoftware/openvr):** for OpenVR, which the wrist panel and other SteamVR features use.
 
 ## Footage
 
 The clips and photos on this site were recorded in VRChat.
 
 - **Avatar:** The Fox moth base by Darbi is used in the avatar.
-- **Worlds:** Delta by Arty Glitch, and Avatar Testing Chamber by Ziggor.
+- **Worlds:** Delta by Artsy Glitch, and Avatar Testing Chamber by Ziggor.
 
 ## Avatar systems
 
