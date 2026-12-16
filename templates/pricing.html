@@ -37,7 +37,8 @@
       {% for t in x.tiers %}<div class="tier"><b>{{ t.name }}</b><div class="amt">{{ t.price }}</div><span>{{ t.gets }}</span></div>{% endfor %}
     </div>
     {% endif %}
-    <div class="acts"><a class="key lg" href="{{ config.extra.patreon }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15" cy="9.5" r="6.5"/><rect x="2.5" y="3" width="4" height="18" rx="1"/></svg>Support on Patreon</a><span style="color:var(--muted);font-size:15px">Coming soon</span></div>
+    {# Not open yet: the Patreon key shows, switched off, until Pro is out #}
+    <div class="acts"><span class="key lg off" aria-disabled="true" title="Hedon Pro on Patreon is coming soon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15" cy="9.5" r="6.5"/><rect x="2.5" y="3" width="4" height="18" rx="1"/></svg>Coming soon</span></div>
   </div>
   <div class="cue" aria-hidden="true">What's in each<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></div>
 </div>

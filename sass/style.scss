@@ -37,6 +37,10 @@ img, video { display: block; max-width: 100%; }
 .key:active { transform: translateY(1px); }
 .key svg { width: calc(17px * var(--k)); height: calc(17px * var(--k)); color: var(--pink); flex: none; }
 .key.lg { padding: calc(15px * var(--k)) calc(22px * var(--k)); font-size: calc(16px * var(--k)); border-radius: calc(11px * var(--k)); }
+/* A key that can't be pressed yet (Patreon, until Pro is out) */
+.key.off { cursor: not-allowed; opacity: .55; }
+.key.off:hover { background: var(--raised); }
+.key.off:active { transform: none; }
 .link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--muted); transition: color .2s; }
 .link:hover { color: var(--text); }
 .link svg { width: 15px; height: 15px; }
