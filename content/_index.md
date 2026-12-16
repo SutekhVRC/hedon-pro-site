@@ -8,7 +8,7 @@ description = "Build your own interactions for your avatar in VRChat, or start f
 headline = "Spice up your interactions!"
 lead = "A headpat, an order to kneel, a world loading. Your toys, your shocker and your stream answer, live."
 soon = "Coming soon for Windows and Linux"
-close_title = "Be there when it's released!"
+close_title = "Join the community!"
 close_text = "Join the Discord to follow updates and get notified when it's released."
 
 # What else it does, beside the templates. `clip` is a file in
