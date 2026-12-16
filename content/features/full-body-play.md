@@ -20,7 +20,8 @@ line = "Plus a panel on your wrist in VR."
 tags = ["Kneeling", "Bowing", "Hands behind your head", "Staying put"]
 +++
 
-Pro works with SteamVR on Windows and Linux.
+Pro works with SteamVR on Windows and Linux, and can start and close
+with it.
 
 ## On your wrist
 

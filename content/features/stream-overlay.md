@@ -30,5 +30,5 @@ going on, on a see-through background.
   events.
 
 Make an overlay per Browser Source and place them apart. The link never
-changes, so change the look in Hedon, and OBS follows straight away. It's
+changes, so change the look in Hedon, and OBS follows immediately. It's
 only reachable from your own computer.

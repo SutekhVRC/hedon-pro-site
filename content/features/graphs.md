@@ -28,16 +28,16 @@ you make your own, or start from a template.
 ## Templates
 
 Pick one, choose what starts it (a parameter, a PhysBone, SPS or TPS,
-your voice, how you move) and what it drives (a toy, a shocker), and it
-runs. The rest is tucked into one box with a few knobs, like how long, how
-strong and how often.
+your voice, how you move) and what it drives (a toy, a shocker, your
+avatar, or more than one of each), and it runs. The rest is tucked into
+one box with a few knobs, like how long, how strong and how often.
 
 - **SPS and touch:** slow burns, edge and deny, twenty strokes, roulette, headpats,
   a leash that hums when it's pulled.
 - **Voice and movement:** hold still, stay on your knees, hush, beg for it.
 - **Shocker:** warnings that turn into consequences, countdowns to kneel,
-  freeze, silenced, three strikes. Beeps and vibrations as they come; shocks
-  only if you build them in.
+  freeze, silenced, three strikes. They beep and vibrate as they come,
+  and shock only once you set a step to Shock.
 - **Stream:** meters and pop-ups for your viewers.
 - **In VR:** hands behind your head, bound hands, stay put, bow down.
 
