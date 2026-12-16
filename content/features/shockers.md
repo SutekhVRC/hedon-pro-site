@@ -32,7 +32,7 @@ internet for this.
 - Nothing reaches a shocker until you **arm** it, and it starts unarmed
   every time.
 - **Stop** (in the app, on a hotkey, or on your wrist in VR) stops toys and
-  shockers at once.
+  shockers immediately.
 - Shocks can be switched off for a shocker entirely, and then only beeps and
   vibrations reach it.
 

@@ -9,7 +9,7 @@ headline = "Spice up your interactions!"
 lead = "A headpat, an order to kneel, a world loading. Your toys, your shocker and your stream answer, live."
 soon = "Coming soon for Windows and Linux"
 close_title = "Be there when it's out."
-close_text = "Join the Discord to follow updates and hear when it's released."
+close_text = "Join the Discord to follow updates and get notified when it's released."
 
 # What else it does, beside the templates. `clip` is a file in
 # static/videos (its poster is the same name in static/images/clips), and
@@ -35,7 +35,7 @@ name = "Your shockers."
 clip = "shockers.mp4"
 tag = "PiShock and OpenShock"
 line = "Hubs over USB. Nothing over the internet."
-facts = ["Limits only you can change, in the app", "Starts unarmed, every time", "One press stops toys and shockers at once"]
+facts = ["Limits only you can change, in the app", "Starts unarmed, every time", "One press stops toys and shockers immediately"]
 page = "@/features/shockers.md"
 
 [[extra.feats]]
@@ -43,7 +43,7 @@ name = "Your stream."
 clip = "stream-overlay.mp4"
 tag = "Stream overlay"
 line = "Bars, pop-ups and stats, as a Browser Source in OBS."
-facts = ["Bars from your graphs, like Begging, Edge and Strikes", "Pop-ups when a shocker beeps, vibrates or shocks", "Change the look in Hedon, OBS follows at once"]
+facts = ["Bars from your graphs, like Begging, Edge and Strikes", "Pop-ups when a shocker beeps, vibrates or shocks", "Change the look in Hedon, OBS follows immediately"]
 page = "@/features/stream-overlay.md"
 
 [[extra.feats]]
@@ -51,6 +51,6 @@ name = "Your voice."
 clip = "voice.mp4"
 tag = "Voice in VRChat"
 line = "Begging, going quiet, getting loud, being muted. Your voice is an input."
-facts = ["Beg for it, Silenced, Hush, Loud mouth", "How loud counts is yours to set", "Muted in VRChat counts too"]
+facts = ["Beg for it, Silenced, Hush, Loud mouth", "You set what counts as quiet or loud", "Muted in VRChat counts too"]
 page = "@/templates.md"
 +++
