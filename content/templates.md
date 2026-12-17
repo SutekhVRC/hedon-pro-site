@@ -1,6 +1,6 @@
 +++
 title = "Templates"
-description = "43 ready-made games, rewards and challenges. Pick one, choose what starts it and what it drives, and it runs."
+description = "44 ready-made games, rewards and challenges. Pick one, choose what starts it and what it drives, and it runs."
 template = "templates.html"
 [extra]
 soon = true

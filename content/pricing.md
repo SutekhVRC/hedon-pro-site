@@ -16,7 +16,7 @@ tiers = [
 ]
 
 free_line = "Your avatar's parameters and SPS/TPS, driving your toys over Bluetooth or Intiface."
-pro_line = "Everything on this site, with 43 templates, poses, your voice, shockers and the stream overlay."
+pro_line = "Everything on this site, with 44 templates, poses, your voice, shockers and the stream overlay."
 # Under the Pro line, with a tick
 pro_keep = "Whatever you pay for is yours forever. Every build you get while supporting keeps working, even if you stop."
 
@@ -27,7 +27,7 @@ compare = [
   { what = "Diagnostics", free = true },
   { what = "Themes", free = true },
   { what = "Panic stop", free = true },
-  { what = "Graphs and 43 templates", free = false },
+  { what = "Graphs and 44 templates", free = false },
   { what = "SteamVR tracking: poses and trackers", free = false },
   { what = "SteamVR overlay: a panel on your wrist in VR", free = false },
   { what = "Your voice and mute in VRChat", free = false },
