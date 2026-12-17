@@ -1,7 +1,7 @@
 +++
 title = "Shockers"
 description = "PiShock and OpenShock hubs over USB, nothing over the internet. Beeps, vibrations and shocks from any graph."
-weight = 4
+weight = 5
 [extra]
 image = "images/clips/shockers.jpg"
 video = "videos/shockers.mp4"
