@@ -28,7 +28,7 @@ clip = "wrist.mp4"
 tag = "In VR"
 line = "Stop everything, arm shockers and switch graphs without taking the headset off."
 facts = ["Wakes when you look at it, fades when you don't", "Shrinks to a small tab", "Grab it to put it anywhere"]
-page = "@/guide/steamvr-overlay.md"
+page = "@/features/steamvr-overlay.md"
 
 [[extra.feats]]
 name = "Your shockers."

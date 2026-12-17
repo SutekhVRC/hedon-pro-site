@@ -29,6 +29,7 @@ compare = [
   { what = "Panic stop", free = true },
   { what = "Graphs and 43 templates", free = false },
   { what = "SteamVR tracking: poses and trackers", free = false },
+  { what = "SteamVR overlay: a panel on your wrist in VR", free = false },
   { what = "Your voice and mute in VRChat", free = false },
   { what = "VRChat events: worlds loading, players joining", free = false },
   { what = "Shockers over USB (PiShock and OpenShock)", free = false },
