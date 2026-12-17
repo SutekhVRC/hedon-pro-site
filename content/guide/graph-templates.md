@@ -8,7 +8,7 @@ soon = true
 +++
 
 Templates are ready-made graphs to play with, or to change into something
-of your own. All 43 are on the
+of your own. All 44 are on the
 [Templates](@/templates.md) page, with what it listens to, what it drives
 and what you can tune.
 

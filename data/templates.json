@@ -1100,9 +1100,81 @@
         },
         {
           "name": "Cooldown",
-          "about": "How long before the next order counts",
+          "about": "How long after an order before the next one counts. Ordering again sooner starts it over",
           "value": "90 s",
           "along": 0.136
+        },
+        {
+          "name": "First strength",
+          "about": "The first punishment's strength",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Last strength",
+          "about": "Punishments grow to this strength",
+          "value": "90%",
+          "along": 0.9
+        },
+        {
+          "name": "First length",
+          "about": "How long the first punishment lasts",
+          "value": "0.5 s",
+          "along": 0.027
+        },
+        {
+          "name": "Last length",
+          "about": "Punishments grow to this length",
+          "value": "1.5 s",
+          "along": 0.094
+        }
+      ]
+    },
+    {
+      "name": "Do as you're told",
+      "group": "Rules",
+      "about": "After a countdown it acts every 7 seconds, stronger each time, until you do what you were told, like a kiss or your hand in theirs. It stops after 8 goes, and waits 70 seconds before it can be ordered again.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "partner",
+        "contacts",
+        "safe word"
+      ],
+      "slug": "do-as-youre-told",
+      "listens": [
+        "Order (an avatar parameter)",
+        "Do this (an avatar parameter)",
+        "Let go (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Hold for",
+          "about": "How long to keep doing it to be let off",
+          "value": "1 s",
+          "along": 0.033
+        },
+        {
+          "name": "Again every",
+          "about": "Time between punishments until you do it",
+          "value": "7 s",
+          "along": 0.102
+        },
+        {
+          "name": "Gives up after",
+          "about": "Punishments before it stops by itself",
+          "value": "8 times",
+          "along": 0.368
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long after an order before the next one counts. Ordering again sooner starts it over",
+          "value": "70 s",
+          "along": 0.102
         },
         {
           "name": "First strength",
@@ -3022,9 +3094,81 @@
           },
           {
             "name": "Cooldown",
-            "about": "How long before the next order counts",
+            "about": "How long after an order before the next one counts. Ordering again sooner starts it over",
             "value": "90 s",
             "along": 0.136
+          },
+          {
+            "name": "First strength",
+            "about": "The first punishment's strength",
+            "value": "20%",
+            "along": 0.2
+          },
+          {
+            "name": "Last strength",
+            "about": "Punishments grow to this strength",
+            "value": "90%",
+            "along": 0.9
+          },
+          {
+            "name": "First length",
+            "about": "How long the first punishment lasts",
+            "value": "0.5 s",
+            "along": 0.027
+          },
+          {
+            "name": "Last length",
+            "about": "Punishments grow to this length",
+            "value": "1.5 s",
+            "along": 0.094
+          }
+        ]
+      },
+      {
+        "name": "Do as you're told",
+        "group": "Rules",
+        "about": "After a countdown it acts every 7 seconds, stronger each time, until you do what you were told, like a kiss or your hand in theirs. It stops after 8 goes, and waits 70 seconds before it can be ordered again.",
+        "tags": [
+          "obedience",
+          "punishment",
+          "partner",
+          "contacts",
+          "safe word"
+        ],
+        "slug": "do-as-youre-told",
+        "listens": [
+          "Order (an avatar parameter)",
+          "Do this (an avatar parameter)",
+          "Let go (an avatar parameter)"
+        ],
+        "drives": [
+          "Shocker: warning",
+          "Shocker: punishment"
+        ],
+        "knobs": [
+          {
+            "name": "Hold for",
+            "about": "How long to keep doing it to be let off",
+            "value": "1 s",
+            "along": 0.033
+          },
+          {
+            "name": "Again every",
+            "about": "Time between punishments until you do it",
+            "value": "7 s",
+            "along": 0.102
+          },
+          {
+            "name": "Gives up after",
+            "about": "Punishments before it stops by itself",
+            "value": "8 times",
+            "along": 0.368
+          },
+          {
+            "name": "Cooldown",
+            "about": "How long after an order before the next one counts. Ordering again sooner starts it over",
+            "value": "70 s",
+            "along": 0.102
           },
           {
             "name": "First strength",
@@ -4940,9 +5084,81 @@
         },
         {
           "name": "Cooldown",
-          "about": "How long before the next order counts",
+          "about": "How long after an order before the next one counts. Ordering again sooner starts it over",
           "value": "90 s",
           "along": 0.136
+        },
+        {
+          "name": "First strength",
+          "about": "The first punishment's strength",
+          "value": "20%",
+          "along": 0.2
+        },
+        {
+          "name": "Last strength",
+          "about": "Punishments grow to this strength",
+          "value": "90%",
+          "along": 0.9
+        },
+        {
+          "name": "First length",
+          "about": "How long the first punishment lasts",
+          "value": "0.5 s",
+          "along": 0.027
+        },
+        {
+          "name": "Last length",
+          "about": "Punishments grow to this length",
+          "value": "1.5 s",
+          "along": 0.094
+        }
+      ]
+    },
+    "do-as-youre-told": {
+      "name": "Do as you're told",
+      "group": "Rules",
+      "about": "After a countdown it acts every 7 seconds, stronger each time, until you do what you were told, like a kiss or your hand in theirs. It stops after 8 goes, and waits 70 seconds before it can be ordered again.",
+      "tags": [
+        "obedience",
+        "punishment",
+        "partner",
+        "contacts",
+        "safe word"
+      ],
+      "slug": "do-as-youre-told",
+      "listens": [
+        "Order (an avatar parameter)",
+        "Do this (an avatar parameter)",
+        "Let go (an avatar parameter)"
+      ],
+      "drives": [
+        "Shocker: warning",
+        "Shocker: punishment"
+      ],
+      "knobs": [
+        {
+          "name": "Hold for",
+          "about": "How long to keep doing it to be let off",
+          "value": "1 s",
+          "along": 0.033
+        },
+        {
+          "name": "Again every",
+          "about": "Time between punishments until you do it",
+          "value": "7 s",
+          "along": 0.102
+        },
+        {
+          "name": "Gives up after",
+          "about": "Punishments before it stops by itself",
+          "value": "8 times",
+          "along": 0.368
+        },
+        {
+          "name": "Cooldown",
+          "about": "How long after an order before the next one counts. Ordering again sooner starts it over",
+          "value": "70 s",
+          "along": 0.102
         },
         {
           "name": "First strength",
