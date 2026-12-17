@@ -10,7 +10,7 @@
     {
       "name": "Slow burn",
       "group": "Teasing",
-      "about": "Builds slowly and fades slowly, however fast they go.",
+      "about": "Builds and fades slowly, however fast they go.",
       "tags": [
         "gentle"
       ],
@@ -45,7 +45,7 @@
     {
       "name": "Afterglow",
       "group": "Teasing",
-      "about": "Three fading pulses after they pull out, if it lasted 5 seconds or more.",
+      "about": "Three fading pulses when they pull out after 5 seconds or more.",
       "tags": [
         "gentle",
         "aftercare"
@@ -160,7 +160,7 @@
     {
       "name": "On a leash",
       "group": "Teasing",
-      "about": "A low hum while your leash is held, stronger the harder it's pulled.",
+      "about": "Hums while your leash is held, stronger the harder it's pulled.",
       "tags": [
         "pet play",
         "collar"
@@ -352,7 +352,7 @@
     {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Your toy follows how hard you thrust, and every 30th is 5 seconds at full. Needs a hip tracker.",
+      "about": "Follows how hard you thrust. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -394,7 +394,7 @@
     {
       "name": "Hold still",
       "group": "Rewards",
-      "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, including your head, hands and trackers in VR.",
+      "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, in VR your head and hands too.",
       "tags": [
         "obedience",
         "patience"
@@ -438,7 +438,7 @@
     {
       "name": "Kneel for a reward",
       "group": "Rewards",
-      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing stops it.",
       "tags": [
         "obedience",
         "submission"
@@ -518,7 +518,7 @@
     {
       "name": "Hands behind your head",
       "group": "Rewards",
-      "about": "Hold your hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
+      "about": "Hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
       "tags": [
         "pose",
         "obedience"
@@ -596,7 +596,7 @@
     {
       "name": "Good pet",
       "group": "Rewards",
-      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet!' with 5 seconds at full.",
+      "about": "Purrs while you're patted. Every 10th pat is 'Good pet!' and 5 seconds at full.",
       "tags": [
         "pet play",
         "praise"
@@ -639,7 +639,7 @@
     {
       "name": "Composure",
       "group": "Rewards",
-      "about": "Hold still to fill the Composure bar, and you're rewarded when it's full. Any movement pops up 'Composure broken!'",
+      "about": "Hold still to fill the Composure bar for a reward. Moving pops up 'Composure broken!'",
       "tags": [
         "patience"
       ],
@@ -683,7 +683,7 @@
     {
       "name": "Beg for it",
       "group": "Rewards",
-      "about": "Beg to fill the Begging bar, teased a little as it rises. Fill it for 'Good job!' and 6 seconds at full.",
+      "about": "Beg to fill the Begging bar, teased as it rises. A full bar is 'Good job!' and 6 seconds at full.",
       "tags": [
         "begging",
         "voice",
@@ -739,7 +739,7 @@
     {
       "name": "Edge and deny",
       "group": "Edging and denial",
-      "about": "Deep for 8 seconds and it all stops. It comes back once you've been left alone for 4.",
+      "about": "Deep for 8 seconds and it all stops, until you've been left alone for 4.",
       "tags": [
         "tease"
       ],
@@ -780,7 +780,7 @@
     {
       "name": "Shock at the edge",
       "group": "Edging and denial",
-      "about": "Deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once you've been left alone for 4.",
+      "about": "Deep for 8 seconds sets off the shocker and stops your toy, until you've been left alone for 4.",
       "tags": [
         "punishment"
       ],
@@ -840,7 +840,7 @@
     {
       "name": "Denied",
       "group": "Edging and denial",
-      "about": "Edge and deny with an Edge bar for viewers. At 8 seconds 'Denied!' pops up and your toy stops, until you've been left alone for 4.",
+      "about": "Edge and deny, plus an Edge bar and a 'Denied!' pop-up on your stream.",
       "tags": [
         "tease"
       ],
@@ -882,7 +882,7 @@
     {
       "name": "Twenty strokes",
       "group": "Edging and denial",
-      "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets the count.",
+      "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets it.",
       "tags": [
         "counting"
       ],
@@ -929,7 +929,7 @@
     {
       "name": "Arousal meter",
       "group": "Edging and denial",
-      "about": "An Arousal bar fills while you're used and drains on a break. Your toy gets stronger as it fills, and near the top 'On the edge!' pops up.",
+      "about": "An Arousal bar fills while you're used and drains on a break. Your toy follows it, with 'On the edge!' near the top.",
       "tags": [
         "build-up"
       ],
@@ -965,7 +965,7 @@
     {
       "name": "Kneel in time",
       "group": "Rules",
-      "about": "A partner's touch starts three beeps. Be on your knees within 4.5 seconds, or else.",
+      "about": "A partner's touch starts three beeps. Kneel within 4.5 seconds, or else.",
       "tags": [
         "obedience",
         "punishment",
@@ -1011,7 +1011,7 @@
     {
       "name": "Kneel countdown",
       "group": "Rules",
-      "about": "A button starts a 10 second countdown, beeping. Kneel before it ends.",
+      "about": "A button starts a beeping 10 second countdown. Kneel before it ends.",
       "tags": [
         "obedience",
         "punishment"
@@ -1056,7 +1056,7 @@
     {
       "name": "Kneel or else",
       "group": "Rules",
-      "about": "A countdown, then it acts every 7 seconds, stronger each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+      "about": "After a countdown it acts every 7 seconds, stronger each time, until you kneel for 1.5 seconds. It stops after 8 goes.",
       "tags": [
         "obedience",
         "punishment",
@@ -1133,7 +1133,7 @@
     {
       "name": "Stay down",
       "group": "Rules",
-      "about": "Kneel for 3 seconds, then stay down. Standing up is a warning beep: get back down within 5 seconds.",
+      "about": "Kneel for 3 seconds, then stay down. Standing is a warning beep, then 5 seconds to get back down.",
       "tags": [
         "obedience",
         "punishment"
@@ -1286,7 +1286,7 @@
     {
       "name": "Keep begging",
       "group": "Rules",
-      "about": "Keep making noise. 10 seconds of quiet is a warning beep, and 15 is too long.",
+      "about": "Keep making noise. 10 seconds quiet is a warning beep, 15 is too long.",
       "tags": [
         "begging",
         "voice",
@@ -1343,7 +1343,7 @@
     {
       "name": "Watch your mouth",
       "group": "Rules",
-      "about": "Being loud is a warning beep. Every third time, a vibration instead. No shocks.",
+      "about": "Being loud is a warning beep, and every third time a vibration. No shocks.",
       "tags": [
         "voice",
         "warnings"
@@ -1392,7 +1392,7 @@
     {
       "name": "Three strikes",
       "group": "Rules",
-      "about": "Being loud is a strike and a warning beep. The third pops up 'Strike three!' with a vibration. No shocks.",
+      "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' No shocks.",
       "tags": [
         "voice",
         "warnings"
@@ -1436,7 +1436,7 @@
     {
       "name": "Bound hands",
       "group": "Rules",
-      "about": "Keep your hands together. Pulling them apart is a warning beep, then a vibration every 5 seconds until they're back. No shocks.",
+      "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. No shocks.",
       "tags": [
         "bondage",
         "pose"
@@ -1485,7 +1485,7 @@
     {
       "name": "No touching",
       "group": "Rules",
-      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, then a vibration every 4 seconds. Needs a hip tracker. No shocks.",
+      "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. No shocks.",
       "tags": [
         "bondage",
         "denial"
@@ -1534,7 +1534,7 @@
     {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Don't wander more than half a metre from your spot. A warning beep, then a vibration every 5 seconds until you're back. A partner's boop moves your spot. No shocks.",
+      "about": "Stay within half a metre of your spot. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
       "tags": [
         "bondage",
         "boop"
@@ -1632,7 +1632,7 @@
     {
       "name": "Stronger each touch",
       "group": "Chance and escalation",
-      "about": "Each touch is stronger than the last, full on the fourth. Then it starts over.",
+      "about": "Each touch is stronger than the last, full on the fourth, then it starts over.",
       "tags": [
         "build-up"
       ],
@@ -1685,7 +1685,7 @@
     {
       "name": "Worse each touch",
       "group": "Chance and escalation",
-      "about": "A beep, then 20%, 40% and 60%. It resets after 30 seconds untouched.",
+      "about": "A beep, then 20%, 40% and 60%. 30 seconds untouched resets it.",
       "tags": [
         "punishment",
         "strikes"
@@ -1736,7 +1736,7 @@
     {
       "name": "Luck of the draw",
       "group": "Chance and escalation",
-      "about": "Each touch is a vibration at a random strength, 10% to 60%, at most once every 5 seconds. No shocks.",
+      "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. No shocks.",
       "tags": [
         "random"
       ],
@@ -1777,7 +1777,7 @@
     {
       "name": "Heat",
       "group": "Chance and escalation",
-      "about": "Each touch vibrates and fills the Heat meter, and the fuller it is, the stronger the next, 10% to 60%. Left alone for 10 seconds, it cools a level at a time. No shocks.",
+      "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. No shocks.",
       "tags": [
         "meter",
         "build-up"
@@ -1838,7 +1838,7 @@
     {
       "name": "Shock roulette",
       "group": "Chance and escalation",
-      "about": "Each pull of the trigger is a click or a bang, like a six-shooter. The sixth always goes off. The bang is a vibration until you set it to Shock.",
+      "about": "Each trigger pull is a click or a bang, like a six-shooter. The sixth always fires. Bangs vibrate until you set them to Shock.",
       "tags": [
         "random",
         "risk"
@@ -1926,7 +1926,7 @@
       {
         "name": "Slow burn",
         "group": "Teasing",
-        "about": "Builds slowly and fades slowly, however fast they go.",
+        "about": "Builds and fades slowly, however fast they go.",
         "tags": [
           "gentle"
         ],
@@ -1961,7 +1961,7 @@
       {
         "name": "Afterglow",
         "group": "Teasing",
-        "about": "Three fading pulses after they pull out, if it lasted 5 seconds or more.",
+        "about": "Three fading pulses when they pull out after 5 seconds or more.",
         "tags": [
           "gentle",
           "aftercare"
@@ -2076,7 +2076,7 @@
       {
         "name": "On a leash",
         "group": "Teasing",
-        "about": "A low hum while your leash is held, stronger the harder it's pulled.",
+        "about": "Hums while your leash is held, stronger the harder it's pulled.",
         "tags": [
           "pet play",
           "collar"
@@ -2268,7 +2268,7 @@
       {
         "name": "Hip thrusts",
         "group": "Teasing",
-        "about": "Your toy follows how hard you thrust, and every 30th is 5 seconds at full. Needs a hip tracker.",
+        "about": "Follows how hard you thrust. Every 30th thrust is 5 seconds at full.",
         "tags": [
           "full body",
           "movement"
@@ -2312,7 +2312,7 @@
       {
         "name": "Hold still",
         "group": "Rewards",
-        "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, including your head, hands and trackers in VR.",
+        "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, in VR your head and hands too.",
         "tags": [
           "obedience",
           "patience"
@@ -2356,7 +2356,7 @@
       {
         "name": "Kneel for a reward",
         "group": "Rewards",
-        "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+        "about": "Kneel or crouch for 2 seconds to be rewarded. Standing stops it.",
         "tags": [
           "obedience",
           "submission"
@@ -2436,7 +2436,7 @@
       {
         "name": "Hands behind your head",
         "group": "Rewards",
-        "about": "Hold your hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
+        "about": "Hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
         "tags": [
           "pose",
           "obedience"
@@ -2514,7 +2514,7 @@
       {
         "name": "Good pet",
         "group": "Rewards",
-        "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet!' with 5 seconds at full.",
+        "about": "Purrs while you're patted. Every 10th pat is 'Good pet!' and 5 seconds at full.",
         "tags": [
           "pet play",
           "praise"
@@ -2557,7 +2557,7 @@
       {
         "name": "Composure",
         "group": "Rewards",
-        "about": "Hold still to fill the Composure bar, and you're rewarded when it's full. Any movement pops up 'Composure broken!'",
+        "about": "Hold still to fill the Composure bar for a reward. Moving pops up 'Composure broken!'",
         "tags": [
           "patience"
         ],
@@ -2601,7 +2601,7 @@
       {
         "name": "Beg for it",
         "group": "Rewards",
-        "about": "Beg to fill the Begging bar, teased a little as it rises. Fill it for 'Good job!' and 6 seconds at full.",
+        "about": "Beg to fill the Begging bar, teased as it rises. A full bar is 'Good job!' and 6 seconds at full.",
         "tags": [
           "begging",
           "voice",
@@ -2659,7 +2659,7 @@
       {
         "name": "Edge and deny",
         "group": "Edging and denial",
-        "about": "Deep for 8 seconds and it all stops. It comes back once you've been left alone for 4.",
+        "about": "Deep for 8 seconds and it all stops, until you've been left alone for 4.",
         "tags": [
           "tease"
         ],
@@ -2700,7 +2700,7 @@
       {
         "name": "Shock at the edge",
         "group": "Edging and denial",
-        "about": "Deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once you've been left alone for 4.",
+        "about": "Deep for 8 seconds sets off the shocker and stops your toy, until you've been left alone for 4.",
         "tags": [
           "punishment"
         ],
@@ -2760,7 +2760,7 @@
       {
         "name": "Denied",
         "group": "Edging and denial",
-        "about": "Edge and deny with an Edge bar for viewers. At 8 seconds 'Denied!' pops up and your toy stops, until you've been left alone for 4.",
+        "about": "Edge and deny, plus an Edge bar and a 'Denied!' pop-up on your stream.",
         "tags": [
           "tease"
         ],
@@ -2802,7 +2802,7 @@
       {
         "name": "Twenty strokes",
         "group": "Edging and denial",
-        "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets the count.",
+        "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets it.",
         "tags": [
           "counting"
         ],
@@ -2849,7 +2849,7 @@
       {
         "name": "Arousal meter",
         "group": "Edging and denial",
-        "about": "An Arousal bar fills while you're used and drains on a break. Your toy gets stronger as it fills, and near the top 'On the edge!' pops up.",
+        "about": "An Arousal bar fills while you're used and drains on a break. Your toy follows it, with 'On the edge!' near the top.",
         "tags": [
           "build-up"
         ],
@@ -2887,7 +2887,7 @@
       {
         "name": "Kneel in time",
         "group": "Rules",
-        "about": "A partner's touch starts three beeps. Be on your knees within 4.5 seconds, or else.",
+        "about": "A partner's touch starts three beeps. Kneel within 4.5 seconds, or else.",
         "tags": [
           "obedience",
           "punishment",
@@ -2933,7 +2933,7 @@
       {
         "name": "Kneel countdown",
         "group": "Rules",
-        "about": "A button starts a 10 second countdown, beeping. Kneel before it ends.",
+        "about": "A button starts a beeping 10 second countdown. Kneel before it ends.",
         "tags": [
           "obedience",
           "punishment"
@@ -2978,7 +2978,7 @@
       {
         "name": "Kneel or else",
         "group": "Rules",
-        "about": "A countdown, then it acts every 7 seconds, stronger each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+        "about": "After a countdown it acts every 7 seconds, stronger each time, until you kneel for 1.5 seconds. It stops after 8 goes.",
         "tags": [
           "obedience",
           "punishment",
@@ -3055,7 +3055,7 @@
       {
         "name": "Stay down",
         "group": "Rules",
-        "about": "Kneel for 3 seconds, then stay down. Standing up is a warning beep: get back down within 5 seconds.",
+        "about": "Kneel for 3 seconds, then stay down. Standing is a warning beep, then 5 seconds to get back down.",
         "tags": [
           "obedience",
           "punishment"
@@ -3208,7 +3208,7 @@
       {
         "name": "Keep begging",
         "group": "Rules",
-        "about": "Keep making noise. 10 seconds of quiet is a warning beep, and 15 is too long.",
+        "about": "Keep making noise. 10 seconds quiet is a warning beep, 15 is too long.",
         "tags": [
           "begging",
           "voice",
@@ -3265,7 +3265,7 @@
       {
         "name": "Watch your mouth",
         "group": "Rules",
-        "about": "Being loud is a warning beep. Every third time, a vibration instead. No shocks.",
+        "about": "Being loud is a warning beep, and every third time a vibration. No shocks.",
         "tags": [
           "voice",
           "warnings"
@@ -3314,7 +3314,7 @@
       {
         "name": "Three strikes",
         "group": "Rules",
-        "about": "Being loud is a strike and a warning beep. The third pops up 'Strike three!' with a vibration. No shocks.",
+        "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' No shocks.",
         "tags": [
           "voice",
           "warnings"
@@ -3358,7 +3358,7 @@
       {
         "name": "Bound hands",
         "group": "Rules",
-        "about": "Keep your hands together. Pulling them apart is a warning beep, then a vibration every 5 seconds until they're back. No shocks.",
+        "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. No shocks.",
         "tags": [
           "bondage",
           "pose"
@@ -3407,7 +3407,7 @@
       {
         "name": "No touching",
         "group": "Rules",
-        "about": "Keep your hands away from your hips. A hand coming close is a warning beep, then a vibration every 4 seconds. Needs a hip tracker. No shocks.",
+        "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. No shocks.",
         "tags": [
           "bondage",
           "denial"
@@ -3456,7 +3456,7 @@
       {
         "name": "Stay put",
         "group": "Rules",
-        "about": "Don't wander more than half a metre from your spot. A warning beep, then a vibration every 5 seconds until you're back. A partner's boop moves your spot. No shocks.",
+        "about": "Stay within half a metre of your spot. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
         "tags": [
           "bondage",
           "boop"
@@ -3556,7 +3556,7 @@
       {
         "name": "Stronger each touch",
         "group": "Chance and escalation",
-        "about": "Each touch is stronger than the last, full on the fourth. Then it starts over.",
+        "about": "Each touch is stronger than the last, full on the fourth, then it starts over.",
         "tags": [
           "build-up"
         ],
@@ -3609,7 +3609,7 @@
       {
         "name": "Worse each touch",
         "group": "Chance and escalation",
-        "about": "A beep, then 20%, 40% and 60%. It resets after 30 seconds untouched.",
+        "about": "A beep, then 20%, 40% and 60%. 30 seconds untouched resets it.",
         "tags": [
           "punishment",
           "strikes"
@@ -3660,7 +3660,7 @@
       {
         "name": "Luck of the draw",
         "group": "Chance and escalation",
-        "about": "Each touch is a vibration at a random strength, 10% to 60%, at most once every 5 seconds. No shocks.",
+        "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. No shocks.",
         "tags": [
           "random"
         ],
@@ -3701,7 +3701,7 @@
       {
         "name": "Heat",
         "group": "Chance and escalation",
-        "about": "Each touch vibrates and fills the Heat meter, and the fuller it is, the stronger the next, 10% to 60%. Left alone for 10 seconds, it cools a level at a time. No shocks.",
+        "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. No shocks.",
         "tags": [
           "meter",
           "build-up"
@@ -3762,7 +3762,7 @@
       {
         "name": "Shock roulette",
         "group": "Chance and escalation",
-        "about": "Each pull of the trigger is a click or a bang, like a six-shooter. The sixth always goes off. The bang is a vibration until you set it to Shock.",
+        "about": "Each trigger pull is a click or a bang, like a six-shooter. The sixth always fires. Bangs vibrate until you set them to Shock.",
         "tags": [
           "random",
           "risk"
@@ -3850,7 +3850,7 @@
     "slow-burn": {
       "name": "Slow burn",
       "group": "Teasing",
-      "about": "Builds slowly and fades slowly, however fast they go.",
+      "about": "Builds and fades slowly, however fast they go.",
       "tags": [
         "gentle"
       ],
@@ -3885,7 +3885,7 @@
     "aftershocks": {
       "name": "Afterglow",
       "group": "Teasing",
-      "about": "Three fading pulses after they pull out, if it lasted 5 seconds or more.",
+      "about": "Three fading pulses when they pull out after 5 seconds or more.",
       "tags": [
         "gentle",
         "aftercare"
@@ -4000,7 +4000,7 @@
     "leash": {
       "name": "On a leash",
       "group": "Teasing",
-      "about": "A low hum while your leash is held, stronger the harder it's pulled.",
+      "about": "Hums while your leash is held, stronger the harder it's pulled.",
       "tags": [
         "pet play",
         "collar"
@@ -4192,7 +4192,7 @@
     "thrust": {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Your toy follows how hard you thrust, and every 30th is 5 seconds at full. Needs a hip tracker.",
+      "about": "Follows how hard you thrust. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -4234,7 +4234,7 @@
     "hold-still": {
       "name": "Hold still",
       "group": "Rewards",
-      "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, including your head, hands and trackers in VR.",
+      "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, in VR your head and hands too.",
       "tags": [
         "obedience",
         "patience"
@@ -4278,7 +4278,7 @@
     "on-your-knees": {
       "name": "Kneel for a reward",
       "group": "Rewards",
-      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing up stops it.",
+      "about": "Kneel or crouch for 2 seconds to be rewarded. Standing stops it.",
       "tags": [
         "obedience",
         "submission"
@@ -4358,7 +4358,7 @@
     "hands-behind-your-head": {
       "name": "Hands behind your head",
       "group": "Rewards",
-      "about": "Hold your hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
+      "about": "Hands behind your head for 2 seconds to be rewarded. Dropping them stops it.",
       "tags": [
         "pose",
         "obedience"
@@ -4436,7 +4436,7 @@
     "good-pet": {
       "name": "Good pet",
       "group": "Rewards",
-      "about": "A purr while you're patted, and each pat fills the Good pet bar. The 10th pops up 'Good pet!' with 5 seconds at full.",
+      "about": "Purrs while you're patted. Every 10th pat is 'Good pet!' and 5 seconds at full.",
       "tags": [
         "pet play",
         "praise"
@@ -4479,7 +4479,7 @@
     "composure": {
       "name": "Composure",
       "group": "Rewards",
-      "about": "Hold still to fill the Composure bar, and you're rewarded when it's full. Any movement pops up 'Composure broken!'",
+      "about": "Hold still to fill the Composure bar for a reward. Moving pops up 'Composure broken!'",
       "tags": [
         "patience"
       ],
@@ -4523,7 +4523,7 @@
     "beg-for-it": {
       "name": "Beg for it",
       "group": "Rewards",
-      "about": "Beg to fill the Begging bar, teased a little as it rises. Fill it for 'Good job!' and 6 seconds at full.",
+      "about": "Beg to fill the Begging bar, teased as it rises. A full bar is 'Good job!' and 6 seconds at full.",
       "tags": [
         "begging",
         "voice",
@@ -4579,7 +4579,7 @@
     "edge-and-deny": {
       "name": "Edge and deny",
       "group": "Edging and denial",
-      "about": "Deep for 8 seconds and it all stops. It comes back once you've been left alone for 4.",
+      "about": "Deep for 8 seconds and it all stops, until you've been left alone for 4.",
       "tags": [
         "tease"
       ],
@@ -4620,7 +4620,7 @@
     "edge-breaker": {
       "name": "Shock at the edge",
       "group": "Edging and denial",
-      "about": "Deep for 8 seconds stops your toy and sets off the shocker. The toy comes back once you've been left alone for 4.",
+      "about": "Deep for 8 seconds sets off the shocker and stops your toy, until you've been left alone for 4.",
       "tags": [
         "punishment"
       ],
@@ -4680,7 +4680,7 @@
     "denied": {
       "name": "Denied",
       "group": "Edging and denial",
-      "about": "Edge and deny with an Edge bar for viewers. At 8 seconds 'Denied!' pops up and your toy stops, until you've been left alone for 4.",
+      "about": "Edge and deny, plus an Edge bar and a 'Denied!' pop-up on your stream.",
       "tags": [
         "tease"
       ],
@@ -4722,7 +4722,7 @@
     "earn-it": {
       "name": "Twenty strokes",
       "group": "Edging and denial",
-      "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets the count.",
+      "about": "Each stroke teases a bit more, and the 20th is 8 seconds at full. A 30 second break resets it.",
       "tags": [
         "counting"
       ],
@@ -4769,7 +4769,7 @@
     "arousal-meter": {
       "name": "Arousal meter",
       "group": "Edging and denial",
-      "about": "An Arousal bar fills while you're used and drains on a break. Your toy gets stronger as it fills, and near the top 'On the edge!' pops up.",
+      "about": "An Arousal bar fills while you're used and drains on a break. Your toy follows it, with 'On the edge!' near the top.",
       "tags": [
         "build-up"
       ],
@@ -4805,7 +4805,7 @@
     "kneel-in-time": {
       "name": "Kneel in time",
       "group": "Rules",
-      "about": "A partner's touch starts three beeps. Be on your knees within 4.5 seconds, or else.",
+      "about": "A partner's touch starts three beeps. Kneel within 4.5 seconds, or else.",
       "tags": [
         "obedience",
         "punishment",
@@ -4851,7 +4851,7 @@
     "drop-to-your-knees": {
       "name": "Kneel countdown",
       "group": "Rules",
-      "about": "A button starts a 10 second countdown, beeping. Kneel before it ends.",
+      "about": "A button starts a beeping 10 second countdown. Kneel before it ends.",
       "tags": [
         "obedience",
         "punishment"
@@ -4896,7 +4896,7 @@
     "kneel-or-else": {
       "name": "Kneel or else",
       "group": "Rules",
-      "about": "A countdown, then it acts every 7 seconds, stronger each time, until you've knelt for 1.5 seconds. It gives up after 8.",
+      "about": "After a countdown it acts every 7 seconds, stronger each time, until you kneel for 1.5 seconds. It stops after 8 goes.",
       "tags": [
         "obedience",
         "punishment",
@@ -4973,7 +4973,7 @@
     "stay-down": {
       "name": "Stay down",
       "group": "Rules",
-      "about": "Kneel for 3 seconds, then stay down. Standing up is a warning beep: get back down within 5 seconds.",
+      "about": "Kneel for 3 seconds, then stay down. Standing is a warning beep, then 5 seconds to get back down.",
       "tags": [
         "obedience",
         "punishment"
@@ -5126,7 +5126,7 @@
     "keep-begging": {
       "name": "Keep begging",
       "group": "Rules",
-      "about": "Keep making noise. 10 seconds of quiet is a warning beep, and 15 is too long.",
+      "about": "Keep making noise. 10 seconds quiet is a warning beep, 15 is too long.",
       "tags": [
         "begging",
         "voice",
@@ -5183,7 +5183,7 @@
     "watch-your-mouth": {
       "name": "Watch your mouth",
       "group": "Rules",
-      "about": "Being loud is a warning beep. Every third time, a vibration instead. No shocks.",
+      "about": "Being loud is a warning beep, and every third time a vibration. No shocks.",
       "tags": [
         "voice",
         "warnings"
@@ -5232,7 +5232,7 @@
     "three-strikes": {
       "name": "Three strikes",
       "group": "Rules",
-      "about": "Being loud is a strike and a warning beep. The third pops up 'Strike three!' with a vibration. No shocks.",
+      "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' No shocks.",
       "tags": [
         "voice",
         "warnings"
@@ -5276,7 +5276,7 @@
     "bound-hands": {
       "name": "Bound hands",
       "group": "Rules",
-      "about": "Keep your hands together. Pulling them apart is a warning beep, then a vibration every 5 seconds until they're back. No shocks.",
+      "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. No shocks.",
       "tags": [
         "bondage",
         "pose"
@@ -5325,7 +5325,7 @@
     "no-touching": {
       "name": "No touching",
       "group": "Rules",
-      "about": "Keep your hands away from your hips. A hand coming close is a warning beep, then a vibration every 4 seconds. Needs a hip tracker. No shocks.",
+      "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. No shocks.",
       "tags": [
         "bondage",
         "denial"
@@ -5374,7 +5374,7 @@
     "stay-put": {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Don't wander more than half a metre from your spot. A warning beep, then a vibration every 5 seconds until you're back. A partner's boop moves your spot. No shocks.",
+      "about": "Stay within half a metre of your spot. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
       "tags": [
         "bondage",
         "boop"
@@ -5472,7 +5472,7 @@
     "one-more-touch": {
       "name": "Stronger each touch",
       "group": "Chance and escalation",
-      "about": "Each touch is stronger than the last, full on the fourth. Then it starts over.",
+      "about": "Each touch is stronger than the last, full on the fourth, then it starts over.",
       "tags": [
         "build-up"
       ],
@@ -5525,7 +5525,7 @@
     "four-strikes": {
       "name": "Worse each touch",
       "group": "Chance and escalation",
-      "about": "A beep, then 20%, 40% and 60%. It resets after 30 seconds untouched.",
+      "about": "A beep, then 20%, 40% and 60%. 30 seconds untouched resets it.",
       "tags": [
         "punishment",
         "strikes"
@@ -5576,7 +5576,7 @@
     "luck-of-the-draw": {
       "name": "Luck of the draw",
       "group": "Chance and escalation",
-      "about": "Each touch is a vibration at a random strength, 10% to 60%, at most once every 5 seconds. No shocks.",
+      "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. No shocks.",
       "tags": [
         "random"
       ],
@@ -5617,7 +5617,7 @@
     "heat": {
       "name": "Heat",
       "group": "Chance and escalation",
-      "about": "Each touch vibrates and fills the Heat meter, and the fuller it is, the stronger the next, 10% to 60%. Left alone for 10 seconds, it cools a level at a time. No shocks.",
+      "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. No shocks.",
       "tags": [
         "meter",
         "build-up"
@@ -5678,7 +5678,7 @@
     "shock-roulette": {
       "name": "Shock roulette",
       "group": "Chance and escalation",
-      "about": "Each pull of the trigger is a click or a bang, like a six-shooter. The sixth always goes off. The bang is a vibration until you set it to Shock.",
+      "about": "Each trigger pull is a click or a bang, like a six-shooter. The sixth always fires. Bangs vibrate until you set them to Shock.",
       "tags": [
         "random",
         "risk"
