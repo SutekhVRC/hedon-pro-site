@@ -59,6 +59,8 @@
 
 <div class="build reveal" id="build">
   <svg class="wires" id="wires"></svg>
+  <!-- The app tour's arrow, pointing at the first step's button until it's clicked -->
+  <svg class="hint" id="hint" aria-hidden="true"><text class="say">Try it!</text><g class="nudge"><path class="line" pathLength="1"/><path class="head"/></g></svg>
   <div class="big">Or build your own.</div>
   <div class="node" id="nVoice" style="left:36%; top:30%"><div class="nh"><i style="background:#6fa8ff"></i>Your voice</div><div class="nb">Hears when you talk<div class="meter"><i id="mVoice"></i></div></div><span class="port o"></span></div>
   <div class="node" id="nBar" style="left:54%; top:56%"><div class="nh"><i style="background:#ffc37a"></i>Begging bar</div><div class="nb">Fills while you beg, drains when you stop<div class="meter"><i id="mBeg"></i></div></div><span class="port i"></span><span class="port o"></span></div>
@@ -104,14 +106,14 @@ const T = [
     caps: [[0, "Beg for it."], [.27, "Every word fills the bar for chat."], [.54, "Louder."], [.72, "Good job!"]],
     keys: [[0, { In: 0, Toy: 0, Bar: 0, step: 0 }], [.04, { In: 70 }], [.1, { In: 35 }], [.16, { In: 80, Bar: 12 }], [.22, { In: 40, Toy: 15, step: 1 }], [.3, { In: 85, Bar: 35, Toy: 20, step: 2 }], [.38, { In: 45, Toy: 25 }], [.46, { In: 95, Bar: 60, Toy: 35 }], [.54, { In: 60 }], [.6, { In: 100, Bar: 85, Toy: 45 }], [.7, { In: 90, Bar: 100, Toy: 50 }], [.72, { In: 0, Toy: 100, pop: "Good job!", step: 3 }], [.98, { Toy: 100 }]] },
   { name: "Silenced", clip: "silenced", mood: "Voice", used: ["In", "Shock"], in: ["Your voice", "gag on"], uses: "Avatar toggle · your voice · shocker",
-    steps: ["Gag on", "Beep: 2 s to finish", "Still talking", "It acts"],
+    steps: ["Gag on", "A beep, 2 s to finish", "Still talking", "It acts"],
     // Timed to the clip (10.6 s): gag on at 0.5 s, talking at 4 s, it acts at 5.3 s, hands over the mouth from 7 s
-    caps: [[0, "The gag goes on."], [.14, "One beep: two seconds to finish."], [.36, "Still talking?"], [.5, "It buzzes."], [.66, "Quiet now."]],
+    caps: [[0, "The gag goes on."], [.14, "One beep. Two seconds to finish."], [.36, "Still talking?"], [.5, "It buzzes."], [.66, "Quiet now."]],
     keys: [[0, { In: 0, step: 0 }], [.14, { beep: 1, step: 1 }], [.19, { beep: 0 }], [.36, { In: 70, step: 2 }], [.41, { In: 30 }], [.46, { In: 90 }], [.5, { vib: 1, step: 3 }], [.6, { vib: 0 }], [.62, { In: 40 }], [.66, { In: 0 }]] },
   { name: "Denied", clip: "denied", mood: "Edging", used: ["Toy", "Stream"], bar: "Edge", uses: "SPS / TPS · toy · stream overlay",
     steps: ["Deep, with SPS", "The Edge bar fills", "Denied!", "Back after 4 s"],
     // Timed to the clip (9.2 s): building from 2 s, cut off at 5 s, again at 6.5 s
-    caps: [[0, "Your partner keeps going."], [.22, "The Edge bar fills for chat."], [.54, "Eight seconds: denied."], [.71, "Left alone for four, it comes back."]],
+    caps: [[0, "Your partner keeps going."], [.22, "The Edge bar fills for chat."], [.54, "Eight seconds. Denied."], [.71, "Left alone for four, it comes back."]],
     keys: [[0, { Toy: 70, Bar: 0, step: 0 }], [.22, { Toy: 90, step: 1 }], [.52, { Bar: 100, Toy: 95 }], [.54, { Toy: 0, pop: "Denied!", step: 2 }], [.71, { Bar: 0, Toy: 0, step: 3 }], [.82, { Toy: 60 }]] },
   { name: "On a leash", clip: "leash", mood: "Cute", used: ["In", "Toy"], in: ["Leash", "held"], uses: "PhysBone · toy",
     steps: ["Leash held", "A low hum", "Harder pulls, more"],
@@ -119,7 +121,7 @@ const T = [
     caps: [[0, "Someone takes your leash."], [.22, "A low hum."], [.37, "Pull harder, and it answers."], [.76, "Come along."]],
     keys: [[0, { In: 0, Toy: 0, step: 0 }], [.19, { In: 20, Toy: 15, step: 1 }], [.33, { In: 25, Toy: 18 }], [.37, { In: 80, Toy: 75, step: 2 }], [.45, { In: 30, Toy: 30 }], [.7, { In: 25, Toy: 20 }], [.76, { In: 100, Toy: 95 }], [.88, { In: 60, Toy: 55 }]] },
   { name: "Loading tease", clip: "loading", mood: "Fun", used: ["Toy"], uses: "VRChat world events · toy",
-    steps: ["A world loads", "Slow waves", "Loaded: it stops"],
+    steps: ["A world loads", "Slow waves", "Loaded, it stops"],
     // Timed to the clip (12.6 s): the load starts at 1.2 s and ends at 8.8 s; a wave every 4 s
     caps: [[0, "You hop to a new world."], [.12, "The loading screen is a treat."], [.7, "Loaded. Hop again?"]],
     keys: [[0, { Toy: 0, step: 0 }], [.1, { Toy: 0, step: 1 }], [.22, { Toy: 75 }], [.38, { Toy: 20 }], [.54, { Toy: 75 }], [.68, { Toy: 30 }], [.7, { Toy: 0, step: 2 }]] },
@@ -261,7 +263,7 @@ feat(0); requestAnimationFrame(fTick);
 
 /* The lesson: build Beg for it on the canvas (the real template, simplified) */
 const STEPS = [
-  { t: "Something happens", p: "Start with what starts it: your voice. Hedon hears when you talk.", b: "Add Your voice", show: [] },
+  { t: "Something happens", p: "Every graph starts with something that happens. Here it's your voice, so Hedon hears when you talk.", b: "Add Your voice", show: [] },
   { t: "Keep score", p: "Hold to beg and watch your voice. Then add a bar that fills while you keep begging and drains when you go quiet.", b: "Add the Begging bar", show: ["nVoice"], tryIt: true },
   { t: "Tease", p: "Beg to fill the bar. Then wire it to Nora, so the fuller it gets, the more she teases.", b: "Wire it to Nora", show: ["nVoice", "nBar"], wires: ["w1"], tryIt: true },
   { t: "Give a reward", p: "Fill it well enough and it's six seconds at full, with chat watching the bar on stream.", b: "Add the reward", show: ["nVoice", "nBar", "nToy"], wires: ["w1", "w2"], tryIt: true },
@@ -285,6 +287,30 @@ function lesson(i) {
   const draw = () => { wires(); document.querySelectorAll("#wires path").forEach((p) => p.classList.toggle("in", (s.wires || []).includes(p.id))); };
   draw(); setTimeout(draw, 380);
 }
+/* The first step's button doesn't look like one to everybody: an arrow
+   draws itself onto it when the section comes into view, and nudges it
+   until it's clicked (once, then it's gone for good) */
+let pointed = false;
+function hint() {
+  const h = $("hint");
+  if (pointed || ts !== 0) { h.classList.remove("on"); return; }
+  const c = $("build").getBoundingClientRect(), b = $("tDo").getBoundingClientRect();
+  // A short hook from "Try it!", above and to the right of the button:
+  // down first, then left, stopping in the space just past it
+  const e = [b.right - c.left + 8, b.top - c.top + b.height / 2];
+  const s = [e[0] + 48, e[1] - 40];
+  const c1 = [s[0], s[1] + 34];
+  const c2 = [e[0] + 26, e[1]];
+  const a = Math.atan2(e[1] - c2[1], e[0] - c2[0]);
+  const wing = (t) => `${e[0] - 8 * Math.cos(a + t)} ${e[1] - 8 * Math.sin(a + t)}`;
+  h.querySelector(".line").setAttribute("d", `M${s[0]} ${s[1]}C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${e[0]} ${e[1]}`);
+  h.querySelector(".head").setAttribute("d", `M${wing(.55)}L${e[0]} ${e[1]}L${wing(-.55)}`);
+  const say = h.querySelector(".say");
+  say.setAttribute("x", s[0]); say.setAttribute("y", s[1] - 9);
+  h.style.setProperty("--nx", `${Math.cos(a) * 4}px`); h.style.setProperty("--ny", `${Math.sin(a) * 4}px`);
+}
+new IntersectionObserver(([e]) => { if (e.isIntersecting) { hint(); $("hint").classList.add("on"); } }, { threshold: .5 }).observe($("build"));
+$("tDo").addEventListener("click", () => { pointed = true; hint(); });
 $("tDo").onclick = () => { if (ts === STEPS.length - 1) { fill = 0; reward = 0; earned = false; lesson(0); } else lesson(ts + 1); };
 $("tBack").onclick = () => lesson(Math.max(0, ts - 1));
 // Hold the key to beg; let go and the bar drains
@@ -307,6 +333,6 @@ function tick(now) {
 }
 requestAnimationFrame(tick);
 lesson(0);
-addEventListener("resize", () => lesson(ts));
+addEventListener("resize", () => { lesson(ts); hint(); });
 </script>
 {% endblock scripts %}
