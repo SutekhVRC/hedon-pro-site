@@ -84,6 +84,12 @@ group = "Help"
   - Windows updates will sometimes re-enable previously disabled devices. So if you disabled your onboard Bluetooth before and are having issues where toys disconnect, you may need to re-disable your onboard Bluetooth.
   - Windows only supports the use of 1 generic Bluetooth interface at a time.
 
+### Linux: a toy that should connect won't, or keeps dropping
+  - Linux (BlueZ) keeps every Bluetooth adapter on at once, so a USB dongle and your motherboard's onboard Bluetooth are both there. Hedon uses only one of them, the first one the system lists, and that can change from one start to the next. So it may not be the adapter you expect, and toys can connect fine one day and not the next.
+  - If you added a dongle and a toy still won't connect (it's found, then drops within a second or two), Hedon is probably on the onboard adapter. Run `bluetoothctl list` to see your adapters.
+  - Onboard Bluetooth usually needs the screw-on antenna that came with your motherboard, on the back panel. Without it, the onboard adapter barely hears your toys. If you use ethernet, it's easy to never attach it. Attaching it can be the whole fix.
+  - Or turn the onboard adapter off, so only the dongle is used. `rfkill list` shows your Bluetooth adapters by number (`hci0`, `hci1`). `rfkill block <number>` turns one off until the next restart, and `rfkill unblock <number>` turns it back on.
+
 ## Avatar issues
 
 - **My SPS 3 plug (penetrator) never makes the toy react, but sockets work.**

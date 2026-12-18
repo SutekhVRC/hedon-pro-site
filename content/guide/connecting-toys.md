@@ -49,4 +49,5 @@ Notes:
 - [Motherboard integrated Bluetooth radios interfering](https://kb.plugable.com/bluetooth-adapter/your-computer-has-had-a-different-bluetooth-adapter-previously-or-has-a-built-in-adapter)
 - Windows only supports the use of 1 generic Bluetooth interface at a time.
 - [Windows OS only supports the use of 1 Bluetooth radio](https://docs.microsoft.com/en-us/windows-hardware/drivers/bluetooth/bluetooth-faq#how-many-bluetooth-radios-can-windows-support)
+- On Linux, every adapter stays on at once, and Hedon uses the first one the system lists, which can change between starts. If a toy should connect through your dongle but doesn't, Hedon is probably using the onboard adapter, or the onboard adapter has no antenna attached. See [the FAQ](@/guide/faq.md#linux-a-toy-that-should-connect-won-t-or-keeps-dropping).
 - Sometimes the NIC's SoC will die or bug, if you suspect this to be the case power down your PC completely and turn off the PSU and unplug it. Then press the power button for around 30 seconds. For example, this happens with MediaTek onboard wireless/bluetooth adapters for certain motherboards...
