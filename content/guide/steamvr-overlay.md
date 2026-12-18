@@ -75,9 +75,13 @@ this avatar or for all of them.
 
 The minimise button shrinks the panel to a small round **Hedon mark**. It
 glows while Hedon is on and is grey while it's off. To open the panel
-again, touch the mark with your other controller for a moment (**Touch to
-open** sets how long). Turn on **Minimized** to have the panel start that
-way.
+again, point at the mark with your other controller and press the
+**trigger**. The pointer shows as you get close, and the mark brightens with
+a light buzz once you're on it.
+
+You can also touch the mark with your other controller for a moment.
+**Touch to open** sets how long, or turn it off so only pointing opens it.
+Turn on **Minimized** to have the panel start that way.
 
 ## Starting and closing with SteamVR
 
