@@ -230,6 +230,78 @@
       ]
     },
     {
+      "name": "Strip tease",
+      "group": "Teasing",
+      "about": "Being touched takes your clothes off, a piece every 20 seconds. Left alone for a minute, you're dressed again.",
+      "tags": [
+        "clothes",
+        "avatar",
+        "build-up"
+      ],
+      "slug": "strip-tease",
+      "listens": [
+        "Touch (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Undressed bar",
+        "First piece (an avatar parameter)",
+        "Second piece (an avatar parameter)",
+        "Last piece (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Touch time per piece",
+          "about": "How long you're touched before each piece comes off",
+          "value": "20 s",
+          "along": 0.138
+        },
+        {
+          "name": "Dress again after",
+          "about": "Left alone this long, all your clothes come back",
+          "value": "60 s",
+          "along": 0.092
+        }
+      ]
+    },
+    {
+      "name": "Marked",
+      "group": "Teasing",
+      "about": "Each spank makes a mark on your avatar a little stronger. It fades slowly once they stop.",
+      "tags": [
+        "spanking",
+        "avatar",
+        "marks"
+      ],
+      "slug": "marked",
+      "listens": [
+        "Spank (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Marks bar",
+        "Mark (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Spanks to full",
+          "about": "How many spanks make the mark as strong as it gets",
+          "value": "8",
+          "along": 0.241
+        },
+        {
+          "name": "Fades after",
+          "about": "Left alone this long, the mark starts to fade",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Fade speed",
+          "about": "How long each spank's worth of mark takes to fade",
+          "value": "6 s",
+          "along": 0.085
+        }
+      ]
+    },
+    {
       "name": "Loading tease",
       "group": "Teasing",
       "about": "Slow waves while a world loads.",
@@ -1305,6 +1377,48 @@
       ]
     },
     {
+      "name": "Lose a layer",
+      "group": "Rules",
+      "about": "While a toggle is on, don't move. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
+      "tags": [
+        "clothes",
+        "avatar",
+        "movement",
+        "obedience"
+      ],
+      "slug": "lose-a-layer",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How fast you move"
+      ],
+      "drives": [
+        "Stream overlay: the Layers lost bar",
+        "First piece (an avatar parameter)",
+        "Second piece (an avatar parameter)",
+        "Last piece (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Time to freeze",
+          "about": "How long you have to stop moving",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Moving",
+          "about": "Faster than this counts as moving",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between pieces",
+          "value": "5 s",
+          "along": 0.068
+        }
+      ]
+    },
+    {
       "name": "Silenced",
       "group": "Rules",
       "about": "While a gag or other toggle is on, don't talk. A beep, then 2 seconds to finish.",
@@ -1352,6 +1466,50 @@
           "about": "How long the shocker acts",
           "value": "0.5 s",
           "along": 0.027
+        }
+      ]
+    },
+    {
+      "name": "Gagged",
+      "group": "Rules",
+      "about": "Being loud is a strike. The third puts your gag on for 30 seconds.",
+      "tags": [
+        "gag",
+        "voice",
+        "avatar"
+      ],
+      "slug": "gag-on",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Stream overlay: the Strikes bar",
+        "Gag (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Loud",
+          "about": "How loud is too loud",
+          "value": "35%",
+          "along": 0.35
+        },
+        {
+          "name": "Cooldown",
+          "about": "Talking on counts as another strike after this long",
+          "value": "10 s",
+          "along": 0.123
+        },
+        {
+          "name": "Strikes",
+          "about": "How many strikes until the gag goes on",
+          "value": "3",
+          "along": 0.222
+        },
+        {
+          "name": "Gag time",
+          "about": "How long the gag stays on",
+          "value": "30 s",
+          "along": 0.042
         }
       ]
     },
@@ -2214,6 +2372,78 @@
             "about": "How strong the toy goes at most",
             "value": "100%",
             "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Strip tease",
+        "group": "Teasing",
+        "about": "Being touched takes your clothes off, a piece every 20 seconds. Left alone for a minute, you're dressed again.",
+        "tags": [
+          "clothes",
+          "avatar",
+          "build-up"
+        ],
+        "slug": "strip-tease",
+        "listens": [
+          "Touch (an avatar parameter)"
+        ],
+        "drives": [
+          "Stream overlay: the Undressed bar",
+          "First piece (an avatar parameter)",
+          "Second piece (an avatar parameter)",
+          "Last piece (an avatar parameter)"
+        ],
+        "knobs": [
+          {
+            "name": "Touch time per piece",
+            "about": "How long you're touched before each piece comes off",
+            "value": "20 s",
+            "along": 0.138
+          },
+          {
+            "name": "Dress again after",
+            "about": "Left alone this long, all your clothes come back",
+            "value": "60 s",
+            "along": 0.092
+          }
+        ]
+      },
+      {
+        "name": "Marked",
+        "group": "Teasing",
+        "about": "Each spank makes a mark on your avatar a little stronger. It fades slowly once they stop.",
+        "tags": [
+          "spanking",
+          "avatar",
+          "marks"
+        ],
+        "slug": "marked",
+        "listens": [
+          "Spank (an avatar parameter)"
+        ],
+        "drives": [
+          "Stream overlay: the Marks bar",
+          "Mark (an avatar parameter)"
+        ],
+        "knobs": [
+          {
+            "name": "Spanks to full",
+            "about": "How many spanks make the mark as strong as it gets",
+            "value": "8",
+            "along": 0.241
+          },
+          {
+            "name": "Fades after",
+            "about": "Left alone this long, the mark starts to fade",
+            "value": "10 s",
+            "along": 0.153
+          },
+          {
+            "name": "Fade speed",
+            "about": "How long each spank's worth of mark takes to fade",
+            "value": "6 s",
+            "along": 0.085
           }
         ]
       },
@@ -3299,6 +3529,48 @@
         ]
       },
       {
+        "name": "Lose a layer",
+        "group": "Rules",
+        "about": "While a toggle is on, don't move. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
+        "tags": [
+          "clothes",
+          "avatar",
+          "movement",
+          "obedience"
+        ],
+        "slug": "lose-a-layer",
+        "listens": [
+          "Order (an avatar parameter)",
+          "How fast you move"
+        ],
+        "drives": [
+          "Stream overlay: the Layers lost bar",
+          "First piece (an avatar parameter)",
+          "Second piece (an avatar parameter)",
+          "Last piece (an avatar parameter)"
+        ],
+        "knobs": [
+          {
+            "name": "Time to freeze",
+            "about": "How long you have to stop moving",
+            "value": "2 s",
+            "along": 0.067
+          },
+          {
+            "name": "Moving",
+            "about": "Faster than this counts as moving",
+            "value": "10%",
+            "along": 0.1
+          },
+          {
+            "name": "Cooldown",
+            "about": "Least time between pieces",
+            "value": "5 s",
+            "along": 0.068
+          }
+        ]
+      },
+      {
         "name": "Silenced",
         "group": "Rules",
         "about": "While a gag or other toggle is on, don't talk. A beep, then 2 seconds to finish.",
@@ -3346,6 +3618,50 @@
             "about": "How long the shocker acts",
             "value": "0.5 s",
             "along": 0.027
+          }
+        ]
+      },
+      {
+        "name": "Gagged",
+        "group": "Rules",
+        "about": "Being loud is a strike. The third puts your gag on for 30 seconds.",
+        "tags": [
+          "gag",
+          "voice",
+          "avatar"
+        ],
+        "slug": "gag-on",
+        "listens": [
+          "Your voice"
+        ],
+        "drives": [
+          "Stream overlay: the Strikes bar",
+          "Gag (an avatar parameter)"
+        ],
+        "knobs": [
+          {
+            "name": "Loud",
+            "about": "How loud is too loud",
+            "value": "35%",
+            "along": 0.35
+          },
+          {
+            "name": "Cooldown",
+            "about": "Talking on counts as another strike after this long",
+            "value": "10 s",
+            "along": 0.123
+          },
+          {
+            "name": "Strikes",
+            "about": "How many strikes until the gag goes on",
+            "value": "3",
+            "along": 0.222
+          },
+          {
+            "name": "Gag time",
+            "about": "How long the gag stays on",
+            "value": "30 s",
+            "along": 0.042
           }
         ]
       },
@@ -4210,6 +4526,78 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        }
+      ]
+    },
+    "strip-tease": {
+      "name": "Strip tease",
+      "group": "Teasing",
+      "about": "Being touched takes your clothes off, a piece every 20 seconds. Left alone for a minute, you're dressed again.",
+      "tags": [
+        "clothes",
+        "avatar",
+        "build-up"
+      ],
+      "slug": "strip-tease",
+      "listens": [
+        "Touch (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Undressed bar",
+        "First piece (an avatar parameter)",
+        "Second piece (an avatar parameter)",
+        "Last piece (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Touch time per piece",
+          "about": "How long you're touched before each piece comes off",
+          "value": "20 s",
+          "along": 0.138
+        },
+        {
+          "name": "Dress again after",
+          "about": "Left alone this long, all your clothes come back",
+          "value": "60 s",
+          "along": 0.092
+        }
+      ]
+    },
+    "marked": {
+      "name": "Marked",
+      "group": "Teasing",
+      "about": "Each spank makes a mark on your avatar a little stronger. It fades slowly once they stop.",
+      "tags": [
+        "spanking",
+        "avatar",
+        "marks"
+      ],
+      "slug": "marked",
+      "listens": [
+        "Spank (an avatar parameter)"
+      ],
+      "drives": [
+        "Stream overlay: the Marks bar",
+        "Mark (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Spanks to full",
+          "about": "How many spanks make the mark as strong as it gets",
+          "value": "8",
+          "along": 0.241
+        },
+        {
+          "name": "Fades after",
+          "about": "Left alone this long, the mark starts to fade",
+          "value": "10 s",
+          "along": 0.153
+        },
+        {
+          "name": "Fade speed",
+          "about": "How long each spank's worth of mark takes to fade",
+          "value": "6 s",
+          "along": 0.085
         }
       ]
     },
@@ -5288,6 +5676,48 @@
         }
       ]
     },
+    "lose-a-layer": {
+      "name": "Lose a layer",
+      "group": "Rules",
+      "about": "While a toggle is on, don't move. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
+      "tags": [
+        "clothes",
+        "avatar",
+        "movement",
+        "obedience"
+      ],
+      "slug": "lose-a-layer",
+      "listens": [
+        "Order (an avatar parameter)",
+        "How fast you move"
+      ],
+      "drives": [
+        "Stream overlay: the Layers lost bar",
+        "First piece (an avatar parameter)",
+        "Second piece (an avatar parameter)",
+        "Last piece (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Time to freeze",
+          "about": "How long you have to stop moving",
+          "value": "2 s",
+          "along": 0.067
+        },
+        {
+          "name": "Moving",
+          "about": "Faster than this counts as moving",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Cooldown",
+          "about": "Least time between pieces",
+          "value": "5 s",
+          "along": 0.068
+        }
+      ]
+    },
     "silenced": {
       "name": "Silenced",
       "group": "Rules",
@@ -5336,6 +5766,50 @@
           "about": "How long the shocker acts",
           "value": "0.5 s",
           "along": 0.027
+        }
+      ]
+    },
+    "gag-on": {
+      "name": "Gagged",
+      "group": "Rules",
+      "about": "Being loud is a strike. The third puts your gag on for 30 seconds.",
+      "tags": [
+        "gag",
+        "voice",
+        "avatar"
+      ],
+      "slug": "gag-on",
+      "listens": [
+        "Your voice"
+      ],
+      "drives": [
+        "Stream overlay: the Strikes bar",
+        "Gag (an avatar parameter)"
+      ],
+      "knobs": [
+        {
+          "name": "Loud",
+          "about": "How loud is too loud",
+          "value": "35%",
+          "along": 0.35
+        },
+        {
+          "name": "Cooldown",
+          "about": "Talking on counts as another strike after this long",
+          "value": "10 s",
+          "along": 0.123
+        },
+        {
+          "name": "Strikes",
+          "about": "How many strikes until the gag goes on",
+          "value": "3",
+          "along": 0.222
+        },
+        {
+          "name": "Gag time",
+          "about": "How long the gag stays on",
+          "value": "30 s",
+          "along": 0.042
         }
       ]
     },
