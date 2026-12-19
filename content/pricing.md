@@ -24,10 +24,17 @@ pro_keep = "Whatever you pay for is yours forever. Every build you get while sup
 compare = [
   { what = "Your avatar's parameters, SPS and TPS", free = true },
   { what = "Toys over Bluetooth or Intiface Central", free = true },
+  { what = "Smooth, rate and constant modes for every motor", free = true },
+  { what = "Different toys for different sockets and plugs", free = true },
+  { what = "Control Hedon from your avatar, toys by anatomy, batteries on your avatar", free = true },
+  { what = "OSCQuery, so it works alongside other OSC apps", free = true },
   { what = "Diagnostics", free = true },
   { what = "Themes", free = true },
   { what = "Panic stop", free = true },
+  { what = "Windows and Linux, offline, no account", free = true },
   { what = "Graphs and 44 templates", free = false },
+  { what = "Avatar setup help that finds your zones and suggests a system", free = false },
+  { what = "PhysBones as inputs, like grabbing a tail or ear", free = false },
   { what = "SteamVR tracking: poses and trackers", free = false },
   { what = "SteamVR overlay: a panel on your wrist in VR", free = false },
   { what = "Your voice and mute in VRChat", free = false },
@@ -35,9 +42,8 @@ compare = [
   { what = "Shockers over USB (PiShock and OpenShock)", free = false },
   { what = "Stream overlay", free = false },
   { what = "Custom OSC outputs", free = false },
-  { what = "Pattern recording", free = false },
+  { what = "Patterns like waves, pulses and heartbeat, or record your own", free = false },
   { what = "Avatar profiles", free = false },
-  { what = "Quality-of-life extras", free = false },
 ]
 
 questions = [
