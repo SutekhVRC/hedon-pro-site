@@ -109,4 +109,4 @@ change means you accept the new terms.
 ## Contact
 
 Questions about these terms? Ask in the
-[Discord](https://discord.gg/C8ACSGSyfq).
+[Discord](https://discord.gg/DSRCbxCnk9).

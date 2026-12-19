@@ -9,7 +9,7 @@ group = "Help"
 ## Problems with the app
 
 - **How do I report a bug?**
-  - Open an issue on [GitHub](https://github.com/SutekhVRC/Hedon/issues) or ask in the [Discord](https://discord.gg/C8ACSGSyfq), and attach your log file. It's in **Settings > Troubleshooting > Logs > Open folder**, called `Hedon.log` (or `Hedon.old.log` if Hedon crashed and you've restarted it). Personal details are left out of it (see [Log files](@/guide/settings.md#log-files)).
+  - Open an issue on [GitHub](https://github.com/SutekhVRC/Hedon/issues) or ask in the [Discord](https://discord.gg/DSRCbxCnk9), and attach your log file. It's in **Settings > Troubleshooting > Logs > Open folder**, called `Hedon.log` (or `Hedon.old.log` if Hedon crashed and you've restarted it). Personal details are left out of it (see [Log files](@/guide/settings.md#log-files)).
 
 - **App instantly closes/crashes when starting (Windows).**
   - You either have no WebView2 runtime installed OR your WebView2 runtime install is broken. [Install WebView2](https://developer.microsoft.com/en-us/microsoft-edge/webview2/#download-section), or if it shows up as installed in your program list in Control Panel, try clicking Repair on it.

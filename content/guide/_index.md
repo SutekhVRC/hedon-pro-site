@@ -32,5 +32,5 @@ When no toys are connected, the app's home screen shows these steps as a
 checklist that ticks itself off as you go.
 
 Having problems? Try the [FAQ](@/guide/faq.md), or
-[ask in the Discord](https://discord.gg/C8ACSGSyfq). Attaching your
+[ask in the Discord](https://discord.gg/DSRCbxCnk9). Attaching your
 [log file](@/guide/settings.md#log-files) helps a lot when you report a bug.

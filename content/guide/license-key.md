@@ -18,7 +18,7 @@ page to enter one.
 
 1. Support Hedon Pro on [Patreon](https://www.patreon.com/SutekhVRC) and
    link your Discord account in Patreon, so you get the Pro role in the
-   [Hedon Discord](https://discord.gg/C8ACSGSyfq).
+   [Hedon Discord](https://discord.gg/DSRCbxCnk9).
 2. In the Hedon Discord, run **/key**.
 3. The reply is only shown to you, with your key as text and as a file.
 
