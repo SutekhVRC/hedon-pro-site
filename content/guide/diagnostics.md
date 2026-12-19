@@ -71,6 +71,6 @@ If a toy stops when you didn't expect it to, look here for VRChat stopping or th
 - **Filter** shows only matching lines when you type part of a name, such as `OGB/` for SPS or `Boop`.
 - **Pause** freezes the page so you can read it. Hedon keeps working while it's paused, and resuming shows the latest values.
 - **Clear** empties the page. Values come back as soon as they next change.
-- **Copy** copies what's shown as text, ready to paste into a bug report or the [Discord](https://discord.gg/DSRCbxCnk9).
+- **Copy** copies what's shown as text, ready to paste into a bug report or the [Discord](https://discord.gg/nJQ9Khd2At).
 
 Diagnostics only runs while the page is open, so it doesn't slow Hedon down the rest of the time.

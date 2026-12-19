@@ -8,7 +8,7 @@ group = "Using Hedon"
 
 Your avatar can control Hedon, not just your toys. With a few parameters you can turn Hedon on from your expression menu, switch groups of toys on and off, stop every toy in an emergency, or show a toy's battery on your avatar.
 
-The API is still young and only has a few endpoints so far. Ideas for more are welcome in the [Discord](https://discord.gg/DSRCbxCnk9).
+The API is still young and only has a few endpoints so far. Ideas for more are welcome in the [Discord](https://discord.gg/nJQ9Khd2At).
 
 ## Before you start
 

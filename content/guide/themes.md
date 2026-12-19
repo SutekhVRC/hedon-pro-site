@@ -33,4 +33,4 @@ Each theme is a single file in [`src/theme/themes/`](https://github.com/SutekhVR
 
 The full guide, including what each colour role is used for, is in [`src/theme/README.md`](https://github.com/SutekhVRC/Hedon/blob/main/src/theme/README.md).
 
-Made one you love? Show it off in the [Discord](https://discord.gg/DSRCbxCnk9) or open a pull request.
+Made one you love? Show it off in the [Discord](https://discord.gg/nJQ9Khd2At) or open a pull request.

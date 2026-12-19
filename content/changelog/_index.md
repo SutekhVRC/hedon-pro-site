@@ -7,7 +7,7 @@ generate_feeds = true
 +++
 
 Hedon Pro builds are downloaded from the
-[Discord](https://discord.gg/DSRCbxCnk9). Each build is listed here, newest
+[Discord](https://discord.gg/nJQ9Khd2At). Each build is listed here, newest
 first, and Hedon Pro tells you when there's a newer one (you can turn that
 off in **Settings > About**).
 

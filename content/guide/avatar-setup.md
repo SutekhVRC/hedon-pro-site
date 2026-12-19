@@ -72,4 +72,4 @@ Tags match the zone's name only, not the rest of the parameter. Older Hedon vers
 
 ### ?PS
 
-We want to add more penetration systems! If you are making one or know of one you want added, let us know in the [Discord](https://discord.gg/DSRCbxCnk9), or file an issue on the GitHub page!
+We want to add more penetration systems! If you are making one or know of one you want added, let us know in the [Discord](https://discord.gg/nJQ9Khd2At), or file an issue on the GitHub page!
