@@ -1,6 +1,6 @@
 +++
 title = "Hedon Pro"
-description = "Build your own interactions for your avatar in VRChat, or start from 48 ready-made templates. Plus shockers, SteamVR tracking, a stream overlay and more."
+description = "Build your own interactions for your avatar in VRChat, or start from 49 ready-made templates. Plus shockers, SteamVR tracking, a stream overlay and more."
 
 # The front page (templates/index.html): one story, from the opening clip
 # to the close. The demos' timings live in the template's script.

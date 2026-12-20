@@ -8,14 +8,14 @@ video = "videos/graphs.mp4"
 alt = "Adding the Headpats template, picking what starts it, then turning its knobs while it purrs"
 icon = '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><rect x="6" y="7" width="5" height="4" rx="1"/><rect x="13" y="14" width="5" height="4" rx="1"/><path d="M11 9c3 0 0 7 2 7"/></svg>'
 points = [
-  "48 templates, from edge and deny to kneel or else, bound hands and stay put",
+  "49 templates, from edge and deny to kneel or else, bound hands and stay put",
   "Set one up without seeing a single node, and tune it with a few knobs",
   "Logic, timers, counters, patterns and math when you want to build your own",
 ]
 soon = true
 # For the front page: a short title, one line and a few tags
 short = "Build the rules"
-line = "Or start from 48 templates and tune a few knobs."
+line = "Or start from 49 templates and tune a few knobs."
 tags = ["Timers", "Counters", "Chance", "Logic", "No wiring needed"]
 +++
 

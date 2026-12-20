@@ -424,7 +424,7 @@
     {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Follows how hard you thrust. Every 30th thrust is 5 seconds at full.",
+      "about": "Follows how hard you thrust, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -439,9 +439,9 @@
       "knobs": [
         {
           "name": "Sensitivity",
-          "about": "How strongly your thrusting turns into strength",
-          "value": "3",
-          "along": 0.263
+          "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
+          "value": "2",
+          "along": 0.273
         },
         {
           "name": "Burst every",
@@ -460,6 +460,55 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Riding",
+      "group": "Teasing",
+      "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it. Every 30th bounce is 5 seconds at full.",
+      "tags": [
+        "full body",
+        "movement"
+      ],
+      "slug": "riding",
+      "listens": [
+        "Your trackers (SteamVR)",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How strongly your riding turns into strength. Higher reaches full with gentler bounces",
+          "value": "2",
+          "along": 0.273
+        },
+        {
+          "name": "Burst every",
+          "about": "This many bounces set off a burst at full",
+          "value": "30 bounces",
+          "along": 0.128
+        },
+        {
+          "name": "Burst length",
+          "about": "How long the burst runs at full",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Down",
+          "about": "Your head below this share of your standing height counts as riding",
+          "value": "80%",
+          "along": 0.769
         }
       ]
     },
@@ -1379,7 +1428,7 @@
     {
       "name": "Lose a layer",
       "group": "Rules",
-      "about": "While a toggle is on, don't move. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
+      "about": "While a toggle is on, don't move, in VR your head and hands too. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
       "tags": [
         "clothes",
         "avatar",
@@ -1389,6 +1438,7 @@
       "slug": "lose-a-layer",
       "listens": [
         "Order (an avatar parameter)",
+        "Your trackers (SteamVR)",
         "How fast you move"
       ],
       "drives": [
@@ -1406,9 +1456,9 @@
         },
         {
           "name": "Moving",
-          "about": "Faster than this counts as moving",
-          "value": "10%",
-          "along": 0.1
+          "about": "Faster than this counts as moving: your headset, hands and trackers, and walking",
+          "value": "6%",
+          "along": 0.06
         },
         {
           "name": "Cooldown",
@@ -1764,7 +1814,7 @@
     {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Stay within half a metre of your spot. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
+      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
       "tags": [
         "bondage",
         "boop"
@@ -1772,6 +1822,7 @@
       "slug": "stay-put",
       "listens": [
         "Your spot (SteamVR)",
+        "Your spot, hip tracker (SteamVR)",
         "Move my spot (an avatar parameter)"
       ],
       "drives": [
@@ -2570,7 +2621,7 @@
       {
         "name": "Hip thrusts",
         "group": "Teasing",
-        "about": "Follows how hard you thrust. Every 30th thrust is 5 seconds at full.",
+        "about": "Follows how hard you thrust, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
         "tags": [
           "full body",
           "movement"
@@ -2585,9 +2636,9 @@
         "knobs": [
           {
             "name": "Sensitivity",
-            "about": "How strongly your thrusting turns into strength",
-            "value": "3",
-            "along": 0.263
+            "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
+            "value": "2",
+            "along": 0.273
           },
           {
             "name": "Burst every",
@@ -2606,6 +2657,55 @@
             "about": "How strong the toy goes at most",
             "value": "100%",
             "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Riding",
+        "group": "Teasing",
+        "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it. Every 30th bounce is 5 seconds at full.",
+        "tags": [
+          "full body",
+          "movement"
+        ],
+        "slug": "riding",
+        "listens": [
+          "Your trackers (SteamVR)",
+          "Your pose (SteamVR)"
+        ],
+        "drives": [
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Sensitivity",
+            "about": "How strongly your riding turns into strength. Higher reaches full with gentler bounces",
+            "value": "2",
+            "along": 0.273
+          },
+          {
+            "name": "Burst every",
+            "about": "This many bounces set off a burst at full",
+            "value": "30 bounces",
+            "along": 0.128
+          },
+          {
+            "name": "Burst length",
+            "about": "How long the burst runs at full",
+            "value": "5 s",
+            "along": 0.138
+          },
+          {
+            "name": "Strength",
+            "about": "How strong the toy goes at most",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Down",
+            "about": "Your head below this share of your standing height counts as riding",
+            "value": "80%",
+            "along": 0.769
           }
         ]
       }
@@ -3531,7 +3631,7 @@
       {
         "name": "Lose a layer",
         "group": "Rules",
-        "about": "While a toggle is on, don't move. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
+        "about": "While a toggle is on, don't move, in VR your head and hands too. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
         "tags": [
           "clothes",
           "avatar",
@@ -3541,6 +3641,7 @@
         "slug": "lose-a-layer",
         "listens": [
           "Order (an avatar parameter)",
+          "Your trackers (SteamVR)",
           "How fast you move"
         ],
         "drives": [
@@ -3558,9 +3659,9 @@
           },
           {
             "name": "Moving",
-            "about": "Faster than this counts as moving",
-            "value": "10%",
-            "along": 0.1
+            "about": "Faster than this counts as moving: your headset, hands and trackers, and walking",
+            "value": "6%",
+            "along": 0.06
           },
           {
             "name": "Cooldown",
@@ -3916,7 +4017,7 @@
       {
         "name": "Stay put",
         "group": "Rules",
-        "about": "Stay within half a metre of your spot. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
+        "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
         "tags": [
           "bondage",
           "boop"
@@ -3924,6 +4025,7 @@
         "slug": "stay-put",
         "listens": [
           "Your spot (SteamVR)",
+          "Your spot, hip tracker (SteamVR)",
           "Move my spot (an avatar parameter)"
         ],
         "drives": [
@@ -4724,7 +4826,7 @@
     "thrust": {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Follows how hard you thrust. Every 30th thrust is 5 seconds at full.",
+      "about": "Follows how hard you thrust, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -4739,9 +4841,9 @@
       "knobs": [
         {
           "name": "Sensitivity",
-          "about": "How strongly your thrusting turns into strength",
-          "value": "3",
-          "along": 0.263
+          "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
+          "value": "2",
+          "along": 0.273
         },
         {
           "name": "Burst every",
@@ -4760,6 +4862,55 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        }
+      ]
+    },
+    "riding": {
+      "name": "Riding",
+      "group": "Teasing",
+      "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it. Every 30th bounce is 5 seconds at full.",
+      "tags": [
+        "full body",
+        "movement"
+      ],
+      "slug": "riding",
+      "listens": [
+        "Your trackers (SteamVR)",
+        "Your pose (SteamVR)"
+      ],
+      "drives": [
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How strongly your riding turns into strength. Higher reaches full with gentler bounces",
+          "value": "2",
+          "along": 0.273
+        },
+        {
+          "name": "Burst every",
+          "about": "This many bounces set off a burst at full",
+          "value": "30 bounces",
+          "along": 0.128
+        },
+        {
+          "name": "Burst length",
+          "about": "How long the burst runs at full",
+          "value": "5 s",
+          "along": 0.138
+        },
+        {
+          "name": "Strength",
+          "about": "How strong the toy goes at most",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Down",
+          "about": "Your head below this share of your standing height counts as riding",
+          "value": "80%",
+          "along": 0.769
         }
       ]
     },
@@ -5679,7 +5830,7 @@
     "lose-a-layer": {
       "name": "Lose a layer",
       "group": "Rules",
-      "about": "While a toggle is on, don't move. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
+      "about": "While a toggle is on, don't move, in VR your head and hands too. Each time you do, a piece of clothing comes off. Turning it off dresses you again.",
       "tags": [
         "clothes",
         "avatar",
@@ -5689,6 +5840,7 @@
       "slug": "lose-a-layer",
       "listens": [
         "Order (an avatar parameter)",
+        "Your trackers (SteamVR)",
         "How fast you move"
       ],
       "drives": [
@@ -5706,9 +5858,9 @@
         },
         {
           "name": "Moving",
-          "about": "Faster than this counts as moving",
-          "value": "10%",
-          "along": 0.1
+          "about": "Faster than this counts as moving: your headset, hands and trackers, and walking",
+          "value": "6%",
+          "along": 0.06
         },
         {
           "name": "Cooldown",
@@ -6064,7 +6216,7 @@
     "stay-put": {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Stay within half a metre of your spot. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
+      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
       "tags": [
         "bondage",
         "boop"
@@ -6072,6 +6224,7 @@
       "slug": "stay-put",
       "listens": [
         "Your spot (SteamVR)",
+        "Your spot, hip tracker (SteamVR)",
         "Move my spot (an avatar parameter)"
       ],
       "drives": [
