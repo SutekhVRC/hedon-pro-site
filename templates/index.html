@@ -62,7 +62,7 @@
   <!-- The app tour's arrow, pointing at the first step's button until it's clicked -->
   <svg class="hint" id="hint" aria-hidden="true"><text class="say">Try it!</text><g class="nudge"><path class="line" pathLength="1"/><path class="head"/></g></svg>
   <div class="big">Or build your own.</div>
-  <div class="node" id="nVoice" style="left:36%; top:30%"><div class="nh"><i style="background:#6fa8ff"></i>Your voice</div><div class="nb">Hears when you talk<div class="meter"><i id="mVoice"></i></div></div><span class="port o"></span></div>
+  <div class="node" id="nVoice" style="left:36%; top:30%"><div class="nh"><i style="background:#6fa8ff"></i>Mic level</div><div class="nb">How loud you are<div class="meter"><i id="mVoice"></i></div></div><span class="port o"></span></div>
   <div class="node" id="nBar" style="left:54%; top:56%"><div class="nh"><i style="background:#ffc37a"></i>Begging bar</div><div class="nb">Fills while you beg, drains when you stop<div class="meter"><i id="mBeg"></i></div></div><span class="port i"></span><span class="port o"></span></div>
   <div class="node" id="nToy" style="left:76%; top:22%"><div class="nh"><i style="background:#f86878"></i>Nora</div><div class="nb">Teases, then rewards<div class="meter"><i id="mNora"></i></div></div><span class="port i"></span></div>
   <div class="node" id="nStream" style="left:78%; top:68%"><div class="nh"><i style="background:#8fdcb4"></i>Stream overlay</div><div class="nb">The bar, then "Good job!"</div><span class="port i"></span></div>
@@ -100,12 +100,12 @@ const T = [
     // Timed to the clip (11 s): booped at 2 s, beeps at 2, 3.5 and 5 s, still up at 6.5 s, down by 7.5 s
     caps: [[0, "Your partner boops your nose."], [.18, "Three beeps. Kneel."], [.47, "Still standing?"], [.59, "The collar decides."], [.66, "Down. Good."]],
     keys: [[0, { In: 100, step: 0 }], [.18, { beep: 1, step: 1 }], [.22, { beep: 0 }], [.32, { beep: 1 }], [.36, { beep: 0 }], [.45, { beep: 1 }], [.49, { beep: 0, step: 2 }], [.59, { In: 100, vib: 1, step: 3 }], [.64, { vib: 0, In: 100 }], [.69, { In: 15 }], [.94, { In: 15 }], [1, { In: 55 }]] },
-  { name: "Beg for it", clip: "beg", mood: "Submission", used: ["In", "Toy", "Stream"], in: ["Your voice", "begging"], bar: "Begging", uses: "Your voice · toy · stream overlay",
+  { name: "Beg for it", clip: "beg", mood: "Submission", used: ["In", "Toy", "Stream"], in: ["Mic level", "begging"], bar: "Begging", uses: "Mic level · toy · stream overlay",
     steps: ["Begging", "The bar fills", "A little tease", "Good job!"],
     // Timed to the clip (7.4 s): begging from the start, hands together at 2 s, leaning in at 4 s, rewarded at 5.3 s
     caps: [[0, "Beg for it."], [.27, "Every word fills the bar for chat."], [.54, "Louder."], [.72, "Good job!"]],
     keys: [[0, { In: 0, Toy: 0, Bar: 0, step: 0 }], [.04, { In: 70 }], [.1, { In: 35 }], [.16, { In: 80, Bar: 12 }], [.22, { In: 40, Toy: 15, step: 1 }], [.3, { In: 85, Bar: 35, Toy: 20, step: 2 }], [.38, { In: 45, Toy: 25 }], [.46, { In: 95, Bar: 60, Toy: 35 }], [.54, { In: 60 }], [.6, { In: 100, Bar: 85, Toy: 45 }], [.7, { In: 90, Bar: 100, Toy: 50 }], [.72, { In: 0, Toy: 100, pop: "Good job!", step: 3 }], [.98, { Toy: 100 }]] },
-  { name: "Silenced", clip: "silenced", mood: "Voice", used: ["In", "Shock"], in: ["Your voice", "gag on"], uses: "Avatar toggle · your voice · shocker",
+  { name: "Silenced", clip: "silenced", mood: "Voice", used: ["In", "Shock"], in: ["Mic level", "gag on"], uses: "Avatar toggle · mic level · shocker",
     steps: ["Gag on", "A beep, 2 s to finish", "Still talking", "It acts"],
     // Timed to the clip (10.6 s): gag on at 0.5 s, talking at 4 s, it acts at 5.3 s, hands over the mouth from 7 s
     caps: [[0, "The gag goes on."], [.14, "One beep. Two seconds to finish."], [.36, "Still talking?"], [.5, "It buzzes."], [.66, "Quiet now."]],
@@ -263,8 +263,8 @@ feat(0); requestAnimationFrame(fTick);
 
 /* The lesson: build Beg for it on the canvas (the real template, simplified) */
 const STEPS = [
-  { t: "Something happens", p: "Every graph starts with something that happens. Here it's your voice, so Hedon hears when you talk.", b: "Add Your voice", show: [] },
-  { t: "Keep score", p: "Hold to beg and watch your voice. Then add a bar that fills while you keep begging and drains when you go quiet.", b: "Add the Begging bar", show: ["nVoice"], tryIt: true },
+  { t: "Something happens", p: "Every graph starts with something that happens. Here it's your mic level, so Hedon knows when you talk.", b: "Add Mic level", show: [] },
+  { t: "Keep score", p: "Hold to beg and watch the mic level. Then add a bar that fills while you keep begging and drains when you go quiet.", b: "Add the Begging bar", show: ["nVoice"], tryIt: true },
   { t: "Tease", p: "Beg to fill the bar. Then wire it to Nora, so the fuller it gets, the more she teases.", b: "Wire it to Nora", show: ["nVoice", "nBar"], wires: ["w1"], tryIt: true },
   { t: "Give a reward", p: "Fill it well enough and it's six seconds at full, with chat watching the bar on stream.", b: "Add the reward", show: ["nVoice", "nBar", "nToy"], wires: ["w1", "w2"], tryIt: true },
   { t: "That's Beg for it.", p: "The real template, knobs and all. Beg until you've earned it. Hedon Pro has {{ tcount }} like it.", b: "Start again", show: ["nVoice", "nBar", "nToy", "nStream"], wires: ["w1", "w2", "w3"], tryIt: true },

@@ -47,10 +47,10 @@ facts = ["Bars from your graphs, like Begging, Edge and Strikes", "Pop-ups when 
 page = "@/features/stream-overlay.md"
 
 [[extra.feats]]
-name = "Your voice."
+name = "How loud you are."
 clip = "voice.mp4"
 tag = "Voice in VRChat"
-line = "Begging, going quiet, getting loud, being muted. Your voice is an input."
+line = "Begging, going quiet, getting loud, being muted. Hedon hears how loud you are, never what you say."
 facts = ["Beg for it, Silenced, Hush, Loud mouth", "You set what counts as quiet or loud", "Muted in VRChat counts too"]
 page = "@/templates.md"
 +++

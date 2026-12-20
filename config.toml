@@ -3,7 +3,7 @@ base_url = "https://hedon.sutekh.gay"
 title = "Hedon"
 # What search results and link previews show under the title (about 150
 # characters at most, or it gets cut)
-description = "Hedon connects your VRChat avatar to your toys, shocker and stream, reacting to headpats, SPS/TPS, poses and your voice. Free and open source, with Pro for supporters."
+description = "Hedon connects your VRChat avatar to your toys, shocker and stream, reacting to headpats, SPS/TPS, poses and how loud you are. Free and open source, with Pro for supporters."
 default_language = "en"
 compile_sass = true
 minify_html = true
