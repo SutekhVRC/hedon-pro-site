@@ -6,7 +6,7 @@ aliases = ["/features/in-vr/"]
 [extra]
 image = "images/clips/trackers.jpg"
 video = "videos/trackers.mp4"
-alt = "A graph reading where your hands are, from SteamVR"
+alt = "Moving with full-body tracking, arms out, a kick, arms up"
 icon = '<svg viewBox="0 0 24 24"><path d="M5.5 7.5h13a3.5 3.5 0 0 1 3.5 3.5v3.5a3.5 3.5 0 0 1-3.5 3.5h-3.8l-1.4-2.2h-2.6l-1.4 2.2H5.5A3.5 3.5 0 0 1 2 14.5V11a3.5 3.5 0 0 1 3.5-3.5z"/></svg>'
 points = [
   "Headset on or off, kneeling, bowing, hands behind your head",
