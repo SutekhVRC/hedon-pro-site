@@ -1623,7 +1623,7 @@
     {
       "name": "Watch your mouth",
       "group": "Rules",
-      "about": "Being loud is a warning beep, and every third time a vibration. No shocks.",
+      "about": "Being loud is a warning beep, and every third time a vibration. Vibrates until you set it to Shock.",
       "tags": [
         "voice",
         "warnings"
@@ -1672,7 +1672,7 @@
     {
       "name": "Three strikes",
       "group": "Rules",
-      "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' No shocks.",
+      "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' Vibrates until you set it to Shock.",
       "tags": [
         "voice",
         "warnings"
@@ -1716,7 +1716,7 @@
     {
       "name": "Bound hands",
       "group": "Rules",
-      "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. No shocks.",
+      "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "pose"
@@ -1765,7 +1765,7 @@
     {
       "name": "No touching",
       "group": "Rules",
-      "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. No shocks.",
+      "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "denial"
@@ -1814,7 +1814,7 @@
     {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
+      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "boop"
@@ -2017,7 +2017,7 @@
     {
       "name": "Luck of the draw",
       "group": "Chance and escalation",
-      "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. No shocks.",
+      "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. Vibrates until you set it to Shock.",
       "tags": [
         "random"
       ],
@@ -2058,7 +2058,7 @@
     {
       "name": "Heat",
       "group": "Chance and escalation",
-      "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. No shocks.",
+      "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. Vibrates until you set it to Shock.",
       "tags": [
         "meter",
         "build-up"
@@ -3826,7 +3826,7 @@
       {
         "name": "Watch your mouth",
         "group": "Rules",
-        "about": "Being loud is a warning beep, and every third time a vibration. No shocks.",
+        "about": "Being loud is a warning beep, and every third time a vibration. Vibrates until you set it to Shock.",
         "tags": [
           "voice",
           "warnings"
@@ -3875,7 +3875,7 @@
       {
         "name": "Three strikes",
         "group": "Rules",
-        "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' No shocks.",
+        "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' Vibrates until you set it to Shock.",
         "tags": [
           "voice",
           "warnings"
@@ -3919,7 +3919,7 @@
       {
         "name": "Bound hands",
         "group": "Rules",
-        "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. No shocks.",
+        "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. Vibrates until you set it to Shock.",
         "tags": [
           "bondage",
           "pose"
@@ -3968,7 +3968,7 @@
       {
         "name": "No touching",
         "group": "Rules",
-        "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. No shocks.",
+        "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. Vibrates until you set it to Shock.",
         "tags": [
           "bondage",
           "denial"
@@ -4017,7 +4017,7 @@
       {
         "name": "Stay put",
         "group": "Rules",
-        "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
+        "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. Vibrates until you set it to Shock.",
         "tags": [
           "bondage",
           "boop"
@@ -4222,7 +4222,7 @@
       {
         "name": "Luck of the draw",
         "group": "Chance and escalation",
-        "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. No shocks.",
+        "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. Vibrates until you set it to Shock.",
         "tags": [
           "random"
         ],
@@ -4263,7 +4263,7 @@
       {
         "name": "Heat",
         "group": "Chance and escalation",
-        "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. No shocks.",
+        "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. Vibrates until you set it to Shock.",
         "tags": [
           "meter",
           "build-up"
@@ -6025,7 +6025,7 @@
     "watch-your-mouth": {
       "name": "Watch your mouth",
       "group": "Rules",
-      "about": "Being loud is a warning beep, and every third time a vibration. No shocks.",
+      "about": "Being loud is a warning beep, and every third time a vibration. Vibrates until you set it to Shock.",
       "tags": [
         "voice",
         "warnings"
@@ -6074,7 +6074,7 @@
     "three-strikes": {
       "name": "Three strikes",
       "group": "Rules",
-      "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' No shocks.",
+      "about": "Being loud is a strike and a beep. The third is a vibration and 'Strike three!' Vibrates until you set it to Shock.",
       "tags": [
         "voice",
         "warnings"
@@ -6118,7 +6118,7 @@
     "bound-hands": {
       "name": "Bound hands",
       "group": "Rules",
-      "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. No shocks.",
+      "about": "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "pose"
@@ -6167,7 +6167,7 @@
     "no-touching": {
       "name": "No touching",
       "group": "Rules",
-      "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. No shocks.",
+      "about": "Keep your hands off your hips. Too close is a beep, then a vibration every 4 seconds. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "denial"
@@ -6216,7 +6216,7 @@
     "stay-put": {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. No shocks.",
+      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "boop"
@@ -6419,7 +6419,7 @@
     "luck-of-the-draw": {
       "name": "Luck of the draw",
       "group": "Chance and escalation",
-      "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. No shocks.",
+      "about": "Each touch is a random vibration, 10% to 60%, at most every 5 seconds. Vibrates until you set it to Shock.",
       "tags": [
         "random"
       ],
@@ -6460,7 +6460,7 @@
     "heat": {
       "name": "Heat",
       "group": "Chance and escalation",
-      "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. No shocks.",
+      "about": "Each touch fills the Heat meter and vibrates harder, 10% to 60%. It cools after 10 seconds alone. Vibrates until you set it to Shock.",
       "tags": [
         "meter",
         "build-up"
