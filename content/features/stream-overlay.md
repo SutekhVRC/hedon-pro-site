@@ -3,9 +3,9 @@ title = "Stream overlay"
 description = "Show your viewers what your toys are doing, with levels, pop-ups when a shocker fires, messages from your graphs, and stats."
 weight = 4
 [extra]
-image = "images/stream-overlay.png"
+image = "images/clips/stream-overlay.jpg"
 video = "videos/stream-overlay.mp4"
-alt = "The Stream overlay page, with a live preview"
+alt = "A headpat fills the toy's bar on the stream overlay, and pop-ups appear"
 icon = '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M12 13.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/></svg>'
 points = [
   "As many overlays as you have OBS sources",
