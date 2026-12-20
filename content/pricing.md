@@ -16,7 +16,7 @@ tiers = [
 ]
 
 free_line = "Your avatar's parameters and SPS/TPS, driving your toys over Bluetooth or Intiface."
-pro_line = "Everything on this site, with 49 templates, poses, your voice, shockers and the stream overlay."
+pro_line = "Everything in Hedon, and a lot more. See the comparison below."
 # Under the Pro line, with a tick
 pro_keep = "Whatever you pay for is yours forever. Every build you get while supporting keeps working, even if you stop."
 
@@ -37,7 +37,7 @@ compare = [
   { what = "PhysBones as inputs, like grabbing a tail or ear", free = false },
   { what = "SteamVR tracking: poses and trackers", free = false },
   { what = "SteamVR overlay: a panel on your wrist in VR", free = false },
-  { what = "Your voice and mute in VRChat", free = false },
+  { what = "How loud you are and mute in VRChat", free = false },
   { what = "VRChat events: worlds loading, players joining", free = false },
   { what = "Shockers over USB (PiShock and OpenShock)", free = false },
   { what = "Stream overlay", free = false },

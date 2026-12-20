@@ -341,7 +341,7 @@
       ],
       "slug": "loud-mouth",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Toy"
@@ -349,7 +349,7 @@
       "knobs": [
         {
           "name": "Smoothing",
-          "about": "How slowly it follows your voice: higher is calmer",
+          "about": "How slowly it follows how loud you are. Higher is calmer",
           "value": "0.4 s",
           "along": 0.071
         },
@@ -609,7 +609,7 @@
       ],
       "slug": "hush",
       "listens": [
-        "Your voice",
+        "Mic level",
         "How upright you are"
       ],
       "drives": [
@@ -812,7 +812,7 @@
       ],
       "slug": "beg-for-it",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Stream overlay: the Begging bar",
@@ -1480,7 +1480,7 @@
       "slug": "silenced",
       "listens": [
         "Gag (an avatar parameter)",
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Shocker: warning",
@@ -1530,7 +1530,7 @@
       ],
       "slug": "gag-on",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Stream overlay: the Strikes bar",
@@ -1574,7 +1574,7 @@
       ],
       "slug": "keep-begging",
       "listens": [
-        "Your voice",
+        "Mic level",
         "How upright you are"
       ],
       "drives": [
@@ -1630,7 +1630,7 @@
       ],
       "slug": "watch-your-mouth",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Shocker: warning",
@@ -1679,7 +1679,7 @@
       ],
       "slug": "three-strikes",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Stream overlay: the Strikes bar",
@@ -2538,7 +2538,7 @@
         ],
         "slug": "loud-mouth",
         "listens": [
-          "Your voice"
+          "Mic level"
         ],
         "drives": [
           "Toy"
@@ -2546,7 +2546,7 @@
         "knobs": [
           {
             "name": "Smoothing",
-            "about": "How slowly it follows your voice: higher is calmer",
+            "about": "How slowly it follows how loud you are. Higher is calmer",
             "value": "0.4 s",
             "along": 0.071
           },
@@ -2808,7 +2808,7 @@
         ],
         "slug": "hush",
         "listens": [
-          "Your voice",
+          "Mic level",
           "How upright you are"
         ],
         "drives": [
@@ -3011,7 +3011,7 @@
         ],
         "slug": "beg-for-it",
         "listens": [
-          "Your voice"
+          "Mic level"
         ],
         "drives": [
           "Stream overlay: the Begging bar",
@@ -3683,7 +3683,7 @@
         "slug": "silenced",
         "listens": [
           "Gag (an avatar parameter)",
-          "Your voice"
+          "Mic level"
         ],
         "drives": [
           "Shocker: warning",
@@ -3733,7 +3733,7 @@
         ],
         "slug": "gag-on",
         "listens": [
-          "Your voice"
+          "Mic level"
         ],
         "drives": [
           "Stream overlay: the Strikes bar",
@@ -3777,7 +3777,7 @@
         ],
         "slug": "keep-begging",
         "listens": [
-          "Your voice",
+          "Mic level",
           "How upright you are"
         ],
         "drives": [
@@ -3833,7 +3833,7 @@
         ],
         "slug": "watch-your-mouth",
         "listens": [
-          "Your voice"
+          "Mic level"
         ],
         "drives": [
           "Shocker: warning",
@@ -3882,7 +3882,7 @@
         ],
         "slug": "three-strikes",
         "listens": [
-          "Your voice"
+          "Mic level"
         ],
         "drives": [
           "Stream overlay: the Strikes bar",
@@ -4743,7 +4743,7 @@
       ],
       "slug": "loud-mouth",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Toy"
@@ -4751,7 +4751,7 @@
       "knobs": [
         {
           "name": "Smoothing",
-          "about": "How slowly it follows your voice: higher is calmer",
+          "about": "How slowly it follows how loud you are. Higher is calmer",
           "value": "0.4 s",
           "along": 0.071
         },
@@ -5011,7 +5011,7 @@
       ],
       "slug": "hush",
       "listens": [
-        "Your voice",
+        "Mic level",
         "How upright you are"
       ],
       "drives": [
@@ -5214,7 +5214,7 @@
       ],
       "slug": "beg-for-it",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Stream overlay: the Begging bar",
@@ -5882,7 +5882,7 @@
       "slug": "silenced",
       "listens": [
         "Gag (an avatar parameter)",
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Shocker: warning",
@@ -5932,7 +5932,7 @@
       ],
       "slug": "gag-on",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Stream overlay: the Strikes bar",
@@ -5976,7 +5976,7 @@
       ],
       "slug": "keep-begging",
       "listens": [
-        "Your voice",
+        "Mic level",
         "How upright you are"
       ],
       "drives": [
@@ -6032,7 +6032,7 @@
       ],
       "slug": "watch-your-mouth",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Shocker: warning",
@@ -6081,7 +6081,7 @@
       ],
       "slug": "three-strikes",
       "listens": [
-        "Your voice"
+        "Mic level"
       ],
       "drives": [
         "Stream overlay: the Strikes bar",

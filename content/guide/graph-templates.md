@@ -34,7 +34,7 @@ toy would carry on while you're being denied.
 | A template that listens to | Needs |
 |---|---|
 | SPS / TPS | An avatar with SPS or TPS |
-| Your voice, how fast you move, how upright you are | Nothing, every avatar has these |
+| How loud you are, how fast you move, how upright you are | Nothing, every avatar has these |
 | An avatar parameter (a touch, an order, a gag) | A parameter on your avatar, such as a contact |
 | A PhysBone (leash, tail) | That PhysBone, and your avatar sending its parameters |
 | SteamVR (your pose, trackers, hands) | SteamVR running; see [Full-body play](@/features/full-body-play.md) |

@@ -20,7 +20,7 @@ tags = ["Timers", "Counters", "Chance", "Logic", "No wiring needed"]
 +++
 
 A graph is boxes wired together. On the left is what Hedon listens to, a
-touch, your voice, how you move (in VRChat or SteamVR). On the right is what
+touch, how loud you are, how you move (in VRChat or SteamVR). On the right is what
 it drives, a toy, a shocker, your avatar. In between, boxes that decide
 when, how strong and for how long. Each toy's own settings are already a small graph; Pro lets
 you make your own, or start from a template.
@@ -28,7 +28,7 @@ you make your own, or start from a template.
 ## Templates
 
 Pick one, choose what starts it (a parameter, a PhysBone, SPS or TPS,
-your voice, how you move) and what it drives (a toy, a shocker, your
+how loud you are, how you move) and what it drives (a toy, a shocker, your
 avatar, or more than one of each), and it runs. The rest is tucked into
 one box with a few knobs, like how long, how strong and how often.
 
