@@ -46,7 +46,8 @@ one box with a few knobs, like how long, how strong and how often.
 Sources, logic (compare, and, or, gates, switches), events (counters,
 latches, delays, cooldowns, chance, sequences), patterns, math, and outputs
 to toys, shockers, your avatar and the stream overlay. Graphs can hold
-graphs, so a whole behaviour folds into one box.
+graphs, so a whole behaviour folds into one box. The [guide](@/guide/graphs-how-they-work.md) explains
+every box, with a [tutorial](@/guide/graphs-tutorial.md) to build your first.
 
 ## Share them
 

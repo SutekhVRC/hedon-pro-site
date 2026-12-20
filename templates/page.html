@@ -16,7 +16,7 @@
     {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
     {% if page.extra.points %}<ul class="points">{% for p in page.extra.points %}<li>{{ p }}</li>{% endfor %}</ul>{% endif %}
     {{ page.content | safe }}
-    {% if sec.extra.pro_card and page.extra.group and page.extra.group != sec.extra.pro_group %}
+    {% if sec.extra.pro_card and page.extra.group and not page.extra.group in sec.extra.pro_groups %}
     {# Free pages point at what Pro adds #}
     <div class="pro-card"><p><b>Want more from your avatar?</b> {{ sec.extra.pro_card }}</p><a class="key" href="{{ get_url(path='@/pricing.md') }}">See what's in Pro</a></div>
     {% endif %}
