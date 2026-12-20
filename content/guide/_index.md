@@ -8,7 +8,7 @@ sort_by = "weight"
 groups = ["Getting started", "Using Hedon", "Hedon Pro", "Making graphs", "Help"]
 # Pro's own groups, and the card at the end of every other guide page
 pro_groups = ["Hedon Pro", "Making graphs"]
-pro_card = "Hedon Pro adds graphs and 48 ready-made templates, poses and trackers, your voice, shockers and a stream overlay, on top of everything here."
+pro_card = "Hedon Pro adds graphs and 49 ready-made templates, poses and trackers, your voice, shockers and a stream overlay, on top of everything here."
 +++
 
 Hedon connects Bluetooth toys to your VRChat avatar using VRChat's OSC.
