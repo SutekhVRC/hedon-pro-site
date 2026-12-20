@@ -5,9 +5,9 @@ sort_by = "weight"
 [extra]
 # The topics beside each guide page, in these groups (each page names its
 # own with `group`)
-groups = ["Getting started", "Using Hedon", "Hedon Pro", "Help"]
-# Pro's own group, and the card at the end of every other guide page
-pro_group = "Hedon Pro"
+groups = ["Getting started", "Using Hedon", "Hedon Pro", "Making graphs", "Help"]
+# Pro's own groups, and the card at the end of every other guide page
+pro_groups = ["Hedon Pro", "Making graphs"]
 pro_card = "Hedon Pro adds graphs and 48 ready-made templates, poses and trackers, your voice, shockers and a stream overlay, on top of everything here."
 +++
 

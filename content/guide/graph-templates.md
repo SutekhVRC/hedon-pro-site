@@ -57,6 +57,7 @@ A template's graph opens on **Configure**, in three columns:
   remove an extra one.
 
 To change more, switch to **Edit** and open any box's settings.
+[Making graphs](@/guide/graphs-how-they-work.md) explains every box.
 
 ## Shockers
 
@@ -87,7 +88,7 @@ always within its limits.
   spare you.
 - **When VRChat closes,** toys stop and every graph starts over. So do
   counts when you turn Hedon or the graph off and on, change avatar, or
-  save a change to any graph.
+  change the graph's boxes or wires. Turning a knob in **Tune** doesn't.
 - **Loading tease runs through the load screen,** where Hedon otherwise
   stops your toys.
 
