@@ -440,8 +440,8 @@
         {
           "name": "Sensitivity",
           "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-          "value": "1.5",
-          "along": 0.182
+          "value": "3.5",
+          "along": 0.545
         },
         {
           "name": "Burst every",
@@ -2643,8 +2643,8 @@
           {
             "name": "Sensitivity",
             "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-            "value": "1.5",
-            "along": 0.182
+            "value": "3.5",
+            "along": 0.545
           },
           {
             "name": "Burst every",
@@ -4854,8 +4854,8 @@
         {
           "name": "Sensitivity",
           "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-          "value": "1.5",
-          "along": 0.182
+          "value": "3.5",
+          "along": 0.545
         },
         {
           "name": "Burst every",
