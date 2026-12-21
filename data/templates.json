@@ -424,7 +424,7 @@
     {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Follows how hard you thrust, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
+      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -440,8 +440,8 @@
         {
           "name": "Sensitivity",
           "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-          "value": "2",
-          "along": 0.273
+          "value": "1.5",
+          "along": 0.182
         },
         {
           "name": "Burst every",
@@ -460,6 +460,12 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        },
+        {
+          "name": "Follow",
+          "about": "How closely it follows each thrust. Lower pulses with every thrust, higher holds a steady level",
+          "value": "0.15 s",
+          "along": 0.105
         }
       ]
     },
@@ -2621,7 +2627,7 @@
       {
         "name": "Hip thrusts",
         "group": "Teasing",
-        "about": "Follows how hard you thrust, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
+        "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
         "tags": [
           "full body",
           "movement"
@@ -2637,8 +2643,8 @@
           {
             "name": "Sensitivity",
             "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-            "value": "2",
-            "along": 0.273
+            "value": "1.5",
+            "along": 0.182
           },
           {
             "name": "Burst every",
@@ -2657,6 +2663,12 @@
             "about": "How strong the toy goes at most",
             "value": "100%",
             "along": 1
+          },
+          {
+            "name": "Follow",
+            "about": "How closely it follows each thrust. Lower pulses with every thrust, higher holds a steady level",
+            "value": "0.15 s",
+            "along": 0.105
           }
         ]
       },
@@ -4826,7 +4838,7 @@
     "thrust": {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Follows how hard you thrust, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
+      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -4842,8 +4854,8 @@
         {
           "name": "Sensitivity",
           "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-          "value": "2",
-          "along": 0.273
+          "value": "1.5",
+          "along": 0.182
         },
         {
           "name": "Burst every",
@@ -4862,6 +4874,12 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        },
+        {
+          "name": "Follow",
+          "about": "How closely it follows each thrust. Lower pulses with every thrust, higher holds a steady level",
+          "value": "0.15 s",
+          "along": 0.105
         }
       ]
     },
