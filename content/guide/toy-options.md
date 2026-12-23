@@ -10,7 +10,7 @@ This is where you decide how your toy reacts to your avatar, from what it listen
 
 ## The toy page
 
-Click a toy in the sidebar to open its page.
+Open **Toys** in the sidebar and click a toy to open its page.
 
 - **The header** shows the toy's name and its battery. On the right:
   - **Test** runs the motor you picked (see [The motor switch and Test](#the-motor-switch-and-test)).
@@ -208,7 +208,7 @@ Click **More** at the bottom of **Output** to open these. To keep it open, switc
 
 **The toy is too much.** Lower the top of **Range**. The motor still follows the input, it just caps out lower. To turn *every* toy down while keeping the full range of feel, use **Intensity** in [Settings](@/guide/settings.md#toys).
 
-**I need it to stop, now.** Press the **Stop** button (the square) in the sidebar, or **Ctrl + Alt + P**. See [Panic stop](@/guide/panic-stop.md).
+**I need it to stop, now.** Press the **Stop** button (the square) in the status bar, or **Ctrl + Alt + P**. See [Panic stop](@/guide/panic-stop.md).
 
 **Speed, not depth.** Set the mode to `Rate`, then tune **Rate sensitivity** until your usual stroke speed feels right.
 

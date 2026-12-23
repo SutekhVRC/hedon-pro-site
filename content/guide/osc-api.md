@@ -63,7 +63,7 @@ Vagina      Vulva       Wrist
 
 `hedon/api/panic` (bool)
 
-Set it to `true` to stop every toy at once, exactly like the **Stop** button in the sidebar or **Ctrl + Alt + P**. A float of `0.5` or more also counts as `true`. Works while Hedon is on.
+Set it to `true` to stop every toy at once, exactly like the **Stop** button in the status bar or **Ctrl + Alt + P**. A float of `0.5` or more also counts as `true`. Works while Hedon is on.
 
 It can only stop. Setting it back to `false` does nothing, so toys stay stopped until you press **Resume** in the app. That way a parameter that gets stuck or flips by accident can never start your toys again.
 

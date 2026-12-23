@@ -22,7 +22,7 @@ group = "Help"
   - In **Manual** mode, you may have multiple OSC apps binding to the same ports. Switch **Connect** to **Automatic**, which gives Hedon its own port, or use [VOR](https://github.com/SutekhVRC/VOR/releases/latest) to route VRChat data to both apps.
 
 - **Pressing "Look for toys" only shows "Turn on Hedon first".**
-  - Hedon needs to be on before it can search. Turn it on with **Power** (the ring) at the top of the sidebar, or switch on **Auto-on** in **Settings > Toys** to have the button do it for you.
+  - Hedon needs to be on before it can search. Turn it on with **Power** (the ring) at the left of the status bar, or switch on **Auto-on** in **Settings > Toys** to have the button do it for you.
 
 - **I can't find Idle speed, Flip input or the mode levels for a motor.**
   - Click **More** at the bottom of the motor's **Output** section. To keep it open by default, switch on **Open More** in **Settings > General**.
@@ -55,7 +55,7 @@ group = "Help"
   - **Settings > Troubleshooting > Reset Hedon settings** puts every app setting back to its default. Your toys' settings are kept.
 
 - **The sidebar is just a column of icons.**
-  - It is collapsed. Click the logo at the top, or **Expand** at the bottom, to open it again.
+  - It is collapsed. Click the logo's mark at the top to open it again.
 
 - **A toy's battery shows a waiting icon ("Reading the battery").**
   - Toys show up as soon as they connect, and Hedon reads the battery a few seconds later. If it stays that way, the toy didn't answer; Hedon tries again regularly while it's connected.

@@ -13,7 +13,7 @@ follow it with one setting. **You don't add any SPS parameters yourself.**
 
 1. **Turn on OSC in VRChat** from the Action Menu (**Options > OSC**).
 2. **Turn Hedon on** and connect your toy.
-3. **Open the toy** in the sidebar's Toys list and pick a motor.
+3. **Open the toy** in the Toys list and pick a motor.
 4. Under **Input**, set **Processor** to **SPS**.
 
 That's it. Put your avatar's sockets or plugs to use, and the motor follows.

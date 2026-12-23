@@ -6,7 +6,7 @@ weight = 2
 group = "Using Hedon"
 +++
 
-Press **Settings** at the bottom of the sidebar. Almost everything here saves the moment you change it; the tick in the status bar shows each save.
+Press **Settings** (the cog) in the sidebar. Almost everything here saves the moment you change it; the tick in the status bar shows each save.
 
 The page is in sections, **General**, **Toys**, **VRChat**, **Appearance**, **Troubleshooting** and **About**. Jump to one from the list on the left, or type in **Find a setting** at the top to show only matching settings (for example `port` or `scan`). Each setting has a short name, so hover it for what it does.
 

@@ -14,7 +14,7 @@ Something too much, or just need everything to stop right now? The panic stop ha
 
 | How | Where |
 |---|---|
-| **Stop** button | The square in a red ring at the top of the sidebar, next to Power |
+| **Stop** button | The square in a red ring at the left of the status bar, next to Power |
 | **Ctrl + Alt + P** | Anywhere on your computer, even when Hedon isn't the focused window |
 | **Stop all toys** in the tray menu | The Hedon icon in your system tray, even with the window hidden |
 | **`hedon/api/panic`** avatar parameter | From VRChat, e.g. a button in your expression menu. See [OSC API](@/guide/osc-api.md#panic-stop) |
