@@ -41,7 +41,7 @@ themes. Pro replaces it without losing your settings.
 ## Help and community
 
 - [Discord](https://discord.gg/nuBFFd6abF): questions, help, news
-- [VRChat group](https://vrc.group/VIBE.9503)
+- [VRChat group](https://vrc.group/HEDON.9503)
 - Found a bug in the free app? [Open an issue](https://github.com/SutekhVRC/Hedon/issues),
   and attach your log file (**Settings > Troubleshooting > Logs**).
 
