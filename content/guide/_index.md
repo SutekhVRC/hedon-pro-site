@@ -25,7 +25,7 @@ parameters, rename them from `vibecheck/...` to `hedon/...`
 2. [Set up your Bluetooth connection](@/guide/connecting-toys.md), or use
    [Intiface Central](@/guide/intiface-central.md) if your PC has no Bluetooth.
 3. [Download the installer](https://github.com/SutekhVRC/Hedon/releases/latest) and install Hedon.
-4. [Set up your avatar](@/guide/avatar-setup.md) with a known system, or make your own.
+4. [Set up your avatar](@/guide/avatar-setup.md) with a known system, or make your own. Using SPS? See the [SPS quick setup](@/guide/sps-quick-setup.md).
 5. [Set up the Hedon app](@/guide/app-setup.md).
 
 When no toys are connected, the app's home screen shows these steps as a

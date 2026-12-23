@@ -39,6 +39,8 @@ Hedon reads [TPS](https://www.poiyomi.com/TPS/wizard) parameters under `TPS_Inte
 
 ### SPS
 
+Just want it working? Follow the [SPS quick setup](@/guide/sps-quick-setup.md).
+
 Hedon supports [SPS](https://vrcfury.com/sps/) in both its older form and **SPS 3** (newer VRCFury), including avatars that mix the two. It reads SPS parameters under `OGB/` and `VFH/Zone/`. Hedon's SPS support is its own implementation, written from how the SPS parameters behave.
 
 What drives the motor:
