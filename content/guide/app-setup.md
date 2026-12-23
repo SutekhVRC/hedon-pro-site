@@ -79,6 +79,18 @@ There's nothing to set up for the connection. Hedon connects to VRChat on its ow
 
 Settings save automatically as you change them. There is no Save button, and the tick in the status bar shows each save.
 
+## The tour and Hold my hand
+
+Hedon offers a short tour the first time it opens. To see it again, press **Show the tour** in **Settings > General**, or **Take a quick tour** under the checklist.
+
+Some of the tour's cards list walkthroughs under **Hold my hand**. Pick one and Hedon walks you through it step by step. It lights the control to use, moves on by itself once you've done it, and passes over what's already done. The app stays usable the whole time, and **Stop** on the card ends it.
+
+![The tour's Hold my hand list](/images/guide/hold-my-hand.png)
+
+- **Connect a toy**, **No Bluetooth? Use Intiface**, **Set up SPS** and **Use your own parameter** are on the Toys card.
+- **VRChat's data isn't arriving** is on the status bar card, and on the yellow banner when VRChat's data doesn't arrive.
+- With Hedon Pro, **Set up a shocker** and **Make a graph from a template** are on the Shockers and Graphs cards.
+
 ## Tips
 
 - **Typing exact values.** Every slider has its value shown next to it. Click the number to type an exact value, then press Enter. This is much easier than dragging a slider with a VR pointer.
