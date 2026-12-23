@@ -14,7 +14,7 @@ Open **Toys** in the sidebar and click a toy to open its page.
 
 - **The header** shows the toy's name and its battery. On the right:
   - **Test** runs the motor you picked (see [The motor switch and Test](#the-motor-switch-and-test)).
-  - **Toy settings** (the toy icon) shows the [settings for the whole toy](#toy-settings).
+  - **Settings** (a toy with a cog) shows the [settings for the whole toy](#toy-settings).
   - **More** (the three dots) has **Copy its OSC battery address** and **Delete toy** ([Removing a toy](#removing-a-toy)).
 - **The motor tabs** sit under the header, one per motor (*Vibrator 1*, *Rotator 1* and so on), each with its motor's icon. The icon is lit while that motor is on, and the number beside its name is how many parameters drive it. Hover a tab to see, while Hedon runs, how hard the motor is going. The motor's **On/Off** switch is at the right end of the tabs.
 - **Under the tabs** are the settings for the motor you picked, in two sections, **Input** and **Output**.
@@ -42,7 +42,7 @@ That's all you need to get going. The rest of this page is about tuning the feel
 
 ## Toy settings
 
-These apply to the whole toy rather than one motor. Press **Toy settings** (the toy icon) in the header to show them above the motor's settings. If you'd rather they were always open, switch on **Open toy settings** in [Settings > General](@/guide/settings.md#general).
+These apply to the whole toy rather than one motor. Press **Settings** (a toy with a cog) at the top right to show them above the motor's settings. If you'd rather they were always open, switch on **Open toy settings** in [Settings > General](@/guide/settings.md#general).
 
 ### OSC data
 
