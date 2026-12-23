@@ -14,7 +14,7 @@ PiShock or OpenShock account, and needs no internet for this.
 
 ## Connecting your hub
 
-1. Plug the hub in and open **Hub**, under **Shockers** in the sidebar.
+1. Plug the hub in, open **Shockers** in the sidebar and pick the hub in its list.
 2. Pick its **Serial port**. Press the refresh button if it isn't listed
    yet. On Windows it's a COM port; on Linux usually `/dev/ttyUSB0` or
    `/dev/ttyACM0`.

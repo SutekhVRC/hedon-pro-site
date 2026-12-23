@@ -21,7 +21,7 @@ Hedon normally connects to toys with your computer's own Bluetooth. If your comp
 3. In Hedon, open **Settings > Toys** and set **Toy connection** to **Intiface**.
 4. Type the address into **Intiface address** and press **Enter**. You don't need the `ws://` in front.
 5. The **Toy connection** icon lights up (hover it to see *Connected to Intiface*).
-6. Connect your toys in Intiface (its device list), or press **Look for toys** in Hedon, which asks Intiface to search. They show up in Hedon's sidebar as usual, with their settings.
+6. Connect your toys in Intiface (its device list), or press **Look for toys** in Hedon, which asks Intiface to search. They show up in Hedon's Toys list as usual, with their settings.
 
 Your toys' settings are the same as with Bluetooth, so a toy you set up before picks them up again.
 

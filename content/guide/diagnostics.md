@@ -8,7 +8,7 @@ group = "Help"
 
 Not sure if VRChat is sending anything, or why a toy isn't reacting? The **Diagnostics** page shows everything Hedon receives from VRChat, live, and what each toy's settings make of it.
 
-Open it with **Diagnostics**, just above **Settings** at the bottom of the sidebar. Hedon needs to be **on** to show anything.
+Open it with **Diagnostics** in the sidebar, just above **Settings**. Hedon needs to be **on** to show anything.
 
 ![Diagnostics](/images/guide/diagnostics.png)
 
