@@ -47,7 +47,10 @@ unarmed every time. Its **Safety limits** apply to everything sent to it:
 - **Gap** is how long after a shock before another can come (5 seconds to
   start with). Beeps and vibrations don't wait.
 - **Per minute** is the most shocks in any 60 seconds (3 to start with).
-- **High limits** lets you set those last three higher than usual.
+- **Unlock limits** lets you set those last three higher than usual (a
+  shock up to about a minute, no gap, no count), each with a No limit
+  choice. It shows a warning first that you have to read for 5 seconds,
+  and by unlocking you take full responsibility for what happens.
 
 ## PiShock firmware
 
