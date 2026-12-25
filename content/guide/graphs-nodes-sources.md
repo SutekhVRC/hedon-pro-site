@@ -100,6 +100,9 @@ in any world and with any avatar. SteamVR has to be running.
 - **tracked**, on while what it reads is tracked. While it's off, **out**
   keeps its last value, so gate anything important on **tracked**.
 
+While the SteamVR dashboard's keyboard is open, SteamVR stops updating
+trackers, so graphs that use them pause until it closes.
+
 Pick one **Value**.
 
 | Value | Out |
