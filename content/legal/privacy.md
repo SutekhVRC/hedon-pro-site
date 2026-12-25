@@ -68,7 +68,7 @@ our Discord.
   your payment details; we never see them.
 - **Linking Patreon to Discord** gives you the supporter role in our server.
   Discord and Patreon handle that link.
-- **Getting your key** with `/key`: the key carries your Discord user id. A
+- **Getting your key** with `/key`: the key carries your Discord name and user id, and the app shows the name in Settings > About. A
   staff-only channel notes your Discord username and id, when you got a key,
   and the key's id (never the key itself), so a key that gets shared can
   be blocked in later builds. Nothing else is stored.
