@@ -43,8 +43,9 @@ down. A shocker you add starts with:
 
 Every shocker also starts **disarmed** every time Hedon Pro starts, and
 does nothing until you arm it yourself. Going past the normal ranges
-(longer than 15 seconds, more than 30 shocks a minute) needs a separate
-"high limits" switch on that shocker.
+(longer than 15 seconds, more than 30 shocks a minute) needs **Unlock
+limits** on that shocker, which first shows a warning you have to read
+for 5 seconds, and means you take full responsibility for what happens.
 
 **If something goes wrong mid-shock.** Hedon Pro sends each shock to the
 hub once, with how long it lasts, and the hub plays it. Panic, disarming
