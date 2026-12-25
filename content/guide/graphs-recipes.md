@@ -108,8 +108,10 @@ The quickest knob of all. See every template's Strength.
 **SteamVR** (Speed, Hip, Against Headset)
 
 Measured against your headset, moving together reads as still, so walking
-or crawling doesn't count, only your hips moving. See Hip thrusts. Against
-the room, gated on being low, it follows bouncing instead. See Riding.
+or crawling doesn't count. Looking around moves your headset though, and
+reads as your hips moving. Against the room, looking around doesn't count
+but walking does. See Hip thrusts. Gated on being low, it follows bouncing
+instead. See Riding.
 
 ## A tracker if there is one
 
