@@ -4,7 +4,7 @@ description = "The rules for using Hedon Pro, covering your licence, what you ma
 weight = 2
 +++
 
-*Last updated: 15 December 2026*
+*Last updated: 24 December 2026*
 
 These terms are between you and SutekhVRC, the maker of Hedon Pro ("we",
 "us"). By downloading, installing or using Hedon Pro you agree to them.
@@ -100,6 +100,25 @@ We may update Hedon Pro, change or remove features, and stop making it.
 If you break these terms, we may end your access to new builds and
 updates.
 
+## Payments and refunds
+
+Memberships are paid to Patreon, and Patreon's own terms cover your
+payments. You can cancel at any time on Patreon, and you keep access until
+the end of what you paid for.
+
+Every build you download is yours to keep the moment you have it, so **we
+don't give refunds** for memberships or builds. This doesn't take away any
+refund right your local consumer law gives you that can't be given up.
+
+## Governing law
+
+These terms are governed by the laws of the place where we're based,
+without regard to its rules on which law applies. If you use Hedon Pro as a
+consumer, you also keep the protection of the mandatory laws where you
+live, and you can bring a claim in your local courts where that law allows.
+
+If a part of these terms can't be enforced, the rest still applies.
+
 ## Changes to these terms
 
 We may change these terms. We'll note the date at the top, and tell people
@@ -108,5 +127,6 @@ change means you accept the new terms.
 
 ## Contact
 
-Questions about these terms? Ask in the
-[Discord](https://discord.gg/nJQ9Khd2At).
+Questions about these terms? Email
+[sutekhvrcc@proton.me](mailto:sutekhvrcc@proton.me), open a support ticket
+in the [Discord](https://discord.gg/nJQ9Khd2At), or ask there.
