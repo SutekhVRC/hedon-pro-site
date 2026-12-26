@@ -50,7 +50,7 @@ group = "Help"
   - Testing only works for a connected toy whose motor has **Idle speed** set to 0. Hover the button to see which applies.
 
 - **I want to get rid of an old toy.**
-  - Open it while it's offline, click **More** (the three dots) in the header, then **Delete toy**, and click again to confirm. See [Removing a toy](@/guide/toy-options.md#removing-a-toy).
+  - Open it while it's offline, click **Delete toy** (the bin) in the header, and click again to confirm. See [Removing a toy](@/guide/toy-options.md#removing-a-toy).
 
 - **I changed a lot of settings and want to start over.**
   - **Settings > Troubleshooting > Reset Hedon settings** puts every app setting back to its default. Your toys' settings are kept.
