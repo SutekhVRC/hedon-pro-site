@@ -44,7 +44,7 @@ That's all you need to get going. The rest of this page is about tuning the feel
 
 These apply to the whole toy rather than one motor. Press **Settings** (a toy with a cog) at the top right to show them above the motor's settings. If you'd rather they were always open, switch on **Open toy settings** in [Settings > General](@/guide/settings.md#general).
 
-### OSC data
+### OSC battery
 
 Sends the toy's battery level to your avatar, so you can show it in a menu or on a little HUD. To copy the parameter name, use **More > Copy its OSC battery address** in the header.
 
@@ -57,7 +57,7 @@ hedon/osc_data/{toy_name}/{toy_duplicate_id}/battery
 - `toy_name` is the toy's name in lowercase, with spaces turned into underscores.
 - `toy_duplicate_id` tells two of the same toy apart. It starts at `0`, so if you only have one of that toy it's always `0`.
 
-The value is a float from `0.0` (empty) to `1.0` (full). Battery is the only thing sent right now. More detail is on the [OSC API page](@/guide/osc-api.md).
+The value is a float from `0.0` (empty) to `1.0` (full). The address keeps its old `osc_data` name, so avatars made for it still work. More detail is on the [OSC API page](@/guide/osc-api.md).
 
 ### Anatomy
 
