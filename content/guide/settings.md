@@ -75,7 +75,7 @@ Hedon picks its own port and VRChat finds it on its own over OSCQuery, so Hedon 
 
 - **Listening** shows Hedon's port, with a button to copy it. It's picked once and kept, so it's the same every time you start Hedon.
 - **VRChat** shows whether VRChat was found. Once it is, battery levels are sent to the port VRChat says it listens on.
-- **Port 9001** is VRChat's default port. VRChat keeps sending there too, so Hedon holds it (and ignores what arrives) unless another app is using it. On Linux, VRChat stops sending OSC altogether if nothing listens on 9001.
+- **Port 9001** is VRChat's default port. VRChat keeps sending there too, so Hedon holds it unless another app is using it. Until VRChat finds Hedon, Hedon uses VRChat's data from 9001, so toys react either way. Once VRChat finds Hedon, what arrives on 9001 is ignored. On Linux, VRChat stops sending OSC altogether if nothing listens on 9001.
   - **Let go** hands port 9001 to another app until Hedon restarts. Start that app soon, because while nothing uses the port, VRChat's sends there fail, and on Linux VRChat can stop sending OSC until it restarts. **Hold again** takes it back.
 - VRChat sends to your computer's network address rather than `127.0.0.1`, so in this mode Hedon's OSC port is reachable from your local network. Use **Manual** if you'd rather keep it on `127.0.0.1` only.
 - If VRChat doesn't seem to send anything, turn OSC off and on again in VRChat's Action Menu (VRChat sometimes gets stuck when OSC is toggled), or check [Diagnostics](@/guide/diagnostics.md).

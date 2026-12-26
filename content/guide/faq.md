@@ -19,6 +19,7 @@ group = "Help"
   - Open [Diagnostics](@/guide/diagnostics.md) (just above Settings in the sidebar) while Hedon is on. If **OSC messages** stays empty while you move in VRChat, nothing is reaching Hedon.
   - Make sure you don't have two instances of Hedon open at the same time!
   - In **Settings > VRChat**, check that **VRChat** shows as found (automatic mode; hover its icon). If it doesn't, make sure VRChat is running with OSC on; turning OSC off and on again in VRChat's Action Menu can help.
+  - After VRChat has been running for many hours, it can stop finding new OSC apps at all, Hedon or any other. Hedon still gets VRChat's data on port 9001 while it holds that port (the **Port 9001** row in **Settings > VRChat**), so toys keep working. If another app has 9001, restart VRChat and it finds Hedon again.
   - In **Manual** mode, you may have multiple OSC apps binding to the same ports. Switch **Connect** to **Automatic**, which gives Hedon its own port, or use [VOR](https://github.com/SutekhVRC/VOR/releases/latest) to route VRChat data to both apps.
 
 - **Pressing "Look for toys" only shows "Turn on Hedon first".**
