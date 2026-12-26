@@ -73,7 +73,7 @@ A menu button or a "safe word" contact works well for this. More in [Panic stop]
 
 `hedon/osc_data/{toy_name}/{toy_duplicate_id}/battery` (float, `0.0` to `1.0`)
 
-Hedon sends the toy's battery level to your avatar, where `0.0` is empty and `1.0` is full. Turn it on per toy with **OSC data** in [Toy settings](@/guide/toy-options.md#osc-data).
+Hedon sends the toy's battery level to your avatar, where `0.0` is empty and `1.0` is full. Turn it on per toy with **OSC battery** in [Toy settings](@/guide/toy-options.md#osc-battery).
 
 The easy way to get the name right is the **...** (More) button at the top of the toy's page. Pick **Copy its OSC battery address**. If you're writing it by hand:
 

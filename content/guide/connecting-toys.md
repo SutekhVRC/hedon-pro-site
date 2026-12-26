@@ -38,7 +38,7 @@ Notes:
 - Hedon must be on before it can search. If it's off, pressing the button reminds you to turn it on. To have the button turn Hedon on for you, switch on **Auto-on** in [Settings > Toys](@/guide/settings.md#auto-on).
 - With **Rescan** on (in Settings > Toys), Hedon searches automatically when a toy disconnects, to try to reconnect it. That search stops after the scan time too.
 - Lovense toys can also connect through Lovense's USB dongle. Only the newer dongle (the kind your computer sees as an input device) is supported; the older serial dongle no longer is.
-- Toys you have connected before stay in the Toys list, greyed out, while they are offline, with their settings kept. To forget one, open it and use **More > Delete toy** ([Removing a toy](@/guide/toy-options.md#removing-a-toy)).
+- Toys you have connected before stay in the Toys list, greyed out, while they are offline, with their settings kept. To forget one, open it and use the **Delete toy** button (the bin) ([Removing a toy](@/guide/toy-options.md#removing-a-toy)).
 - The scan button's wording changes with the [theme](@/guide/themes.md) (for example "Find toys", "Find playthings" or "Jack in").
 
 ## Common Bluetooth Issues

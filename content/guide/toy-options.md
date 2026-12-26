@@ -15,7 +15,7 @@ Open **Toys** in the sidebar and click a toy to open its page.
 - **The header** shows the toy's name and its battery. On the right:
   - **Test** runs the motor you picked (see [The motor switch and Test](#the-motor-switch-and-test)).
   - **Settings** (a toy with a cog) shows the [settings for the whole toy](#toy-settings).
-  - **More** (the three dots) has **Copy its OSC battery address** and **Delete toy** ([Removing a toy](#removing-a-toy)).
+  - **Delete toy** (the bin) forgets the toy ([Removing a toy](#removing-a-toy)).
 - **The motor tabs** sit under the header, one per motor (*Vibrator 1*, *Rotator 1* and so on), each with its motor's icon. The icon is lit while that motor is on, and the number beside its name is how many parameters drive it. Hover a tab to see, while Hedon runs, how hard the motor is going. The motor's **On/Off** switch is at the right end of the tabs.
 - **Under the tabs** are the settings for the motor you picked, in two sections, **Input** and **Output**.
 
@@ -25,7 +25,7 @@ Every slider shows its number next to it. Click the number to type an exact valu
 
 ### Removing a toy
 
-To forget a toy you no longer use, open it while it's offline, click **More** (the three dots) in the header, then **Delete toy**. It changes to **Click again to delete**; click it to remove the toy and its saved settings. Closing the menu cancels it.
+To forget a toy you no longer use, open it while it's offline and click **Delete toy** (the bin) at the end of the header. It turns red and says **Click again to delete**; click it again to remove the toy and its saved settings. Clicking elsewhere, or waiting a few seconds, cancels it.
 
 - Only offline toys can be removed, so turn the toy off or disconnect it first.
 - Toys of the same model share their settings, so removing one forgets the settings for all of them.
@@ -44,9 +44,9 @@ That's all you need to get going. The rest of this page is about tuning the feel
 
 These apply to the whole toy rather than one motor. Press **Settings** (a toy with a cog) at the top right to show them above the motor's settings. If you'd rather they were always open, switch on **Open toy settings** in [Settings > General](@/guide/settings.md#general).
 
-### OSC data
+### OSC battery
 
-Sends the toy's battery level to your avatar, so you can show it in a menu or on a little HUD. To copy the parameter name, use **More > Copy its OSC battery address** in the header.
+Sends the toy's battery level to your avatar, so you can show it in a menu or on a little HUD. To copy the parameter name, click the copy button next to the switch.
 
 It looks like this:
 
@@ -57,7 +57,7 @@ hedon/osc_data/{toy_name}/{toy_duplicate_id}/battery
 - `toy_name` is the toy's name in lowercase, with spaces turned into underscores.
 - `toy_duplicate_id` tells two of the same toy apart. It starts at `0`, so if you only have one of that toy it's always `0`.
 
-The value is a float from `0.0` (empty) to `1.0` (full). Battery is the only thing sent right now. More detail is on the [OSC API page](@/guide/osc-api.md).
+The value is a float from `0.0` (empty) to `1.0` (full). The address keeps its old `osc_data` name, so avatars made for it still work. More detail is on the [OSC API page](@/guide/osc-api.md).
 
 ### Anatomy
 
