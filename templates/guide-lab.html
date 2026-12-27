@@ -214,13 +214,21 @@
   // ---- the hand on your head ----
   // Holding Pat brings a hand in close (with a little life to it). A wobbly
   // pat lands, slips off and back three times, then rests a moment.
-  let holding = false, wob = null, hand = 0, clock = 0;
+  let holding = false, auto = false, wob = null, hand = 0, clock = 0;
   const patB = $("lPat");
   patB.addEventListener("pointerdown", (e) => { e.preventDefault(); holding = true; patB.classList.add("on"); });
   ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => patB.addEventListener(ev, () => { holding = false; patB.classList.remove("on"); }));
   patB.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); holding = true; patB.classList.add("on"); } });
   patB.addEventListener("keyup", () => { holding = false; patB.classList.remove("on"); });
   $("lWob").onclick = () => { wob = { t: 0, start: N.counter ? N.counter.st.total || 0 : 0 }; };
+  // For Show me: the same hand, moved for you
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function patFor(sec) { auto = true; patB.classList.add("on"); await sleep(sec * 1000); auto = false; patB.classList.remove("on"); }
+  async function pats(n) {
+    for (let i = 0; i < n; i++) { await patFor(.45); await sleep(Math.max(1100, (N.cooldown ? N.cooldown.set.wait : 0) * 1000 + 200)); }
+  }
+  const patsLeft = () => (N.counter ? N.counter.set.every - (N.counter.st.n || 0) : 1);
+  async function wobble() { $("lWob").click(); await sleep(2300); }
   function handLevel(dt) {
     if (wob) {
       wob.t += dt;
@@ -237,8 +245,8 @@
       for (const [a, b] of offs) if (t > a && t < b) return .04;
       return .62 + .05 * Math.sin(t * 13);
     }
-    const target = holding ? .82 + .06 * Math.sin(clock * 5) : 0;
-    hand += (target - hand) * Math.min(1, dt * (holding ? 9 : 12));
+    const target = holding || auto ? .82 + .06 * Math.sin(clock * 5) : 0;
+    hand += (target - hand) * Math.min(1, dt * (target ? 9 : 12));
     return hand < .005 ? 0 : hand;
   }
 
@@ -342,26 +350,26 @@
   // ---- the steps ----
   const W_ = (a, ap, b, bp, text) => ({ text, done: () => has(a, ap, b, bp), act: () => connect(a, ap, b, bp), ports: [[a, ap, "out"], [b, bp, "in"]] });
   const ADD = (t, text) => ({ text: text || `Add a <b>${T[t].label}</b>`, done: () => !!N[t], act: () => addNode(t), add: t });
-  const FLAG = (f, text) => ({ text, done: () => !!flags[f] });
+  const FLAG = (f, text, show) => ({ text, done: () => !!flags[f], show });
   const S = [
     { t: "Meet the canvas", p: "Values come in on the left and drive something on the right. This contact on your head sends how close a hand is, from 0 to 1.",
-      start: ["head", "toy"], tasks: [FLAG("patted", "Hold <b>Hold to pat</b> and watch the contact's level")] },
+      start: ["head", "toy"], tasks: [FLAG("patted", "Hold <b>Hold to pat</b> and watch the contact's level", () => patFor(1.2))] },
     { t: "Wire it in", p: "Drag from the contact's <b>out</b> dot to the toy's <b>in</b> dot. Any level can drive a toy.",
-      tasks: [W_("head", "out", "toy", "in", "Wire the contact into the toy"), FLAG("toyFollows", "Pat, and the toy follows your hand")] },
+      tasks: [W_("head", "out", "toy", "in", "Wire the contact into the toy"), FLAG("toyFollows", "Pat, and the toy follows your hand", () => patFor(1.5))] },
     { t: "On or off", p: "A hand hovers and wobbles, so the toy wobbles too. A Compare is on while the level is above 0.1. Its square dot means on/off.",
-      tasks: [ADD("compare"), W_("head", "out", "compare", "in", "Wire the contact into the Compare's <b>in</b>"), FLAG("compareOn", "Pat, and the Compare turns on")] },
+      tasks: [ADD("compare"), W_("head", "out", "compare", "in", "Wire the contact into the Compare's <b>in</b>"), FLAG("compareOn", "Pat, and the Compare turns on", () => patFor(1.2))] },
     { t: "The purr", p: "A Pattern plays a wave while its <b>play</b> is on. Wiring it into the toy replaces the old wire, as each input takes one.",
-      tasks: [ADD("pattern"), W_("compare", "out", "pattern", "play", "Wire the Compare into the Pattern's <b>play</b>"), W_("pattern", "out", "toy", "in", "Wire the Pattern into the toy"), FLAG("purr", "Pat, and the toy purrs")] },
+      tasks: [ADD("pattern"), W_("compare", "out", "pattern", "play", "Wire the Compare into the Pattern's <b>play</b>"), W_("pattern", "out", "toy", "in", "Wire the Pattern into the toy"), FLAG("purr", "Pat, and the toy purrs", () => patFor(2.5))] },
     { t: "Count the pats", p: "A pat is a moment, so this part uses events, the diamond dots. Edge fires <b>on</b> each time a pat starts, and the Counter fires <b>every</b> Nth one.",
       tasks: [ADD("edge"), W_("compare", "out", "edge", "in", "Wire the Compare into the Edge"), ADD("counter"), W_("edge", "on", "counter", "count", "Wire the Edge's <b>on</b> into the Counter's <b>count</b>"),
         { text: "Set the Counter's <b>Every</b> to 5, so you don't pat all day", done: () => N.counter && N.counter.set.every === 5, act: () => { N.counter.set.every = 5; showSets(N.counter); } },
-        FLAG("counted", "Pat five times")] },
+        FLAG("counted", "Pat five times", () => pats(patsLeft()))] },
     { t: "Wobbly hands", p: "A hand resting on a head slips off and back, and every slip counts as a pat. A Cooldown passes one event on, then lets none through for a second.",
-      tasks: [FLAG("wobbled", "Try <b>A wobbly pat</b> and watch the count jump"), ADD("cooldown"), W_("edge", "on", "cooldown", "in", "Wire the Edge's <b>on</b> into the Cooldown"), W_("cooldown", "out", "counter", "count", "Wire the Cooldown into the Counter's <b>count</b>"),
+      tasks: [FLAG("wobbled", "Try <b>A wobbly pat</b> and watch the count jump", wobble), ADD("cooldown"), W_("edge", "on", "cooldown", "in", "Wire the Edge's <b>on</b> into the Cooldown"), W_("cooldown", "out", "counter", "count", "Wire the Cooldown into the Counter's <b>count</b>"),
         { text: "Click the old wire from the Edge to the Counter, then <b>×</b> or Delete. Event inputs take any number of wires, so it stays until you do", done: () => !has("edge", "on", "counter", "count"), act: () => unwire("edge", "on", "counter", "count"), ports: [["edge", "on", "out"], ["counter", "count", "in"]] },
-        FLAG("wobbleOnce", "A wobbly pat now counts once")] },
+        FLAG("wobbleOnce", "A wobbly pat now counts once", wobble)] },
     { t: "The reward", p: "A Pulse turns an event into on, for a while. A Max passes on whichever input is higher, so the purr and the reward share the toy.",
-      tasks: [ADD("pulse"), W_("counter", "every", "pulse", "in", "Wire the Counter's <b>every</b> into the Pulse"), ADD("max"), W_("pattern", "out", "max", "a", "Wire the Pattern into the Max's <b>a</b>"), W_("pulse", "out", "max", "b", "Wire the Pulse into the Max's <b>b</b>"), W_("max", "out", "toy", "in", "Wire the Max into the toy"), FLAG("reward", "Pat to the fifth, and it's five seconds at full")] },
+      tasks: [ADD("pulse"), W_("counter", "every", "pulse", "in", "Wire the Counter's <b>every</b> into the Pulse"), ADD("max"), W_("pattern", "out", "max", "a", "Wire the Pattern into the Max's <b>a</b>"), W_("pulse", "out", "max", "b", "Wire the Pulse into the Max's <b>b</b>"), W_("max", "out", "toy", "in", "Wire the Max into the toy"), FLAG("reward", "Pat to the fifth, and it's five seconds at full", () => pats(patsLeft()))] },
     { t: "That's Good pet.", p: "The same graph as the template, minus its knobs and stream pop-up. Play with it, change the settings, rewire it. Hedon Pro has {{ tcount }} templates like it, all built this way.", tasks: [], last: true },
   ];
 
@@ -381,7 +389,7 @@
   const dots = $("lDots");
   S.forEach((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Step ${i + 1}`); b.onclick = () => go(i); dots.append(b); });
   function go(i) {
-    cur = i;
+    cur = i; showing = 0; auto = false; patB.classList.remove("on");
     // Jumping ahead brings in what the skipped steps add. Going back leaves
     // the graph as it is.
     if (i > built) { S.slice(built, i).forEach((s) => s.tasks.forEach((x) => { if (!x.done() && x.act) x.act(); })); built = i; }
@@ -403,15 +411,26 @@
   }
   $("lBack").onclick = () => go(Math.max(0, cur - 1));
   $("lNext").onclick = () => { if (S[cur].last) { reset(); go(0); } else go(cur + 1); };
-  $("lShow").onclick = () => {
-    const todo = S[cur].tasks.filter((x) => x.act && !x.done());
-    todo.forEach((x, j) => setTimeout(() => { x.act(); paletteState(); }, j * 380));
+  // Show me does what's left of the step in order: boxes and wires, then the
+  // patting. Changing step stops it.
+  let showing = 0;
+  $("lShow").onclick = async () => {
+    if (showing) return;
+    const run = showing = Date.now(), at = cur;
+    for (const x of S[at].tasks) {
+      if (showing !== run || cur !== at) break;
+      if (x.done()) continue;
+      if (x.act) { x.act(); paletteState(); await sleep(420); }
+      else if (x.show) { await x.show(); await sleep(300); }
+    }
+    if (showing === run) showing = 0;
   };
   function checks() {
     const items = $("lTasks").children;
     let all = true;
     S[cur].tasks.forEach((x, j) => { const d = x.done(); items[j].classList.toggle("done", d); if (!d) all = false; });
     $("lNext").classList.toggle("ready", all && S[cur].tasks.length > 0);
+    $("lShow").disabled = all || !!showing;
     // point at the next wire to make
     const nx = S[cur].tasks.find((x) => !x.done());
     cv.querySelectorAll(".pt.hint").forEach((p) => p.classList.remove("hint"));
