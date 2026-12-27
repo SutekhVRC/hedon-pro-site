@@ -41,6 +41,21 @@ drives the motor. Tags match the zone's name, which is usually its menu
 label, and capitals count. More in
 [Toy options](@/guide/toy-options.md#input-filter).
 
+## Setup help in Hedon Pro
+
+Hedon Pro reads your current avatar from VRChat and helps with both steps.
+
+- Under **Processor**, it says what your avatar has, like "Your avatar has
+  SPS 3 (6 zones)", with a **Use SPS** (or **Use TPS**) button to pick it
+  in one click.
+- Under **Input filter**, it lists your avatar's sockets, plugs and touch
+  zones. Click one to add it to the filter, or again to remove it. Tags
+  that match a zone get a check, and pointing at one shows which zones it
+  matches.
+
+It needs VRChat's OSCQuery, so Hedon and VRChat on the same computer.
+While the avatar isn't known yet, the settings work as plain fields.
+
 ## How it feels
 
 **Processor mode** decides how SPS becomes motor power. `Raw` follows depth
