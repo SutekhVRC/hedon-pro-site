@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{#
+  Scenes: a few templates running together, told as a story. The site's
+  feature switcher (big names, the story beside them; clips come later), then what can
+  start something, decide and drive it. The words are in content/scenes.md.
+#}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block body_class %}pg-scenes{% endblock body_class %}
+{% block content %}
+<div class="scenes-top">
+  <p class="eyebrow">{{ page.extra.scenes_eyebrow }}</p>
+  <h1>{{ page.extra.scenes_title }}</h1>
+  <p class="lead">{{ page.extra.scenes_lead }}</p>
+</div>
+
+<div class="feats scn" id="scn">
+  <ul class="fnames" id="snames">{% for sc in page.extra.scenes %}<li><button data-i="{{ loop.index0 }}">{{ sc.name }}<i></i></button></li>{% endfor %}</ul>
+  <div class="fshow">
+    {% for sc in page.extra.scenes %}
+    <div class="fdetail" hidden>{% for line in sc.story %}<p>{{ line }}</p>{% endfor %}<p class="suses">{% for u in sc.uses %}<span>{{ u }}</span>{% endfor %}</p></div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="wiring" id="wiring">
+  <div class="wiring-head">
+    <h2 class="reveal">{{ page.extra.wire_title }}</h2>
+    <p class="lead reveal d1">{{ page.extra.wire_lead }}</p>
+  </div>
+  <div class="mach reveal d2" id="mach">
+    <div class="mcap"><b id="mName"></b><span id="mLine"></span></div>
+    <div class="mgrid" id="mgrid">
+      <svg class="mwires" id="mwires" aria-hidden="true"></svg>
+      <div class="mcol"><p class="mk">Starts it</p></div>
+      <div class="mcol"><p class="mk">Decides</p></div>
+      <div class="mcol"><p class="mk">Drives</p></div>
+    </div>
+    <div class="mrail" id="mrail"></div>
+  </div>
+  <a class="link more-own reveal d3" href="{{ get_url(path='@/templates.md') }}">See all the templates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+{% endblock content %}
+{% block scripts %}
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* Scenes: one at a time; a click or hover picks one, and it moves on by
+   itself every 9 s while on screen and not pointed at */
+(() => {
+  const names = [...document.querySelectorAll("#snames button")];
+  const details = [...document.querySelectorAll("#scn .fdetail")];
+  const EVERY = 9000, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = -1, t0 = 0, held = false, seen = false, hover;
+  const show = (i) => {
+    if (i === cur) return; cur = i; t0 = performance.now();
+    names.forEach((b, j) => b.classList.toggle("on", j === i));
+    details.forEach((d, j) => { d.hidden = j !== i; if (j === i) { d.classList.remove("in"); void d.offsetWidth; d.classList.add("in"); } });
+  };
+  names.forEach((b, i) => {
+    b.onclick = () => show(i);
+    b.onmouseenter = () => { clearTimeout(hover); hover = setTimeout(() => show(i), 120); };
+    b.onmouseleave = () => clearTimeout(hover);
+  });
+  const box = $("scn");
+  box.addEventListener("mouseenter", () => { held = true; });
+  box.addEventListener("mouseleave", () => { held = false; t0 = performance.now(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
+  const tick = (now) => {
+    const f = Math.min(1, (now - t0) / EVERY);
+    if (names[cur]) names[cur].style.setProperty("--f", (still ? 0 : f * 100) + "%");
+    if (held || !seen || still) t0 = now - f * EVERY;
+    else if (f >= 1) show((cur + 1) % names.length);
+    requestAnimationFrame(tick);
+  };
+  show(0); requestAnimationFrame(tick);
+})();
+
+/* Anything can start anything: a small machine playing real templates. What
+   starts it lights up, a signal runs down the wire, the middle step does its
+   job (counts, fills, times, rolls), and what it drives answers. Each one
+   is true to its template; it moves on by itself while on screen. */
+(() => {
+  const grid = $("mgrid"), svg = $("mwires");
+  if (!grid) return;
+  // id, column, name, what it shows at rest
+  const NODES = [
+    ["touch", 0, "A touch on your avatar"], ["grab", 0, "A PhysBone grab or pull"], ["sps", 0, "SPS or TPS"],
+    ["loud", 0, "How loud you are"], ["gag", 0, "An avatar toggle"], ["pose", 0, "Your pose in SteamVR"],
+    ["hands", 0, "Where your hands are"], ["move", 0, "How fast you move"], ["world", 0, "A world loading"],
+    ["held", 1, "Held for a while"], ["nth", 1, "Counting"], ["bar", 1, "A bar that fills"],
+    ["timer", 1, "A countdown"], ["warn", 1, "Warn, then punish"], ["chance", 1, "Chance"], ["pattern", 1, "A pattern"],
+    ["toy", 2, "Your toy"], ["shock", 2, "Your shocker"], ["mark", 2, "Marks on your avatar"],
+    ["clothes", 2, "Your avatar's toggles"], ["sbar", 2, "A bar on stream"], ["pop", 2, "A pop-up on stream"],
+  ];
+  const cols = [...grid.querySelectorAll(".mcol")], el = {};
+  for (const [id, c, name] of NODES) {
+    const n = document.createElement("div");
+    n.className = "mn"; n.dataset.col = c;
+    n.innerHTML = `<div class="mh"><i></i>${name}</div><div class="mb"><span class="mt"></span><div class="mm"><b></b></div></div>`;
+    cols[c].append(n); el[id] = n;
+  }
+  const set = (id, v) => {
+    const n = el[id];
+    if (v.m != null) n.querySelector(".mm b").style.width = v.m + "%";
+    if (v.t != null) n.querySelector(".mt").textContent = v.t;
+    if (v.f) { n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash"); }
+  };
+  // Helpers for the scripts below: a touch every `gap` s from `t0`, `n` times
+  const every = (t0, gap, n, f) => Array.from({ length: n }, (_, i) => f(t0 + i * gap, i));
+  const go = (at, a, b) => ({ at, go: [a, b] });
+  const k = (at, id, v) => ({ at, id, v });
+
+  const R = [
+    { name: "Twenty strokes", line: "Each stroke teases a bit more, and the 20th is eight seconds at full.", d: 9,
+      wires: [["sps", "nth"], ["nth", "toy"]],
+      ev: [k(0, "nth", { t: "15 of 20", m: 75 }), k(0, "toy", { t: "Teasing", m: 40 }),
+        ...every(.4, .7, 5, (t, i) => [k(t, "sps", { m: 90, t: "Stroke", f: 1 }), go(t, "sps", "nth"), k(t + .3, "sps", { m: 30 }), k(t + .45, "nth", { t: `${16 + i} of 20`, m: 80 + i * 5, f: i === 4 }), go(t + .45, "nth", "toy"), k(t + .9, "toy", { m: 45 + i * 8 })]).flat(),
+        k(3.7, "toy", { t: "Full", m: 100, f: 1 }), k(4.2, "sps", { t: "", m: 0 }),
+        k(8.2, "toy", { t: "", m: 0 }), k(8.2, "nth", { t: "0 of 20", m: 0 })] },
+    { name: "Composure", line: "Hold still to fill the Composure bar for a reward. Moving pops up \"Composure broken!\"", d: 9,
+      wires: [["move", "bar"], ["bar", "sbar"], ["bar", "toy"], ["bar", "pop"]],
+      ev: [k(0, "move", { t: "Still", m: 0 }), k(0, "bar", { t: "Composure", m: 0 }), k(0, "sbar", { t: "Composure", m: 0 }),
+        ...every(.3, .4, 8, (t, i) => [k(t, "bar", { m: 8 + i * 8 }), k(t, "sbar", { m: 8 + i * 8 })]).flat(),
+        go(.3, "move", "bar"), go(.4, "bar", "sbar"),
+        k(3.4, "move", { t: "Moved", m: 80, f: 1 }), go(3.4, "move", "bar"), go(3.8, "bar", "pop"), k(3.8, "bar", { m: 0, f: 1 }), k(3.8, "sbar", { m: 0 }), k(4.2, "pop", { t: "Composure broken!", m: 100, f: 1 }),
+        k(4.4, "move", { t: "Still", m: 0 }), k(5.4, "pop", { t: "", m: 0 }),
+        ...every(4.6, .25, 13, (t, i) => [k(t, "bar", { m: Math.min(100, 8 + i * 8) }), k(t, "sbar", { m: Math.min(100, 8 + i * 8) })]).flat(),
+        go(7.6, "bar", "toy"), k(8, "bar", { f: 1 }), k(8, "toy", { t: "Rewarded", m: 100, f: 1 })] },
+    { name: "Kneel or else", line: "Every 7 seconds it acts again, stronger each time, until you kneel.", d: 9,
+      wires: [["pose", "timer"], ["timer", "shock"]],
+      ev: [k(0, "pose", { t: "Standing", m: 100 }), go(.2, "pose", "timer"),
+        ...every(.3, .7, 3, (t, i) => [k(t, "timer", { t: `${3 - i}`, m: 100 - i * 33, f: 1 })]).flat(),
+        ...every(2.4, 2.2, 2, (t, i) => [k(t, "timer", { t: `Go ${i + 1}`, m: 100, f: 1 }), go(t, "timer", "shock"), k(t + .45, "shock", { t: `Vibrate ${20 + i * 15}%`, m: 20 + i * 15, f: 1 }), k(t + 1.1, "shock", { m: 0 }), k(t + .6, "timer", { t: "7 s", m: 30 })]).flat(),
+        k(5.6, "pose", { t: "Kneeling", m: 30, f: 1 }), go(5.6, "pose", "timer"), k(6, "timer", { t: "Kneeling 1.5 s", m: 60 }), k(7.2, "timer", { t: "Good", m: 0, f: 1 }), k(7.2, "shock", { t: "", m: 0 })] },
+    { name: "Lose a layer", line: "While a toggle is on, don't move. Each time you do, a piece of clothing comes off.", d: 9,
+      wires: [["gag", "nth"], ["move", "nth"], ["nth", "clothes"]],
+      ev: [k(.3, "gag", { t: "On", m: 100, f: 1 }), go(.3, "gag", "nth"), k(.7, "nth", { t: "0 of 3", m: 0 }), k(.7, "clothes", { t: "Dressed", m: 100 }),
+        ...every(1.6, 2, 3, (t, i) => [k(t, "move", { t: "Moved", m: 80, f: 1 }), go(t, "move", "nth"), k(t + .4, "move", { t: "", m: 0 }), k(t + .45, "nth", { t: `${i + 1} of 3`, m: (i + 1) * 33, f: 1 }), go(t + .45, "nth", "clothes"), k(t + .9, "clothes", { t: ["Gloves off", "Top off", "Skirt off"][i], m: 66 - i * 33, f: 1 })]).flat(),
+        k(8, "gag", { t: "Off", m: 0 }), k(8.3, "clothes", { t: "Dressed", m: 100 }), k(8.3, "nth", { t: "", m: 0 })] },
+    { name: "Heat", line: "Each touch fills the Heat meter and vibrates harder. It cools after ten seconds alone.", d: 9,
+      wires: [["touch", "bar"], ["bar", "shock"]],
+      ev: [k(0, "bar", { t: "Heat", m: 0 }),
+        ...every(.4, 1.1, 5, (t, i) => [k(t, "touch", { m: 100, f: 1 }), go(t, "touch", "bar"), k(t + .3, "touch", { m: 0 }), k(t + .45, "bar", { m: 20 + i * 20, f: 1 }), go(t + .45, "bar", "shock"), k(t + .9, "shock", { t: `Vibrate ${10 + i * 12}%`, m: 10 + i * 12, f: 1 }), k(t + 1.3, "shock", { m: 0 })]).flat(),
+        k(6.6, "bar", { t: "Cooling", m: 80 }), k(7.6, "bar", { m: 55 }), k(8.4, "bar", { m: 30 })] },
+    { name: "Shock roulette", line: "Each trigger pull is a click or a bang, like a six-shooter. The sixth always fires.", d: 9,
+      wires: [["touch", "chance"], ["chance", "shock"]],
+      ev: [...every(.4, 1.3, 4, (t, i) => [k(t, "touch", { m: 100, f: 1, t: "Trigger" }), go(t, "touch", "chance"), k(t + .3, "touch", { m: 0 }),
+          k(t + .45, "chance", { t: "Spinning", m: 50 }), k(t + .85, "chance", { t: i === 3 ? "Bang" : "Click", m: i === 3 ? 100 : 10, f: i === 3 }), i === 3 ? null : go(t + .85, "chance", "shock"), i === 3 ? null : k(t + 1.2, "shock", { t: "Click", m: 5 })].filter(Boolean)).flat(),
+        go(4.75, "chance", "shock"), k(5.2, "shock", { t: "Vibrate", m: 100, f: 1 }), k(6, "shock", { t: "", m: 0 }), k(6.2, "touch", { t: "" })] },
+    { name: "Bound hands", line: "Keep your hands together. Apart is a beep, then a vibration every 5 seconds until they're back.", d: 9,
+      wires: [["hands", "warn"], ["warn", "shock"]],
+      ev: [k(0, "hands", { t: "Together", m: 10 }), k(0, "warn", { t: "Good", m: 0 }),
+        k(1, "hands", { t: "Apart", m: 90, f: 1 }), go(1, "hands", "warn"), k(1.4, "warn", { t: "Warned", m: 30, f: 1 }), go(1.5, "warn", "shock"), k(1.9, "shock", { t: "Beep", f: 1 }),
+        ...every(2.6, 1.6, 2, (t, i) => [k(t, "warn", { t: "Still apart", m: 60 + i * 40, f: 1 }), go(t, "warn", "shock"), k(t + .45, "shock", { t: "Vibrate", m: 100, f: 1 }), k(t + 1, "shock", { m: 0 })]).flat(),
+        k(6.2, "hands", { t: "Together", m: 10, f: 1 }), go(6.2, "hands", "warn"), k(6.6, "warn", { t: "Good", m: 0 }), k(6.6, "shock", { t: "", m: 0 })] },
+    { name: "Keep begging", line: "Keep making noise. Ten seconds quiet is a warning beep, fifteen is too long.", d: 9,
+      wires: [["loud", "warn"], ["warn", "shock"]],
+      ev: [...every(0, .4, 4, (t, i) => k(t, "loud", { m: i % 2 ? 45 : 80, t: "Begging" })),
+        go(.2, "loud", "warn"), k(.5, "warn", { t: "Listening", m: 0 }), k(1.6, "loud", { m: 0, t: "Quiet" }),
+        ...every(2, .6, 5, (t, i) => k(t, "warn", { t: `Quiet ${6 + i} s`, m: 40 + i * 8 })),
+        k(5, "warn", { t: "10 s quiet", m: 70, f: 1 }), go(5, "warn", "shock"), k(5.4, "shock", { t: "Beep", f: 1 }),
+        k(6.4, "warn", { t: "15 s quiet", m: 100, f: 1 }), go(6.4, "warn", "shock"), k(6.8, "shock", { t: "Vibrate", m: 100, f: 1 }), k(7.5, "shock", { m: 0 }),
+        k(7.7, "loud", { m: 85, t: "Begging", f: 1 }), go(7.7, "loud", "warn"), k(8.1, "warn", { t: "Listening", m: 0 })] },
+  ];
+
+  let cur = -1, t0 = 0, done = 0, seen = false, last = 0;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rail = $("mrail");
+  R.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = `${r.name}<i></i>`; b.onclick = () => start(i, performance.now());
+    rail.append(b);
+  });
+  const mid = (n, side) => {
+    const g = grid.getBoundingClientRect(), r = n.getBoundingClientRect();
+    return [side ? r.right - g.left : r.left - g.left, r.top + r.height / 2 - g.top];
+  };
+  const path = (a, b) => {
+    const [x1, y1] = mid(el[a], 1), [x2, y2] = mid(el[b], 0), m = (x2 - x1) / 2;
+    return `M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`;
+  };
+  const drawWires = () => {
+    if (cur < 0) return;
+    svg.innerHTML = R[cur].wires.map(([a, b]) => `<path class="w" data-w="${a}-${b}" d="${path(a, b)}"/>`).join("");
+  };
+  const dot = (a, b) => {
+    if (still) return;
+    const d = path(a, b);
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", "5"); c.setAttribute("class", "dot");
+    const m = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
+    m.setAttribute("dur", "0.45s"); m.setAttribute("fill", "freeze"); m.setAttribute("begin", "indefinite"); m.setAttribute("path", d);
+    c.append(m); svg.append(c); m.beginElement();
+    setTimeout(() => c.remove(), 520);
+  };
+  function start(i, now) {
+    cur = i; t0 = now; done = 0;
+    const r = R[i], on = new Set(r.wires.flat());
+    for (const [id] of NODES) { el[id].classList.toggle("on", on.has(id)); set(id, { m: 0, t: "" }); }
+    $("mName").textContent = r.name; $("mLine").textContent = r.line;
+    const cap = $("mName").parentElement; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
+    [...rail.children].forEach((b, j) => b.classList.toggle("on", j === i));
+    r.ev.sort((a, b) => a.at - b.at);
+    drawWires();
+  }
+  const tick = (now) => {
+    const dt = now - last; last = now;
+    if (!seen) t0 += dt;
+    else if (cur >= 0) {
+      const r = R[cur], t = (now - t0) / 1000;
+      while (done < r.ev.length && r.ev[done].at <= t) {
+        const e = r.ev[done++];
+        if (e.go) dot(...e.go); else set(e.id, e.v);
+      }
+      rail.children[cur].style.setProperty("--f", Math.min(100, (t / r.d) * 100) + "%");
+      if (t >= r.d && !still) start((cur + 1) % R.length, now);
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(grid);
+  addEventListener("resize", drawWires);
+  start(0, performance.now()); last = performance.now(); requestAnimationFrame(tick);
+})();
+</script>
+{% endblock scripts %}
