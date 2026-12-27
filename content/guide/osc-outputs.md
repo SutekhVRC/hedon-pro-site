@@ -59,8 +59,11 @@ Hedon is on.
   turns on. **Invert** sends the opposite, for a toggle that works the other
   way round.
 
-**Times a second** is the most updates it sends. VRChat drops OSC that
-comes too fast, so 10 to 20 is plenty.
+**How often** sets how fast it sends, from 20 times a second to once a
+minute. Changes go out at most that often, and an unchanged value is sent
+again every second (or at that rate, if slower), so an avatar that reloads
+catches up. VRChat drops OSC that comes too fast, so 10 to 20 times a
+second is plenty for levels, and something slower suits a status.
 
 ## Setting up the avatar
 
