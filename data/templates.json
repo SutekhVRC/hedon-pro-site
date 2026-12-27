@@ -424,7 +424,7 @@
     {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
+      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around doesn't count. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -472,7 +472,7 @@
     {
       "name": "Riding",
       "group": "Teasing",
-      "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it. Every 30th bounce is 5 seconds at full.",
+      "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it, and walking doesn't count. Every 30th bounce is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -593,7 +593,7 @@
         },
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -1111,7 +1111,7 @@
       "knobs": [
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -1156,7 +1156,7 @@
       "knobs": [
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -1221,7 +1221,7 @@
         },
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -1362,7 +1362,7 @@
         },
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -1787,9 +1787,9 @@
       "knobs": [
         {
           "name": "Close at",
-          "about": "How close a hand may come to your hip tracker, in metres",
-          "value": "0.25 m",
-          "along": 0.214
+          "about": "How close a hand may come to your hip tracker, in metres. Arms hanging at your sides are about 0.25 away",
+          "value": "0.2 m",
+          "along": 0.143
         },
         {
           "name": "Grace",
@@ -1820,7 +1820,7 @@
     {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. Vibrates until you set it to Shock.",
+      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. Your spot is where you put the headset on, and a partner's boop moves it. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "boop"
@@ -2117,6 +2117,81 @@
         {
           "name": "Length",
           "about": "How long each shock lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    {
+      "name": "Electrical endurance",
+      "group": "Chance and escalation",
+      "about": "Touch yourself if you can take it. With a hand at your hips your toy runs, and a vibration comes every 3 seconds, each a step stronger, 10% to 50%. Let go and it eases a step every 5 seconds. Needs a hip tracker. Vibrates until you set it to Shock.",
+      "tags": [
+        "punishment",
+        "build-up"
+      ],
+      "slug": "electrical-endurance",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Stream overlay: the Endurance bar",
+        "Shocker: warning",
+        "Shocker: punishment",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Close at",
+          "about": "How close a hand counts as touching, in metres from your hip tracker. Arms hanging at your sides are about 0.25 away",
+          "value": "0.2 m",
+          "along": 0.143
+        },
+        {
+          "name": "Grace",
+          "about": "How long a touch may last before the first one",
+          "value": "1 s",
+          "along": 0.017
+        },
+        {
+          "name": "Every",
+          "about": "While you touch, how often it comes",
+          "value": "3 s",
+          "along": 0.034
+        },
+        {
+          "name": "Steps",
+          "about": "How many it takes to reach the strongest",
+          "value": "10",
+          "along": 0.444
+        },
+        {
+          "name": "Eases every",
+          "about": "Hands off, it drops a step this often",
+          "value": "5 s",
+          "along": 0.068
+        },
+        {
+          "name": "Toy strength",
+          "about": "How strong the toy goes at most, while you touch",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Lowest",
+          "about": "How strong the first one is",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Highest",
+          "about": "How strong it gets at most",
+          "value": "50%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long each one lasts",
           "value": "0.5 s",
           "along": 0.286
         }
@@ -2627,7 +2702,7 @@
       {
         "name": "Hip thrusts",
         "group": "Teasing",
-        "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
+        "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around doesn't count. Every 30th thrust is 5 seconds at full.",
         "tags": [
           "full body",
           "movement"
@@ -2675,7 +2750,7 @@
       {
         "name": "Riding",
         "group": "Teasing",
-        "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it. Every 30th bounce is 5 seconds at full.",
+        "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it, and walking doesn't count. Every 30th bounce is 5 seconds at full.",
         "tags": [
           "full body",
           "movement"
@@ -2798,7 +2873,7 @@
           },
           {
             "name": "Kneeling height",
-            "about": "Your head lower than this counts as kneeling",
+            "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
             "value": "65%",
             "along": 0.65
           },
@@ -3320,7 +3395,7 @@
         "knobs": [
           {
             "name": "Kneeling height",
-            "about": "Your head lower than this counts as kneeling",
+            "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
             "value": "65%",
             "along": 0.65
           },
@@ -3365,7 +3440,7 @@
         "knobs": [
           {
             "name": "Kneeling height",
-            "about": "Your head lower than this counts as kneeling",
+            "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
             "value": "65%",
             "along": 0.65
           },
@@ -3430,7 +3505,7 @@
           },
           {
             "name": "Kneeling height",
-            "about": "Your head lower than this counts as kneeling",
+            "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
             "value": "65%",
             "along": 0.65
           },
@@ -3571,7 +3646,7 @@
           },
           {
             "name": "Kneeling height",
-            "about": "Your head lower than this counts as kneeling",
+            "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
             "value": "65%",
             "along": 0.65
           },
@@ -3996,9 +4071,9 @@
         "knobs": [
           {
             "name": "Close at",
-            "about": "How close a hand may come to your hip tracker, in metres",
-            "value": "0.25 m",
-            "along": 0.214
+            "about": "How close a hand may come to your hip tracker, in metres. Arms hanging at your sides are about 0.25 away",
+            "value": "0.2 m",
+            "along": 0.143
           },
           {
             "name": "Grace",
@@ -4029,7 +4104,7 @@
       {
         "name": "Stay put",
         "group": "Rules",
-        "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. Vibrates until you set it to Shock.",
+        "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. Your spot is where you put the headset on, and a partner's boop moves it. Vibrates until you set it to Shock.",
         "tags": [
           "bondage",
           "boop"
@@ -4328,6 +4403,81 @@
           {
             "name": "Length",
             "about": "How long each shock lasts",
+            "value": "0.5 s",
+            "along": 0.286
+          }
+        ]
+      },
+      {
+        "name": "Electrical endurance",
+        "group": "Chance and escalation",
+        "about": "Touch yourself if you can take it. With a hand at your hips your toy runs, and a vibration comes every 3 seconds, each a step stronger, 10% to 50%. Let go and it eases a step every 5 seconds. Needs a hip tracker. Vibrates until you set it to Shock.",
+        "tags": [
+          "punishment",
+          "build-up"
+        ],
+        "slug": "electrical-endurance",
+        "listens": [
+          "Your trackers (SteamVR)"
+        ],
+        "drives": [
+          "Stream overlay: the Endurance bar",
+          "Shocker: warning",
+          "Shocker: punishment",
+          "Toy"
+        ],
+        "knobs": [
+          {
+            "name": "Close at",
+            "about": "How close a hand counts as touching, in metres from your hip tracker. Arms hanging at your sides are about 0.25 away",
+            "value": "0.2 m",
+            "along": 0.143
+          },
+          {
+            "name": "Grace",
+            "about": "How long a touch may last before the first one",
+            "value": "1 s",
+            "along": 0.017
+          },
+          {
+            "name": "Every",
+            "about": "While you touch, how often it comes",
+            "value": "3 s",
+            "along": 0.034
+          },
+          {
+            "name": "Steps",
+            "about": "How many it takes to reach the strongest",
+            "value": "10",
+            "along": 0.444
+          },
+          {
+            "name": "Eases every",
+            "about": "Hands off, it drops a step this often",
+            "value": "5 s",
+            "along": 0.068
+          },
+          {
+            "name": "Toy strength",
+            "about": "How strong the toy goes at most, while you touch",
+            "value": "60%",
+            "along": 0.6
+          },
+          {
+            "name": "Lowest",
+            "about": "How strong the first one is",
+            "value": "10%",
+            "along": 0.1
+          },
+          {
+            "name": "Highest",
+            "about": "How strong it gets at most",
+            "value": "50%",
+            "along": 0.5
+          },
+          {
+            "name": "Length",
+            "about": "How long each one lasts",
             "value": "0.5 s",
             "along": 0.286
           }
@@ -4838,7 +4988,7 @@
     "thrust": {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Every 30th thrust is 5 seconds at full.",
+      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around doesn't count. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -4886,7 +5036,7 @@
     "riding": {
       "name": "Riding",
       "group": "Teasing",
-      "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it. Every 30th bounce is 5 seconds at full.",
+      "about": "Follows how hard you ride, kneeling over them or in their lap. Standing up stops it, and walking doesn't count. Every 30th bounce is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
@@ -5007,7 +5157,7 @@
         },
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -5525,7 +5675,7 @@
       "knobs": [
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -5570,7 +5720,7 @@
       "knobs": [
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -5635,7 +5785,7 @@
         },
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -5776,7 +5926,7 @@
         },
         {
           "name": "Kneeling height",
-          "about": "Your head lower than this counts as kneeling",
+          "about": "Your head lower than this counts as kneeling. In VR it's measured against your standing height",
           "value": "65%",
           "along": 0.65
         },
@@ -6201,9 +6351,9 @@
       "knobs": [
         {
           "name": "Close at",
-          "about": "How close a hand may come to your hip tracker, in metres",
-          "value": "0.25 m",
-          "along": 0.214
+          "about": "How close a hand may come to your hip tracker, in metres. Arms hanging at your sides are about 0.25 away",
+          "value": "0.2 m",
+          "along": 0.143
         },
         {
           "name": "Grace",
@@ -6234,7 +6384,7 @@
     "stay-put": {
       "name": "Stay put",
       "group": "Rules",
-      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. A partner's boop moves your spot. Vibrates until you set it to Shock.",
+      "about": "Stay within half a metre of your spot, measured at your hips with a hip tracker, so kneeling and bowing don't count. Wandering is a beep, then a vibration every 5 seconds. Your spot is where you put the headset on, and a partner's boop moves it. Vibrates until you set it to Shock.",
       "tags": [
         "bondage",
         "boop"
@@ -6531,6 +6681,81 @@
         {
           "name": "Length",
           "about": "How long each shock lasts",
+          "value": "0.5 s",
+          "along": 0.286
+        }
+      ]
+    },
+    "electrical-endurance": {
+      "name": "Electrical endurance",
+      "group": "Chance and escalation",
+      "about": "Touch yourself if you can take it. With a hand at your hips your toy runs, and a vibration comes every 3 seconds, each a step stronger, 10% to 50%. Let go and it eases a step every 5 seconds. Needs a hip tracker. Vibrates until you set it to Shock.",
+      "tags": [
+        "punishment",
+        "build-up"
+      ],
+      "slug": "electrical-endurance",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Stream overlay: the Endurance bar",
+        "Shocker: warning",
+        "Shocker: punishment",
+        "Toy"
+      ],
+      "knobs": [
+        {
+          "name": "Close at",
+          "about": "How close a hand counts as touching, in metres from your hip tracker. Arms hanging at your sides are about 0.25 away",
+          "value": "0.2 m",
+          "along": 0.143
+        },
+        {
+          "name": "Grace",
+          "about": "How long a touch may last before the first one",
+          "value": "1 s",
+          "along": 0.017
+        },
+        {
+          "name": "Every",
+          "about": "While you touch, how often it comes",
+          "value": "3 s",
+          "along": 0.034
+        },
+        {
+          "name": "Steps",
+          "about": "How many it takes to reach the strongest",
+          "value": "10",
+          "along": 0.444
+        },
+        {
+          "name": "Eases every",
+          "about": "Hands off, it drops a step this often",
+          "value": "5 s",
+          "along": 0.068
+        },
+        {
+          "name": "Toy strength",
+          "about": "How strong the toy goes at most, while you touch",
+          "value": "60%",
+          "along": 0.6
+        },
+        {
+          "name": "Lowest",
+          "about": "How strong the first one is",
+          "value": "10%",
+          "along": 0.1
+        },
+        {
+          "name": "Highest",
+          "about": "How strong it gets at most",
+          "value": "50%",
+          "along": 0.5
+        },
+        {
+          "name": "Length",
+          "about": "How long each one lasts",
           "value": "0.5 s",
           "along": 0.286
         }
