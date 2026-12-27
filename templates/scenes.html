@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{#
+  Scenes: a few templates running together, told as a story. The site's
+  feature switcher (big names, one clip, the story under it), then what can
+  start something, decide and drive it. The words are in content/scenes.md.
+#}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description }}{% endblock description %}
+{% block body_class %}pg-scenes{% endblock body_class %}
+{% block content %}
+<div class="scenes-top">
+  <p class="eyebrow">{{ page.extra.scenes_eyebrow }}</p>
+  <h1>{{ page.extra.scenes_title }}</h1>
+  <p class="lead">{{ page.extra.scenes_lead }}</p>
+</div>
+
+<div class="feats scn" id="scn">
+  <ul class="fnames" id="snames">{% for sc in page.extra.scenes %}<li><button data-i="{{ loop.index0 }}">{{ sc.name }}<i></i></button></li>{% endfor %}</ul>
+  <div class="fshow">
+    <div class="fclips">{% for sc in page.extra.scenes %}
+      <div class="fclip"><video src="{{ get_url(path='videos/' ~ sc.clip ~ '.mp4') }}" poster="{{ get_url(path='images/clips/' ~ sc.clip ~ '.jpg') }}" muted loop playsinline preload="none"></video></div>{% endfor %}
+    </div>
+    {% for sc in page.extra.scenes %}
+    <div class="fdetail" hidden>{% for line in sc.story %}<p>{{ line }}</p>{% endfor %}<p class="suses">{% for u in sc.uses %}<span>{{ u }}</span>{% endfor %}</p></div>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="wiring" id="wiring">
+  <div class="wiring-head">
+    <h2 class="reveal">{{ page.extra.wire_title }}</h2>
+    <p class="lead reveal d1">{{ page.extra.wire_lead }}</p>
+  </div>
+  <div class="wgrid reveal d2" id="wgrid">
+    <svg class="wlines" id="wlines" aria-hidden="true"></svg>
+    <ul class="wcol">{% for w in page.extra.wire_from %}<li>{{ w }}</li>{% endfor %}</ul>
+    <ul class="wcol mid">{% for w in page.extra.wire_mid %}<li>{{ w }}</li>{% endfor %}</ul>
+    <ul class="wcol">{% for w in page.extra.wire_to %}<li>{{ w }}</li>{% endfor %}</ul>
+  </div>
+  <a class="link more-own reveal d3" href="{{ get_url(path='@/templates.md') }}">See all the templates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</section>
+{% endblock content %}
+{% block scripts %}
+<script>
+const $ = (id) => document.getElementById(id);
+
+/* Scenes: one at a time; a click or hover picks one, and it moves on by
+   itself every 9 s while on screen and not pointed at */
+(() => {
+  const names = [...document.querySelectorAll("#snames button")];
+  const clips = [...document.querySelectorAll("#scn .fclip")];
+  const details = [...document.querySelectorAll("#scn .fdetail")];
+  const EVERY = 9000, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let cur = -1, t0 = 0, held = false, seen = false, hover;
+  const show = (i) => {
+    if (i === cur) return; cur = i; t0 = performance.now();
+    names.forEach((b, j) => b.classList.toggle("on", j === i));
+    clips.forEach((c, j) => { c.classList.toggle("on", j === i); const v = c.querySelector("video"); j === i ? (v.preload = "auto", v.play().catch(() => {})) : v.pause(); });
+    details.forEach((d, j) => { d.hidden = j !== i; if (j === i) { d.classList.remove("in"); void d.offsetWidth; d.classList.add("in"); } });
+  };
+  names.forEach((b, i) => {
+    b.onclick = () => show(i);
+    b.onmouseenter = () => { clearTimeout(hover); hover = setTimeout(() => show(i), 120); };
+    b.onmouseleave = () => clearTimeout(hover);
+  });
+  const box = $("scn");
+  box.addEventListener("mouseenter", () => { held = true; });
+  box.addEventListener("mouseleave", () => { held = false; t0 = performance.now(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
+  const tick = (now) => {
+    const f = Math.min(1, (now - t0) / EVERY);
+    if (names[cur]) names[cur].style.setProperty("--f", (still ? 0 : f * 100) + "%");
+    if (held || !seen || still) t0 = now - f * EVERY;
+    else if (f >= 1) show((cur + 1) % names.length);
+    requestAnimationFrame(tick);
+  };
+  show(0); requestAnimationFrame(tick);
+})();
+
+/* Anything can start anything: wires one of each column in turn, from a
+   start through what decides to what it drives. Still, with reduced motion. */
+(() => {
+  const grid = $("wgrid"), svg = $("wlines");
+  if (!grid) return;
+  const cols = [...grid.querySelectorAll(".wcol")].map((c) => [...c.children]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let last = [], timer = 0, seen = false;
+  const pick = (list, not) => {
+    let el;
+    do el = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && el === not);
+    return el;
+  };
+  const curve = (a, b) => {
+    const g = grid.getBoundingClientRect(), r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+    const x1 = r1.right - g.left + 8, y1 = r1.top + r1.height / 2 - g.top;
+    const x2 = r2.left - g.left - 8, y2 = r2.top + r2.height / 2 - g.top;
+    const m = (x2 - x1) / 2;
+    return `M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`;
+  };
+  const wire = () => {
+    last.forEach((el) => el.classList.remove("on"));
+    last = cols.map((c, i) => pick(c, last[i]));
+    last.forEach((el) => el.classList.add("on"));
+    svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])]
+      .map((d) => `<path d="${d}" pathLength="1"/>`).join("");
+  };
+  const run = () => {
+    clearInterval(timer);
+    if (seen && !still) timer = setInterval(wire, 2200);
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .3 }).observe(grid);
+  addEventListener("resize", () => last.length && (svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])].map((d) => `<path d="${d}" pathLength="1"/>`).join("")));
+  grid.addEventListener("mouseover", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+    const i = cols.findIndex((c) => c.includes(li));
+    if (i < 0) return;
+    last.forEach((el) => el.classList.remove("on"));
+    last = cols.map((c, j) => (j === i ? li : pick(c, last[j])));
+    last.forEach((el) => el.classList.add("on"));
+    svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])].map((d) => `<path d="${d}" pathLength="1"/>`).join("");
+    run();
+  });
+  wire();
+})();
+</script>
+{% endblock scripts %}
