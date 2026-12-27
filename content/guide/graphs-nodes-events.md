@@ -1,7 +1,7 @@
 +++
 title = "Nodes: events"
 description = "Moments, timers, counts and chance."
-weight = 6
+weight = 7
 [extra]
 group = "Making graphs"
 soon = true

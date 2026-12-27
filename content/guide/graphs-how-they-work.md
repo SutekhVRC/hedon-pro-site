@@ -14,8 +14,9 @@ shocker, an avatar parameter or the stream overlay.
 
 Every [template](@/guide/graph-templates.md) is an ordinary graph, so the
 quickest way to learn is to open one in **Edit** and watch it run. When
-you're ready to build, the [tutorial](@/guide/graphs-tutorial.md) walks
-through one from an empty canvas.
+you're ready to build, [Try it](@/guide/graphs-try-it.md) lets you wire
+one up right here, and the [tutorial](@/guide/graphs-tutorial.md) walks
+through one in the app from an empty canvas.
 
 ## What flows along a wire
 

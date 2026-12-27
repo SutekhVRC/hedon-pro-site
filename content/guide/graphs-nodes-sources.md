@@ -1,7 +1,7 @@
 +++
 title = "Nodes: sources"
 description = "What a graph listens to: your avatar, VRChat, SteamVR, patterns and knobs."
-weight = 4
+weight = 5
 [extra]
 group = "Making graphs"
 soon = true

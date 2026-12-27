@@ -1,7 +1,7 @@
 +++
 title = "Configure and templates"
 description = "Making a graph easy for anyone to set up and tune, and sharing it."
-weight = 8
+weight = 9
 [extra]
 group = "Making graphs"
 soon = true
