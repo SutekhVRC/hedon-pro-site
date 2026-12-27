@@ -370,8 +370,10 @@
       tasks: [FLAG("wobbled", "Try <b>A wobbly pat</b> and watch the count jump", wobble), ADD("cooldown"), W_("edge", "on", "cooldown", "in", "Wire the Edge's <b>on</b> into the Cooldown"), W_("cooldown", "out", "counter", "count", "Wire the Cooldown into the Counter's <b>count</b>"),
         { text: "Delete the old wire from the Edge to the Counter. Event inputs take any number of wires, so it stays until you do", done: () => !has("edge", "on", "counter", "count"), act: () => unwire("edge", "on", "counter", "count"), ports: [["edge", "on", "out"], ["counter", "count", "in"]] },
         FLAG("wobbleOnce", "A wobbly pat now counts once", wobble)] },
-    { t: "The reward", p: "A Pulse turns an event into on, for a while. A Max passes on whichever input is higher, so the purr and the reward share the toy.",
-      tasks: [ADD("pulse"), W_("counter", "every", "pulse", "in", "Wire the Counter's <b>every</b> into the Pulse"), ADD("max"), W_("pattern", "out", "max", "a", "Wire the Pattern into the Max's <b>a</b>"), W_("pulse", "out", "max", "b", "Wire the Pulse into the Max's <b>b</b>"), W_("max", "out", "toy", "in", "Wire the Max into the toy"), FLAG("reward", "Pat to the fifth, and it's five seconds at full", () => pats(patsLeft()))] },
+    { t: "The reward", p: "A Pulse turns an event into on, for a while. A Max passes on whichever input is higher, so the purr and the reward share the toy. The Max drives the toy now, in place of the Pattern.",
+      tasks: [ADD("pulse"), W_("counter", "every", "pulse", "in", "Wire the Counter's <b>every</b> into the Pulse"), ADD("max"), W_("pattern", "out", "max", "a", "Wire the Pattern into the Max's <b>a</b>"), W_("pulse", "out", "max", "b", "Wire the Pulse into the Max's <b>b</b>"),
+        { text: "Delete the wire from the Pattern to the toy", done: () => !has("pattern", "out", "toy", "in"), act: () => unwire("pattern", "out", "toy", "in"), ports: [["pattern", "out", "out"], ["toy", "in", "in"]] },
+        W_("max", "out", "toy", "in", "Wire the Max into the toy"), FLAG("reward", "Pat to the fifth, and it's five seconds at full", () => pats(patsLeft()))] },
     { t: "That's Good pet.", p: "The same graph as the template, minus its knobs and stream pop-up. Play with it, change the settings, rewire it. Hedon Pro has {{ tcount }} templates like it, all built this way.", tasks: [], last: true },
   ];
 
