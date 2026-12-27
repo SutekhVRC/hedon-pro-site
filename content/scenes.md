@@ -17,20 +17,20 @@ wire_lead = "Wire what starts it, through what decides, to what it drives. Every
 [[extra.scenes]]
 name = "Party pet"
 clip = "leash"
-story = ["Friends pat your head and your toy purrs. Every 10th pat is \"Good pet!\" and five seconds at full.", "Wander off and you're warned, then buzzed. A boop moves your spot."]
-uses = ["Good pet", "Stay put", "Hip tracker"]
+story = ["Friends pat your head and your toy purrs. Every 10th pat is \"Good pet!\" and five seconds at full.", "Your toy follows your tail when they tug it. Wander off and you're warned, then buzzed."]
+uses = ["Good pet", "Tail tease", "Stay put", "Hip tracker"]
 
 [[extra.scenes]]
 name = "Training night"
 clip = "kneel"
-story = ["A boop and three beeps. Kneel in time, or else.", "Then hands behind your head, then hold still, and in VR your head and hands count too."]
-uses = ["Kneel in time", "Hands behind your head", "Hold still", "Shocker"]
+story = ["Kneel and bow your head for two seconds to be rewarded. Then stay down, standing is a beep and five seconds to get back down.", "Hands behind your head when you're told, and keep them there."]
+uses = ["Bow down", "Stay down", "Hands behind your head", "Shocker"]
 
 [[extra.scenes]]
 name = "Edging, live"
 clip = "denied"
-story = ["The Arousal bar fills while you're used, and \"On the edge!\" pops up for chat.", "Eight seconds deep and it all stops. Denied, until you've been left alone."]
-uses = ["Arousal meter", "Denied", "SPS", "Stream overlay"]
+story = ["The Arousal bar fills while you're used and your toy follows it, with \"On the edge!\" for chat.", "When they pull out after a while, three fading pulses."]
+uses = ["Arousal meter", "Afterglow", "SPS", "Stream overlay"]
 
 [[extra.scenes]]
 name = "Marked"
@@ -39,10 +39,10 @@ story = ["Every spank leaves a mark on your avatar, a little stronger each time,
 uses = ["Marked", "Strip tease", "Avatar toggles"]
 
 [[extra.scenes]]
-name = "Gagged"
+name = "Quiet time"
 clip = "silenced"
-story = ["While the gag is on, talking gets one beep and two seconds to finish.", "Loud anyway? That's a strike, and strike three buzzes, with \"Strike three!\" on stream."]
-uses = ["Silenced", "Three strikes", "Mic level", "Shocker"]
+story = ["Too loud three times and your gag goes on for 30 seconds.", "Stay quiet and your toy keeps going. Mute yourself and it beats like a heart."]
+uses = ["Gagged", "Hush", "Muted heartbeat", "A gag on your avatar"]
 
 [[extra.scenes]]
 name = "Endurance"
