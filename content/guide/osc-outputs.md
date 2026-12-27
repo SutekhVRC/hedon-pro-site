@@ -63,7 +63,8 @@ Hedon is on.
 minute. Changes go out at most that often, and an unchanged value is sent
 again every second (or at that rate, if slower), so an avatar that reloads
 catches up. VRChat drops OSC that comes too fast, so 10 to 20 times a
-second is plenty for levels, and something slower suits a status.
+second is plenty for levels, and something slower suits a status. Turn on
+**Send only on change** to never send an unchanged value again.
 
 ## Setting up the avatar
 
