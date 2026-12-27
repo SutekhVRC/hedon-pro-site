@@ -1,7 +1,7 @@
 +++
 title = "Nodes: processing and logic"
 description = "Shaping levels, deciding on and off, and math."
-weight = 5
+weight = 6
 [extra]
 group = "Making graphs"
 soon = true

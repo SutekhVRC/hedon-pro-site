@@ -1,7 +1,7 @@
 +++
 title = "Nodes: outputs and subsystems"
 description = "What a graph drives, and graphs inside graphs."
-weight = 7
+weight = 8
 [extra]
 group = "Making graphs"
 soon = true

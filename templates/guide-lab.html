@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+{#
+  A guide page with a working graph to build: a small copy of the editor
+  (boxes, ports, wires, live values) and steps that check themselves as you
+  go. It builds Good pet, the same graph as the written tutorial. The page's
+  own words follow it.
+#}
+{% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block content %}
+{% set sec = get_section(path=page.ancestors | last) %}
+<div class="guide lab-page">
+  {% set cur = page.path %}{% set toc = page.toc %}
+  {% include "partials/doc-side.html" %}
+  <article>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+
+    <div class="lab" id="lab">
+      <div class="lstep">
+        <div class="lsl">
+          <div class="lstep-top"><span class="lnum" id="lNum"></span><div class="ldots" id="lDots"></div></div>
+          <h2 class="ltitle" id="lTitle"></h2>
+          <p class="ltext" id="lText"></p>
+        </div>
+        <ul class="ltasks" id="lTasks"></ul>
+        <div class="lnav">
+          <button class="key" id="lBack">Back</button>
+          <button class="key" id="lShow">Show me</button>
+          <button class="key" id="lNext">Next</button>
+        </div>
+      </div>
+      <div class="lwork">
+        <div class="ltop">
+          <div class="lpal" id="lPal"><span class="lpal-k">Add a box</span></div>
+          <div class="lhand"><button class="key" id="lWob">A wobbly pat</button><button class="key" id="lPat">Hold to pat</button></div>
+        </div>
+        <div class="lcv-wrap" id="lWrap">
+          <div class="lcv" id="lCv">
+            <svg class="lwires" id="lWires" aria-hidden="true"></svg>
+          </div>
+        </div>
+        <p class="lsmall">Scroll the canvas sideways. It's easier on a computer, where it all fits.</p>
+        <div class="lbar">
+          <span class="lmsg" id="lMsg"></span>
+          <span class="lkey"><i class="k-l"></i>Level<i class="k-b"></i>On/off<i class="k-e"></i>Event</span>
+        </div>
+      </div>
+    </div>
+
+    {{ page.content | safe }}
+    {% if page.extra.soon %}<p class="soon-note">Hedon Pro is coming soon. <a href="{{ config.extra.discord }}">Join the Discord</a> to get notified when it's out.</p>{% endif %}
+  </article>
+</div>
+{% endblock content %}
+{% block scripts %}
+{% set tdata = load_data(path="data/templates.json") %}{% set tcount = tdata.templates | length %}
+{% include "partials/doc-script.html" %}
+<script>
+/* The graph lab: a small, honest copy of the editor. Boxes run 60 times a
+   second from left to right along the wires; levels and on/off flow, events
+   travel as dots. The same rules as the app: events only meet events, each
+   input takes one wire (event inputs any number), and no loops. */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const cv = $("lCv"), svg = $("lWires"), wrap = $("lWrap");
+  if (!cv) return;
+  const W = 1370, H = 500, NW = 140, HEAD = 30, PAD = 6, ROW = 24;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Kinds: l level, b on/off, e event. Each box: its group, ports, settings
+  // (key, name, min, max, step, unit) and how it runs.
+  const T = {
+    head: { label: "Avatar parameter", sub: "Head contact", g: "src", ins: [], outs: [["out", "l"]], sets: [] },
+    compare: { label: "Compare", g: "logic", ins: [["in", "l"]], outs: [["out", "b"]], sets: [["th", "Above", 0, 0.9, 0.05, ""]] },
+    pattern: { label: "Pattern", sub: "Wave", g: "src", ins: [["play", "b"]], outs: [["out", "l"]], sets: [["len", "Length", 0.5, 4, 0.5, " s"]] },
+    edge: { label: "Edge", g: "ev", ins: [["in", "l"]], outs: [["on", "e"], ["off", "e"]], sets: [] },
+    cooldown: { label: "Cooldown", g: "ev", ins: [["in", "e"]], outs: [["out", "e"]], sets: [["wait", "Wait", 0.5, 3, 0.5, " s"]] },
+    counter: { label: "Counter", g: "ev", ins: [["count", "e"], ["reset", "e"]], outs: [["every", "e"], ["progress", "l"]], sets: [["every", "Every", 2, 20, 1, ""]] },
+    pulse: { label: "Pulse", g: "ev", ins: [["in", "e"]], outs: [["out", "b"]], sets: [["len", "Length", 1, 10, 1, " s"]] },
+    max: { label: "Max", g: "logic", ins: [["a", "l"], ["b", "l"]], outs: [["out", "l"]], sets: [] },
+    toy: { label: "Toy motor", sub: "Your toy", g: "out", ins: [["in", "l"]], outs: [], sets: [] },
+  };
+  const DEF = { compare: { th: 0.1 }, pattern: { len: 1.5 }, cooldown: { wait: 1 }, counter: { every: 10 }, pulse: { len: 5 } };
+  const SLOT = { head: [20, 175], compare: [190, 175], pattern: [530, 40], edge: [360, 320], cooldown: [530, 320], counter: [700, 320], pulse: [870, 320], max: [1040, 150], toy: [1210, 150] };
+
+  let N = {}, wires = [], sel = null, flags = {}, pulses = [];
+  const portY = (n, i) => n.y + HEAD + PAD + ROW * i + ROW / 2;
+  const portXY = (id, p, dir) => {
+    const n = N[id], list = dir === "in" ? T[n.t].ins : T[n.t].outs, i = list.findIndex((x) => x[0] === p);
+    return [dir === "in" ? n.x : n.x + NW, portY(n, i)];
+  };
+  const kindOf = (id, p, dir) => (dir === "in" ? T[N[id].t].ins : T[N[id].t].outs).find((x) => x[0] === p)[1];
+
+  // ---- boxes ----
+  function addNode(t, quiet) {
+    if (N[t]) return;
+    const [x, y] = SLOT[t], d = T[t];
+    const n = { t, x, y, set: { ...(DEF[t] || {}) }, out: {}, ev: {}, st: {} };
+    const el = document.createElement("div");
+    el.className = `ln g-${d.g}${quiet ? "" : " pop"}`; el.dataset.n = t;
+    const rows = Math.max(d.ins.length, d.outs.length);
+    let ports = "";
+    for (let i = 0; i < rows; i++) {
+      const a = d.ins[i], b = d.outs[i];
+      ports += `<div class="lr">${a ? `<span class="pt in k-${a[1]}" data-n="${t}" data-p="${a[0]}" data-d="in"></span><span class="pn">${a[0]}</span>` : "<span></span>"}<span class="sp"></span>${b ? `<span class="pn">${b[0]}</span><span class="pt out k-${b[1]}" data-n="${t}" data-p="${b[0]}" data-d="out"></span>` : ""}</div>`;
+    }
+    const sets = d.sets.map(([k, name]) => `<div class="ls"><span>${name}</span><button data-n="${t}" data-k="${k}" data-d="-1" aria-label="Less">&minus;</button><b data-v="${k}"></b><button data-n="${t}" data-k="${k}" data-d="1" aria-label="More">+</button></div>`).join("");
+    el.innerHTML = `<div class="lh"><i></i>${d.label}${d.sub ? `<small>${d.sub}</small>` : ""}</div><div class="lp">${ports}</div><div class="lv">${sets}<div class="lread"><span class="lrt"></span><div class="lm"><b></b></div></div></div>`;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    cv.append(el); n.el = el; N[t] = n;
+    showSets(n);
+    if (t === "toy") el.insertAdjacentHTML("beforeend", `<div class="ltoy"><svg viewBox="0 0 40 60"><rect x="12" y="4" width="16" height="44" rx="8"/><rect x="16" y="48" width="8" height="8" rx="2"/></svg></div>`);
+    paletteState();
+  }
+  function showSets(n) {
+    n.el.querySelectorAll("[data-v]").forEach((b) => { const k = b.dataset.v, s = T[n.t].sets.find((x) => x[0] === k); b.textContent = +n.set[k].toFixed(2) + s[5]; });
+  }
+  cv.addEventListener("click", (e) => {
+    const b = e.target.closest(".ls button");
+    if (!b) return;
+    const n = N[b.dataset.n], k = b.dataset.k, s = T[n.t].sets.find((x) => x[0] === k);
+    n.set[k] = Math.round(Math.min(s[3], Math.max(s[2], n.set[k] + s[4] * +b.dataset.d)) * 100) / 100;
+    showSets(n);
+  });
+
+  // ---- wires ----
+  const reaches = (a, b) => { // does a's output lead to b?
+    if (a === b) return true;
+    return wires.some((w) => w.a === a && reaches(w.b, b));
+  };
+  function connect(a, ap, b, bp) {
+    const ka = kindOf(a, ap, "out"), kb = kindOf(b, bp, "in");
+    if ((ka === "e") !== (kb === "e")) return say("Events only meet events.");
+    if (a === b || reaches(b, a)) return say("Wires can't make a loop.");
+    if (wires.some((w) => w.a === a && w.ap === ap && w.b === b && w.bp === bp)) return;
+    if (kb !== "e") {
+      const old = wires.find((w) => w.b === b && w.bp === bp);
+      if (old) { wires = wires.filter((w) => w !== old); say("Each input takes one wire, so the new one replaced the old."); }
+    }
+    wires.push({ a, ap, b, bp, k: ka });
+    draw();
+  }
+  const has = (a, ap, b, bp) => wires.some((w) => w.a === a && w.ap === ap && w.b === b && w.bp === bp);
+  const unwire = (a, ap, b, bp) => { wires = wires.filter((w) => !(w.a === a && w.ap === ap && w.b === b && w.bp === bp)); if (sel && !wires.includes(sel)) sel = null; draw(); };
+  const curve = ([x1, y1], [x2, y2]) => { const m = Math.max(50, Math.abs(x2 - x1) / 2); return `M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`; };
+  function draw() {
+    svg.innerHTML = wires.map((w, i) => `<path class="lw k-${w.k}${w === sel ? " sel" : ""}" data-i="${i}" d="${curve(portXY(w.a, w.ap, "out"), portXY(w.b, w.bp, "in"))}"/><path class="lw-hit" data-i="${i}" d="${curve(portXY(w.a, w.ap, "out"), portXY(w.b, w.bp, "in"))}"/>`).join("") + '<path class="lw-temp" id="lTemp"/><g id="lPulse"></g>';
+    wires.forEach((w, i) => { w.path = svg.querySelector(`path.lw[data-i="${i}"]`); });
+    const x = $("lX");
+    if (x) x.remove();
+    if (sel) {
+      const p = sel.path, L = p.getTotalLength(), m = p.getPointAtLength(L / 2);
+      const b = document.createElement("button");
+      b.id = "lX"; b.className = "lx"; b.textContent = "×"; b.setAttribute("aria-label", "Delete this wire");
+      b.style.left = m.x + "px"; b.style.top = m.y + "px";
+      b.onclick = (e) => { e.stopPropagation(); unwire(sel.a, sel.ap, sel.b, sel.bp); };
+      cv.append(b);
+    }
+  }
+  svg.addEventListener("click", (e) => {
+    const h = e.target.closest(".lw-hit");
+    sel = h ? wires[+h.dataset.i] : null; draw();
+  });
+  cv.addEventListener("pointerdown", (e) => { if (!e.target.closest(".lw-hit, .lx, .pt, .ls")) { if (sel) { sel = null; draw(); } } });
+  addEventListener("keydown", (e) => { if (sel && (e.key === "Delete" || e.key === "Backspace") && !e.target.closest("input, textarea")) { e.preventDefault(); unwire(sel.a, sel.ap, sel.b, sel.bp); } });
+
+  // Dragging: from a port to a port of the other side, or a box by its header
+  let scale = 1, cw = W, drag = null;
+  const toCv = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; };
+  cv.addEventListener("pointerdown", (e) => {
+    const pt = e.target.closest(".pt"), hd = e.target.closest(".lh");
+    if (pt) {
+      e.preventDefault();
+      drag = { kind: "wire", n: pt.dataset.n, p: pt.dataset.p, d: pt.dataset.d, k: kindOf(pt.dataset.n, pt.dataset.p, pt.dataset.d) };
+      cv.classList.add("wiring", "from-" + drag.d, "drag-" + (drag.k === "e" ? "e" : "v"));
+      cv.setPointerCapture(e.pointerId);
+    } else if (hd) {
+      const n = N[hd.parentElement.dataset.n], [x, y] = toCv(e);
+      drag = { kind: "box", n, dx: x - n.x, dy: y - n.y };
+      cv.setPointerCapture(e.pointerId);
+    }
+  });
+  cv.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const [x, y] = toCv(e);
+    if (drag.kind === "box") {
+      const n = drag.n;
+      n.x = Math.max(0, Math.min(cw - NW, x - drag.dx)); n.y = Math.max(0, Math.min(H - 60, y - drag.dy));
+      n.el.style.left = n.x + "px"; n.el.style.top = n.y + "px"; draw();
+    } else {
+      const from = portXY(drag.n, drag.p, drag.d);
+      $("lTemp").setAttribute("d", drag.d === "out" ? curve(from, [x, y]) : curve([x, y], from));
+      $("lTemp").setAttribute("class", "lw-temp k-" + drag.k);
+    }
+  });
+  cv.addEventListener("pointerup", (e) => {
+    if (!drag) return;
+    if (drag.kind === "wire") {
+      const t = document.elementFromPoint(e.clientX, e.clientY), pt = t && t.closest(".pt");
+      if (pt && pt.dataset.d !== drag.d) {
+        if (drag.d === "out") connect(drag.n, drag.p, pt.dataset.n, pt.dataset.p);
+        else connect(pt.dataset.n, pt.dataset.p, drag.n, drag.p);
+      }
+      const tmp = $("lTemp"); if (tmp) tmp.removeAttribute("d");
+      cv.classList.remove("wiring", "from-in", "from-out", "drag-e", "drag-v");
+    }
+    drag = null;
+  });
+
+  let msgT;
+  function say(s) { const m = $("lMsg"); m.textContent = s; m.classList.add("on"); clearTimeout(msgT); msgT = setTimeout(() => m.classList.remove("on"), 3200); }
+
+  // ---- the hand on your head ----
+  // Holding Pat brings a hand in close (with a little life to it). A wobbly
+  // pat lands, slips off and back three times, then rests a moment.
+  let holding = false, auto = false, wob = null, hand = 0, clock = 0;
+  const patB = $("lPat");
+  patB.addEventListener("pointerdown", (e) => { e.preventDefault(); holding = true; patB.classList.add("on"); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => patB.addEventListener(ev, () => { holding = false; patB.classList.remove("on"); }));
+  patB.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); holding = true; patB.classList.add("on"); } });
+  patB.addEventListener("keyup", () => { holding = false; patB.classList.remove("on"); });
+  $("lWob").onclick = () => { wob = { t: 0, start: N.counter ? N.counter.st.total || 0 : 0 }; };
+  // For Show me: the same hand, moved for you
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function patFor(sec) { auto = true; patB.classList.add("on"); await sleep(sec * 1000); auto = false; patB.classList.remove("on"); }
+  async function pats(n) {
+    for (let i = 0; i < n; i++) { await patFor(.45); await sleep(Math.max(1100, (N.cooldown ? N.cooldown.set.wait : 0) * 1000 + 200)); }
+  }
+  const patsLeft = () => (N.counter ? N.counter.set.every - (N.counter.st.n || 0) : 1);
+  async function wobble() { $("lWob").click(); await sleep(2300); }
+  function handLevel(dt) {
+    if (wob) {
+      wob.t += dt;
+      const t = wob.t;
+      if (t > 1.9) {
+        const cnt = N.counter ? (N.counter.st.total || 0) - wob.start : 0;
+        flags.wobbled = true;
+        if (cnt === 1 && N.cooldown && wires.some((w) => w.a === "cooldown" && w.b === "counter")) flags.wobbleOnce = true;
+        wob = null; return 0;
+      }
+      // in, off, in, off, in, then resting
+      const offs = [[.25, .35], [.5, .6], [.75, .85]];
+      if (t < .1) return t * 7;
+      for (const [a, b] of offs) if (t > a && t < b) return .04;
+      return .62 + .05 * Math.sin(t * 13);
+    }
+    const target = holding || auto ? .82 + .06 * Math.sin(clock * 5) : 0;
+    hand += (target - hand) * Math.min(1, dt * (target ? 9 : 12));
+    return hand < .005 ? 0 : hand;
+  }
+
+  // ---- running ----
+  function order() {
+    const seen = new Set(), out = [];
+    const visit = (id) => { if (seen.has(id)) return; seen.add(id); wires.filter((w) => w.b === id).forEach((w) => visit(w.a)); out.push(id); };
+    Object.keys(N).forEach(visit);
+    return out;
+  }
+  const lvl = (id, p) => { const w = wires.find((w) => w.b === id && w.bp === p); return w ? (N[w.a].out[w.ap] || 0) : 0; };
+  const evs = (id, p) => wires.filter((w) => w.b === id && w.bp === p).reduce((s, w) => s + (N[w.a].ev[w.ap] || 0), 0);
+  function fire(n, p, c = 1) { n.ev[p] = (n.ev[p] || 0) + c; }
+  function step(dt) {
+    clock += dt;
+    const h = handLevel(dt);
+    for (const id of order()) {
+      const n = N[id], s = n.st, o = n.out, set = n.set;
+      const prevB = { ...o };
+      n.ev = {};
+      switch (n.t) {
+        case "head": o.out = h; break;
+        case "compare": o.out = lvl(id, "in") > set.th ? 1 : 0; break;
+        case "pattern": {
+          if (lvl(id, "play") >= .5) { s.ph = (s.ph || 0) + dt / set.len; o.out = .2 + .45 * (.5 - .5 * Math.cos(2 * Math.PI * s.ph)); }
+          else { s.ph = 0; o.out = 0; }
+          break;
+        }
+        case "edge": {
+          const on = lvl(id, "in") >= .5;
+          if (on && !s.on) fire(n, "on"); if (!on && s.on) fire(n, "off");
+          s.on = on; break;
+        }
+        case "cooldown": {
+          s.left = Math.max(0, (s.left || 0) - dt);
+          if (evs(id, "in") && s.left === 0) { fire(n, "out"); s.left = set.wait; }
+          o.wait = s.left / set.wait; break;
+        }
+        case "counter": {
+          if (evs(id, "reset")) s.n = 0;
+          const c = evs(id, "count");
+          for (let i = 0; i < c; i++) { s.n = (s.n || 0) + 1; s.total = (s.total || 0) + 1; if (s.n >= set.every) { s.n = 0; fire(n, "every"); flags.counted = true; } }
+          s.flash = c ? .35 : Math.max(0, (s.flash || 0) - dt);
+          o.progress = (s.n || 0) / set.every; break;
+        }
+        case "pulse": {
+          if (evs(id, "in")) s.left = set.len;
+          s.left = Math.max(0, (s.left || 0) - dt);
+          o.out = s.left > 0 ? 1 : 0; break;
+        }
+        case "max": o.out = Math.max(lvl(id, "a"), lvl(id, "b")); break;
+        case "toy": o.in = lvl(id, "in"); break;
+      }
+      // on/off switching travels like an event
+      for (const [p, k] of T[n.t].outs) if (k === "b" && (prevB[p] || 0) !== (o[p] || 0)) n.ev["~" + p] = 1;
+    }
+    // what the steps watch for
+    const v = (id, p) => (N[id] ? N[id].out[p] || 0 : 0);
+    if (v("head", "out") > .5) flags.patted = true;
+    if (has("head", "out", "toy", "in") && v("toy", "in") > .5) flags.toyFollows = true;
+    if (v("compare", "out") > 0) flags.compareOn = true;
+    if (has("pattern", "out", "toy", "in") && v("pattern", "out") > .1) flags.purr = true;
+    if (has("max", "out", "toy", "in") && v("pulse", "out") > 0 && v("toy", "in") >= .99) flags.reward = true;
+  }
+
+  // ---- drawing what runs ----
+  function paint(dt) {
+    for (const id in N) {
+      const n = N[id], el = n.el, rt = el.querySelector(".lrt"), m = el.querySelector(".lm b"), o = n.out, s = n.st;
+      let txt = "", fill = null, lit = false;
+      switch (n.t) {
+        case "head": txt = o.out ? `Touched, ${o.out.toFixed(2)}` : "Not touched"; fill = o.out; lit = o.out > 0; break;
+        case "compare": txt = o.out ? "On" : "Off"; lit = !!o.out; break;
+        case "pattern": txt = o.out ? "Playing" : "Waiting"; fill = o.out; lit = o.out > 0; break;
+        case "edge": s.fl = n.ev.on ? .35 : Math.max(0, (s.fl || 0) - dt); txt = s.fl ? "Fired on" : "Watching"; lit = s.fl > 0; break;
+        case "cooldown": txt = s.left ? "Resting" : "Ready"; fill = o.wait; lit = s.left > 0; break;
+        case "counter": txt = `${s.n || 0} of ${n.set.every}`; fill = o.progress; lit = s.flash > 0; break;
+        case "pulse": txt = o.out ? `On, ${s.left.toFixed(1)} s` : "Off"; fill = s.left / n.set.len; lit = !!o.out; break;
+        case "max": txt = (o.out || 0).toFixed(2); fill = o.out; lit = o.out > 0; break;
+        case "toy": txt = o.in ? `${Math.round(o.in * 100)}%` : "Still"; fill = o.in; lit = o.in > 0; el.style.setProperty("--buzz", still ? 0 : o.in || 0); break;
+      }
+      rt.textContent = txt;
+      m.parentElement.hidden = fill == null; if (fill != null) m.style.width = Math.max(0, Math.min(1, fill)) * 100 + "%";
+      el.classList.toggle("lit", lit);
+    }
+    for (const w of wires) {
+      if (!w.path) continue;
+      const v = w.k === "e" ? 0 : N[w.a].out[w.ap] || 0;
+      w.path.style.strokeWidth = w.k === "e" ? "" : 2 + 3 * v;
+      w.path.classList.toggle("on", v > 0);
+      const evn = N[w.a].ev[w.ap] || N[w.a].ev["~" + w.ap];
+      if (evn) pulses.push({ w, t: 0 });
+    }
+    const g = $("lPulse");
+    if (!g) return;
+    pulses = pulses.filter((p) => (p.t += dt / .4) < 1 && wires.includes(p.w));
+    if (still) { pulses.forEach((p) => p.w.path.classList.add("flash")); setTimeout(() => wires.forEach((w) => w.path && w.path.classList.remove("flash")), 200); pulses = []; g.innerHTML = ""; return; }
+    g.innerHTML = pulses.map((p) => { const L = p.w.path.getTotalLength(), q = p.w.path.getPointAtLength(L * p.t); return `<circle class="ld k-${p.w.k}" r="5" cx="${q.x}" cy="${q.y}"/>`; }).join("");
+  }
+
+  // ---- the steps ----
+  const W_ = (a, ap, b, bp, text) => ({ text, done: () => has(a, ap, b, bp), act: () => connect(a, ap, b, bp), ports: [[a, ap, "out"], [b, bp, "in"]] });
+  const ADD = (t, text) => ({ text: text || `Add a <b>${T[t].label}</b>`, done: () => !!N[t], act: () => addNode(t), add: t });
+  const FLAG = (f, text, show) => ({ text, done: () => !!flags[f], show });
+  const S = [
+    { t: "Meet the canvas", p: "Values come in on the left and drive something on the right. This contact on your head sends how close a hand is, from 0 to 1.",
+      start: ["head", "toy"], tasks: [FLAG("patted", "Hold <b>Hold to pat</b> and watch the contact's level", () => patFor(1.2))] },
+    { t: "Wire it in", p: "Drag from the contact's <b>out</b> dot to the toy's <b>in</b> dot. Any level can drive a toy.",
+      tasks: [W_("head", "out", "toy", "in", "Wire the contact into the toy"), FLAG("toyFollows", "Pat, and the toy follows your hand", () => patFor(1.5))] },
+    { t: "On or off", p: "A hand hovers and wobbles, so the toy wobbles too. A Compare is on while the level is above 0.1. Its square dot means on/off.",
+      tasks: [ADD("compare"), W_("head", "out", "compare", "in", "Wire the contact into the Compare's <b>in</b>"), FLAG("compareOn", "Pat, and the Compare turns on", () => patFor(1.2))] },
+    { t: "The purr", p: "A Pattern plays a wave while its <b>play</b> is on. The toy should follow the Pattern now, not the hand, so the contact's own wire to it goes.",
+      tasks: [ADD("pattern"), W_("compare", "out", "pattern", "play", "Wire the Compare into the Pattern's <b>play</b>"),
+        { text: "Click the wire from the contact to the toy, then <b>×</b> or Delete", done: () => !has("head", "out", "toy", "in"), act: () => unwire("head", "out", "toy", "in"), ports: [["head", "out", "out"], ["toy", "in", "in"]] },
+        W_("pattern", "out", "toy", "in", "Wire the Pattern into the toy"), FLAG("purr", "Pat, and the toy purrs", () => patFor(2.5))] },
+    { t: "Count the pats", p: "A pat is a moment, so this part uses events, the diamond dots. Edge fires <b>on</b> each time a pat starts, and the Counter fires <b>every</b> Nth one.",
+      tasks: [ADD("edge"), W_("compare", "out", "edge", "in", "Wire the Compare into the Edge"), ADD("counter"), W_("edge", "on", "counter", "count", "Wire the Edge's <b>on</b> into the Counter's <b>count</b>"),
+        { text: "Set the Counter's <b>Every</b> to 5, so you don't pat all day", done: () => N.counter && N.counter.set.every === 5, act: () => { N.counter.set.every = 5; showSets(N.counter); } },
+        FLAG("counted", "Pat five times", () => pats(patsLeft()))] },
+    { t: "Wobbly hands", p: "A hand resting on a head slips off and back, and every slip counts as a pat. A Cooldown passes one event on, then lets none through for a second.",
+      tasks: [FLAG("wobbled", "Try <b>A wobbly pat</b> and watch the count jump", wobble), ADD("cooldown"), W_("edge", "on", "cooldown", "in", "Wire the Edge's <b>on</b> into the Cooldown"), W_("cooldown", "out", "counter", "count", "Wire the Cooldown into the Counter's <b>count</b>"),
+        { text: "Delete the old wire from the Edge to the Counter. Event inputs take any number of wires, so it stays until you do", done: () => !has("edge", "on", "counter", "count"), act: () => unwire("edge", "on", "counter", "count"), ports: [["edge", "on", "out"], ["counter", "count", "in"]] },
+        FLAG("wobbleOnce", "A wobbly pat now counts once", wobble)] },
+    { t: "The reward", p: "A Pulse turns an event into on, for a while. A Max passes on whichever input is higher, so the purr and the reward share the toy. The Max drives the toy now, in place of the Pattern.",
+      tasks: [ADD("pulse"), W_("counter", "every", "pulse", "in", "Wire the Counter's <b>every</b> into the Pulse"), ADD("max"), W_("pattern", "out", "max", "a", "Wire the Pattern into the Max's <b>a</b>"), W_("pulse", "out", "max", "b", "Wire the Pulse into the Max's <b>b</b>"),
+        { text: "Delete the wire from the Pattern to the toy", done: () => !has("pattern", "out", "toy", "in"), act: () => unwire("pattern", "out", "toy", "in"), ports: [["pattern", "out", "out"], ["toy", "in", "in"]] },
+        W_("max", "out", "toy", "in", "Wire the Max into the toy"), FLAG("reward", "Pat to the fifth, and it's five seconds at full", () => pats(patsLeft()))] },
+    { t: "That's Good pet.", p: "The same graph as the template, minus its knobs and stream pop-up. Play with it, change the settings, rewire it. Hedon Pro has {{ tcount }} templates like it, all built this way.", tasks: [], last: true },
+  ];
+
+  let cur = 0, built = 0;
+  const pal = $("lPal");
+  Object.keys(T).filter((t) => t !== "head" && t !== "toy").forEach((t) => {
+    const b = document.createElement("button");
+    b.className = `lchip g-${T[t].g}`; b.dataset.t = t; b.innerHTML = `<i></i>${T[t].label}`;
+    b.onclick = () => addNode(t);
+    pal.append(b);
+  });
+  function paletteState() {
+    const want = new Set(S.slice(0, cur + 1).flatMap((s) => s.tasks.filter((x) => x.add).map((x) => x.add)));
+    const next = (S[cur].tasks.find((x) => x.add && !x.done()) || {}).add;
+    pal.querySelectorAll(".lchip").forEach((b) => { const t = b.dataset.t; b.hidden = !want.has(t) && !S[cur].last; b.disabled = !!N[t]; b.classList.toggle("hint", t === next); });
+  }
+  const dots = $("lDots");
+  S.forEach((_, i) => { const b = document.createElement("button"); b.setAttribute("aria-label", `Step ${i + 1}`); b.onclick = () => go(i); dots.append(b); });
+  function go(i) {
+    cur = i; showing = 0; auto = false; patB.classList.remove("on");
+    // Jumping ahead brings in what the skipped steps add. Going back leaves
+    // the graph as it is.
+    if (i > built) { S.slice(built, i).forEach((s) => s.tasks.forEach((x) => { if (!x.done() && x.act) x.act(); })); built = i; }
+    (S[i].start || []).forEach((t) => addNode(t, true));
+    $("lNum").textContent = `Step ${i + 1} of ${S.length}`;
+    $("lTitle").textContent = S[i].t; $("lText").innerHTML = S[i].p;
+    $("lTasks").innerHTML = S[i].tasks.map((x, j) => `<li data-j="${j}">${x.text}</li>`).join("");
+    $("lBack").disabled = i === 0;
+    $("lShow").hidden = S[i].last;
+    $("lNext").textContent = S[i].last ? "Start again" : "Next";
+    [...dots.children].forEach((d, j) => { d.classList.toggle("on", j === i); d.classList.toggle("past", j < i); });
+    $("lWob").hidden = i < 5;
+    paletteState(); draw();
+  }
+  function reset() {
+    Object.values(N).forEach((n) => n.el.remove());
+    N = {}; wires = []; flags = {}; sel = null; pulses = []; built = 0;
+    addNode("head", true); addNode("toy", true);
+  }
+  $("lBack").onclick = () => go(Math.max(0, cur - 1));
+  $("lNext").onclick = () => { if (S[cur].last) { reset(); go(0); } else go(cur + 1); };
+  // Show me does what's left of the step in order: boxes and wires, then the
+  // patting. Changing step stops it.
+  let showing = 0;
+  $("lShow").onclick = async () => {
+    if (showing) return;
+    const run = showing = Date.now(), at = cur;
+    for (const x of S[at].tasks) {
+      if (showing !== run || cur !== at) break;
+      if (x.done()) continue;
+      if (x.act) { x.act(); paletteState(); await sleep(420); }
+      else if (x.show) { await x.show(); await sleep(300); }
+    }
+    if (showing === run) showing = 0;
+  };
+  function checks() {
+    const items = $("lTasks").children;
+    let all = true;
+    S[cur].tasks.forEach((x, j) => { const d = x.done(); items[j].classList.toggle("done", d); if (!d) all = false; });
+    $("lNext").classList.toggle("ready", all && S[cur].tasks.length > 0);
+    $("lShow").disabled = all || !!showing;
+    // point at the next wire to make
+    const nx = S[cur].tasks.find((x) => !x.done());
+    cv.querySelectorAll(".pt.hint").forEach((p) => p.classList.remove("hint"));
+    if (nx && nx.ports) nx.ports.forEach(([n, p, d]) => { const el = cv.querySelector(`.pt[data-n="${n}"][data-p="${p}"][data-d="${d}"]`); if (el) el.classList.add("hint"); });
+    paletteState();
+  }
+
+  // ---- fit to the page ----
+  function fit() {
+    const w = wrap.clientWidth;
+    scale = Math.max(.62, Math.min(1, w / W));
+    // Wider than the layout: the canvas grows to fill it, so boxes can go
+    // all the way across. Boxes left beyond a narrowed edge come back in.
+    cw = Math.max(W, w / scale);
+    cv.style.width = cw + "px";
+    cv.style.transform = `scale(${scale})`;
+    for (const id in N) { const n = N[id]; if (n.x > cw - NW) { n.x = cw - NW; n.el.style.left = n.x + "px"; } }
+    draw();
+    wrap.style.height = H * scale + "px";
+    cv.parentElement.classList.toggle("scroll", w / W < .62);
+  }
+  addEventListener("resize", fit);
+
+  reset(); go(0); fit();
+  let last = performance.now(), seen = true;
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .05 }).observe(cv);
+  const loop = (now) => {
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (seen) { step(dt); paint(dt); checks(); }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+{% endblock scripts %}

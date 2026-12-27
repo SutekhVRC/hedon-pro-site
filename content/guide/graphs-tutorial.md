@@ -1,7 +1,7 @@
 +++
 title = "Tutorial: your first graph"
 description = "Build a headpat graph from an empty canvas. It purrs while you're patted, and every 10th pat is a reward."
-weight = 3
+weight = 4
 [extra]
 group = "Making graphs"
 soon = true
@@ -10,6 +10,7 @@ soon = true
 You'll build a graph that purrs a toy while someone pats your head, and
 gives a 5 second reward every 10th pat. Then you'll give it knobs, tidy it
 into one box and share it. It takes about ten minutes.
+To try the idea first without the app, [build it here in your browser](@/guide/graphs-try-it.md).
 
 You need a toy, and a contact on your avatar's head that sends a parameter
 (any float or bool). Open **Diagnostics** and pat your head in VRChat to

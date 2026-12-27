@@ -1,7 +1,7 @@
 +++
 title = "Recipes"
 description = "Small building blocks for common jobs, the same ones the templates use."
-weight = 9
+weight = 10
 [extra]
 group = "Making graphs"
 soon = true
