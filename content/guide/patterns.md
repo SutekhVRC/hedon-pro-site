@@ -25,7 +25,7 @@ PhysBone or one of VRChat's own values.
 
 1. Choose what to record next to **Record**.
 2. Press the record button, do what you want to keep, then press it again
-   to stop. Hedon takes the value 20 times a second, for up to 30 minutes.
+   to stop. Hedon samples the value 20 times a second, for up to 30 minutes.
    Hedon has to be on.
 3. Look over the recording:
    - Drag its edges to cut off the start and end.
@@ -42,14 +42,14 @@ without taking your headset off.
 
 ## Your library
 
-- Click a pattern's picture to play it on the toy in **Play on**, and again
+- Click a pattern's picture to play it on the selected toy in the top right **Play on** selection box, and again
   to stop.
-- Click its name to rename it, or whether it loops to change that.
-- Its **...** menu has **Rename**, **Duplicate**, **Save to a file...** and
+- Click its name to rename it, and/or the loops button to change if the pattern should loop.
+- On hover, its **...** menu has **Rename**, **Duplicate**, **Save to a file...** and
   **Delete**. Graphs using a deleted pattern go quiet.
 - **Open a pattern file** adds a pattern someone shared with you.
 
-Recordings stay on your computer unless you save them to a file.
+Recordings stay on your computer. You can share them by exporting them to a file.
 
 ## Playing a pattern in a graph
 
