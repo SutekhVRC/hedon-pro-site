@@ -166,7 +166,7 @@
   addEventListener("keydown", (e) => { if (sel && (e.key === "Delete" || e.key === "Backspace") && !e.target.closest("input, textarea")) { e.preventDefault(); unwire(sel.a, sel.ap, sel.b, sel.bp); } });
 
   // Dragging: from a port to a port of the other side, or a box by its header
-  let scale = 1, drag = null;
+  let scale = 1, cw = W, drag = null;
   const toCv = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / scale, (e.clientY - r.top) / scale]; };
   cv.addEventListener("pointerdown", (e) => {
     const pt = e.target.closest(".pt"), hd = e.target.closest(".lh");
@@ -186,7 +186,7 @@
     const [x, y] = toCv(e);
     if (drag.kind === "box") {
       const n = drag.n;
-      n.x = Math.max(0, Math.min(W - NW, x - drag.dx)); n.y = Math.max(0, Math.min(H - 60, y - drag.dy));
+      n.x = Math.max(0, Math.min(cw - NW, x - drag.dx)); n.y = Math.max(0, Math.min(H - 60, y - drag.dy));
       n.el.style.left = n.x + "px"; n.el.style.top = n.y + "px"; draw();
     } else {
       const from = portXY(drag.n, drag.p, drag.d);
@@ -444,7 +444,13 @@
   function fit() {
     const w = wrap.clientWidth;
     scale = Math.max(.62, Math.min(1, w / W));
+    // Wider than the layout: the canvas grows to fill it, so boxes can go
+    // all the way across. Boxes left beyond a narrowed edge come back in.
+    cw = Math.max(W, w / scale);
+    cv.style.width = cw + "px";
     cv.style.transform = `scale(${scale})`;
+    for (const id in N) { const n = N[id]; if (n.x > cw - NW) { n.x = cw - NW; n.el.style.left = n.x + "px"; } }
+    draw();
     wrap.style.height = H * scale + "px";
     cv.parentElement.classList.toggle("scroll", w / W < .62);
   }
