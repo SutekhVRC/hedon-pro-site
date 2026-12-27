@@ -609,7 +609,10 @@ body.pg-doc {
 body.pg-features {
   .fnames button { font-size: clamp(32px, 3.6vw, calc(68px * var(--k))); }
   .also { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(30px * var(--k)) calc(60px * var(--k)); padding: calc(40px * var(--k)) var(--pad) calc(120px * var(--k)); max-width: calc(1720px * var(--k)); margin: 0 auto; }
-  .also div { border-top: 1px solid var(--line); padding-top: 14px; }
+  .also > * { border-top: 1px solid var(--line); padding-top: 14px; }
+  .also a { display: block; color: inherit; text-decoration: none; transition: opacity .7s var(--ease), transform .7s var(--ease), border-color .2s; }
+  .also a:hover { border-top-color: var(--pink); }
+  .also a:hover b { text-decoration: underline; text-underline-offset: 4px; }
   .also b { display: block; font-size: clamp(20px, 1.6vw, calc(27px * var(--k))); margin-bottom: 4px; }
   .also span { color: var(--muted); }
   @media (max-width: 900px) { .also { grid-template-columns: 1fr; } }

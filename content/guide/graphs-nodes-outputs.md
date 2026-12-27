@@ -32,6 +32,9 @@ can react, such as clothes coming off, a mark appearing or a gag going on.
   threshold.
 - **Invert** (Bool), sends the opposite, for a toggle that works the other
   way round. Also in **Configure**.
+- **Send only on change**. Changes are sent straight away either way.
+  Off, an unchanged value is also sent again every second, so an avatar
+  that reloads catches up. On, it never is.
 
 In **Configure**, **+** adds more parameters sent the same, each with its own
 Invert.

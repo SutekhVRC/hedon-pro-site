@@ -34,7 +34,7 @@
 </div>
 
 <div class="also" id="also">
-  {% for a in section.extra.also %}<div class="reveal"><b>{{ a.title }}</b><span>{{ a.text }}</span></div>{% endfor %}
+  {% for a in section.extra.also %}{% if a.page %}<a class="reveal" href="{{ get_url(path="@/" ~ a.page) }}{% if a.anchor %}#{{ a.anchor }}{% endif %}"><b>{{ a.title }}</b><span>{{ a.text }}</span></a>{% else %}<div class="reveal"><b>{{ a.title }}</b><span>{{ a.text }}</span></div>{% endif %}{% endfor %}
 </div>
 {% endblock content %}
 {% block scripts %}
