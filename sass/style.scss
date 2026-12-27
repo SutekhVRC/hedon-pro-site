@@ -617,3 +617,38 @@ body.pg-features {
   .also span { color: var(--muted); }
   @media (max-width: 900px) { .also { grid-template-columns: 1fr; } }
 }
+
+/* Scenes: a few templates at once, as a story (front page, after the feats) */
+.scenes { padding: calc(120px * var(--k)) var(--pad) calc(60px * var(--k)); }
+.scenes-head { max-width: calc(900px * var(--k)); margin: 0 0 calc(70px * var(--k)); }
+.scene { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: calc(56px * var(--k)); align-items: center; min-height: 70svh; padding: calc(30px * var(--k)) 0; }
+.scene.flip { grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr); }
+.scene.flip .sclip { order: 2; }
+.sclip { aspect-ratio: 16 / 9; border-radius: calc(18px * var(--k)); overflow: hidden; background: var(--surface); box-shadow: 0 40px 80px -40px rgb(0 0 0 / .9); }
+.sclip video { width: 100%; height: 100%; object-fit: cover; }
+.sword h3 { font-size: clamp(28px, 2.6vw, calc(48px * var(--k))); font-weight: 900; letter-spacing: -.02em; line-height: 1.05; margin: 6px 0 18px; }
+.sword p { color: var(--muted); margin: 0 0 12px; max-width: 42ch; }
+.snum { font-size: calc(14px * var(--k)); font-weight: 700; letter-spacing: .08em; color: var(--pink); }
+.snum::before { content: "0"; }
+.suses { list-style: none; padding: 0; margin: 22px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.suses li { font-size: calc(13px * var(--k)); font-weight: 700; padding: 5px 10px; border-radius: 7px; background: var(--raised); color: var(--text); box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25); }
+
+/* Anything can start anything: three columns, wired one of each in turn */
+.wiring { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: calc(100px * var(--k)) var(--pad); }
+.wiring-head { max-width: calc(900px * var(--k)); margin: 0 0 calc(56px * var(--k)); }
+.wgrid { position: relative; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: calc(90px * var(--k)); align-items: center; }
+.wlines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wlines path { fill: none; stroke: var(--pink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wireIn .7s var(--ease) forwards; filter: drop-shadow(0 0 6px rgb(248 104 120 / .5)); }
+.wlines path + path { animation-delay: .35s; }
+@keyframes wireIn { to { stroke-dashoffset: 0; } }
+.wcol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(10px * var(--k)); }
+.wcol li { padding: calc(10px * var(--k)) calc(14px * var(--k)); border-radius: 10px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--muted); font-weight: 600; cursor: default; transition: color .3s, box-shadow .3s, background .3s; }
+.wcol.mid li { text-align: center; }
+.wcol li.on { color: var(--text); background: var(--raised); box-shadow: 0 0 0 1px var(--pink), 0 0 24px -6px rgb(248 104 120 / .6); }
+@media (max-width: 900px) {
+  .scene, .scene.flip { grid-template-columns: 1fr; gap: 20px; min-height: 0; }
+  .scene.flip .sclip { order: 0; }
+  .wgrid { grid-template-columns: 1fr; gap: 28px; }
+  .wlines { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .wlines path { animation: none; stroke-dashoffset: 0; } }

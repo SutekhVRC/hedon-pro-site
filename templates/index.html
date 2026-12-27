@@ -57,6 +57,40 @@
   </div>
 </div>
 
+<section class="scenes" id="scenes">
+  <div class="scenes-head">
+    <p class="eyebrow reveal">{{ section.extra.scenes_eyebrow }}</p>
+    <h2 class="reveal d1">{{ section.extra.scenes_title }}</h2>
+    <p class="lead reveal d2">{{ section.extra.scenes_lead }}</p>
+  </div>
+  {% for sc in section.extra.scenes %}
+  <article class="scene{% if loop.index is even %} flip{% endif %}">
+    <div class="sclip reveal">
+      <video src="{{ get_url(path='videos/' ~ sc.clip ~ '.mp4') }}" poster="{{ get_url(path='images/clips/' ~ sc.clip ~ '.jpg') }}" muted loop playsinline preload="none" data-auto></video>
+    </div>
+    <div class="sword reveal d1">
+      <span class="snum">{{ loop.index }}</span>
+      <h3>{{ sc.name }}</h3>
+      {% for line in sc.story %}<p>{{ line }}</p>{% endfor %}
+      <ul class="suses">{% for u in sc.uses %}<li>{{ u }}</li>{% endfor %}</ul>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section class="wiring" id="wiring">
+  <div class="wiring-head">
+    <h2 class="reveal">{{ section.extra.wire_title }}</h2>
+    <p class="lead reveal d1">{{ section.extra.wire_lead }}</p>
+  </div>
+  <div class="wgrid reveal d2" id="wgrid">
+    <svg class="wlines" id="wlines" aria-hidden="true"></svg>
+    <ul class="wcol" data-col="from">{% for w in section.extra.wire_from %}<li>{{ w }}</li>{% endfor %}</ul>
+    <ul class="wcol mid" data-col="mid">{% for w in section.extra.wire_mid %}<li>{{ w }}</li>{% endfor %}</ul>
+    <ul class="wcol" data-col="to">{% for w in section.extra.wire_to %}<li>{{ w }}</li>{% endfor %}</ul>
+  </div>
+</section>
+
 <div class="build reveal" id="build">
   <svg class="wires" id="wires"></svg>
   <!-- The app tour's arrow, pointing at the first step's button until it's clicked -->
@@ -334,5 +368,52 @@ function tick(now) {
 requestAnimationFrame(tick);
 lesson(0);
 addEventListener("resize", () => { lesson(ts); hint(); });
+
+/* Anything can start anything: wires one of each column in turn, from a
+   start through what decides to what it drives. Still, with reduced motion. */
+(() => {
+  const grid = $("wgrid"), svg = $("wlines");
+  if (!grid) return;
+  const cols = [...grid.querySelectorAll(".wcol")].map((c) => [...c.children]);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let last = [], timer = 0, seen = false;
+  const pick = (list, not) => {
+    let el;
+    do el = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && el === not);
+    return el;
+  };
+  const curve = (a, b) => {
+    const g = grid.getBoundingClientRect(), r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
+    const x1 = r1.right - g.left + 8, y1 = r1.top + r1.height / 2 - g.top;
+    const x2 = r2.left - g.left - 8, y2 = r2.top + r2.height / 2 - g.top;
+    const m = (x2 - x1) / 2;
+    return `M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`;
+  };
+  const wire = () => {
+    last.forEach((el) => el.classList.remove("on"));
+    last = cols.map((c, i) => pick(c, last[i]));
+    last.forEach((el) => el.classList.add("on"));
+    svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])]
+      .map((d) => `<path d="${d}" pathLength="1"/>`).join("");
+  };
+  const run = () => {
+    clearInterval(timer);
+    if (seen && !still) timer = setInterval(wire, 2200);
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .3 }).observe(grid);
+  addEventListener("resize", () => last.length && (svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])].map((d) => `<path d="${d}" pathLength="1"/>`).join("")));
+  grid.addEventListener("mouseover", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+    const i = cols.findIndex((c) => c.includes(li));
+    if (i < 0) return;
+    last.forEach((el) => el.classList.remove("on"));
+    last = cols.map((c, j) => (j === i ? li : pick(c, last[j])));
+    last.forEach((el) => el.classList.add("on"));
+    svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])].map((d) => `<path d="${d}" pathLength="1"/>`).join("");
+    run();
+  });
+  wire();
+})();
 </script>
 {% endblock scripts %}
