@@ -31,11 +31,15 @@
     <h2 class="reveal">{{ page.extra.wire_title }}</h2>
     <p class="lead reveal d1">{{ page.extra.wire_lead }}</p>
   </div>
-  <div class="wgrid reveal d2" id="wgrid">
-    <svg class="wlines" id="wlines" aria-hidden="true"></svg>
-    <ul class="wcol">{% for w in page.extra.wire_from %}<li>{{ w }}</li>{% endfor %}</ul>
-    <ul class="wcol mid">{% for w in page.extra.wire_mid %}<li>{{ w }}</li>{% endfor %}</ul>
-    <ul class="wcol">{% for w in page.extra.wire_to %}<li>{{ w }}</li>{% endfor %}</ul>
+  <div class="mach reveal d2" id="mach">
+    <div class="mcap"><b id="mName"></b><span id="mLine"></span></div>
+    <div class="mgrid" id="mgrid">
+      <svg class="mwires" id="mwires" aria-hidden="true"></svg>
+      <div class="mcol"><p class="mk">Starts it</p></div>
+      <div class="mcol"><p class="mk">Decides</p></div>
+      <div class="mcol"><p class="mk">Drives</p></div>
+    </div>
+    <div class="mrail" id="mrail"></div>
   </div>
   <a class="link more-own reveal d3" href="{{ get_url(path='@/templates.md') }}">See all the templates<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </section>
@@ -77,51 +81,148 @@ const $ = (id) => document.getElementById(id);
   show(0); requestAnimationFrame(tick);
 })();
 
-/* Anything can start anything: wires one of each column in turn, from a
-   start through what decides to what it drives. Still, with reduced motion. */
+/* Anything can start anything: a small machine playing real templates. What
+   starts it lights up, a signal runs down the wire, the middle step does its
+   job (counts, fills, times, rolls), and what it drives answers. Each one
+   is true to its template; it moves on by itself while on screen. */
 (() => {
-  const grid = $("wgrid"), svg = $("wlines");
+  const grid = $("mgrid"), svg = $("mwires");
   if (!grid) return;
-  const cols = [...grid.querySelectorAll(".wcol")].map((c) => [...c.children]);
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let last = [], timer = 0, seen = false;
-  const pick = (list, not) => {
-    let el;
-    do el = list[Math.floor(Math.random() * list.length)]; while (list.length > 1 && el === not);
-    return el;
+  // id, column, name, what it shows at rest
+  const NODES = [
+    ["touch", 0, "A touch on your avatar"], ["grab", 0, "A PhysBone grab or pull"], ["sps", 0, "SPS or TPS"],
+    ["loud", 0, "How loud you are"], ["gag", 0, "An avatar toggle"], ["pose", 0, "Your pose in SteamVR"],
+    ["hands", 0, "Your hands and hips"], ["move", 0, "How fast you move"], ["world", 0, "A world loading"],
+    ["held", 1, "Held for a while"], ["nth", 1, "Every Nth time"], ["bar", 1, "A bar that fills"],
+    ["timer", 1, "A countdown"], ["warn", 1, "Warn, then punish"], ["chance", 1, "Chance"], ["pattern", 1, "A pattern"],
+    ["toy", 2, "Your toy"], ["shock", 2, "Your shocker"], ["mark", 2, "Marks on your avatar"],
+    ["clothes", 2, "Your avatar's toggles"], ["sbar", 2, "A bar on stream"], ["pop", 2, "A pop-up on stream"],
+  ];
+  const cols = [...grid.querySelectorAll(".mcol")], el = {};
+  for (const [id, c, name] of NODES) {
+    const n = document.createElement("div");
+    n.className = "mn"; n.dataset.col = c;
+    n.innerHTML = `<div class="mh"><i></i>${name}</div><div class="mb"><span class="mt"></span><div class="mm"><b></b></div></div>`;
+    cols[c].append(n); el[id] = n;
+  }
+  const set = (id, v) => {
+    const n = el[id];
+    if (v.m != null) n.querySelector(".mm b").style.width = v.m + "%";
+    if (v.t != null) n.querySelector(".mt").textContent = v.t;
+    if (v.f) { n.classList.remove("flash"); void n.offsetWidth; n.classList.add("flash"); }
   };
-  const curve = (a, b) => {
-    const g = grid.getBoundingClientRect(), r1 = a.getBoundingClientRect(), r2 = b.getBoundingClientRect();
-    const x1 = r1.right - g.left + 8, y1 = r1.top + r1.height / 2 - g.top;
-    const x2 = r2.left - g.left - 8, y2 = r2.top + r2.height / 2 - g.top;
-    const m = (x2 - x1) / 2;
+  // Helpers for the scripts below: a touch every `gap` s from `t0`, `n` times
+  const every = (t0, gap, n, f) => Array.from({ length: n }, (_, i) => f(t0 + i * gap, i));
+  const go = (at, a, b) => ({ at, go: [a, b] });
+  const k = (at, id, v) => ({ at, id, v });
+
+  const R = [
+    { name: "Good pet", line: "Every 10th pat is five seconds at full, and \"Good pet!\" on stream.", d: 9,
+      wires: [["touch", "nth"], ["nth", "toy"], ["nth", "pop"]],
+      ev: [k(0, "nth", { t: "6 of 10", m: 60 }), k(0, "toy", { t: "Purring", m: 30 }),
+        ...every(.4, .9, 4, (t, i) => [k(t, "touch", { m: 100, f: 1 }), go(t, "touch", "nth"), k(t + .35, "touch", { m: 0 }), k(t + .5, "nth", { t: `${7 + i} of 10`, m: 70 + i * 10, f: i === 3 })]).flat(),
+        go(3.4, "nth", "toy"), go(3.4, "nth", "pop"), k(3.9, "toy", { t: "Full", m: 100, f: 1 }), k(3.9, "pop", { t: "Good pet!", m: 100, f: 1 }),
+        k(7.8, "toy", { t: "Purring", m: 30 }), k(7.8, "nth", { t: "0 of 10", m: 0 }), k(7.8, "pop", { t: "", m: 0 })] },
+    { name: "Beg for it", line: "Begging fills the bar. Fill it and the toy rewards you, with \"Good job!\" on stream.", d: 9,
+      wires: [["loud", "bar"], ["bar", "toy"], ["bar", "sbar"], ["bar", "pop"]],
+      ev: [k(0, "bar", { t: "Begging", m: 0 }), k(0, "sbar", { t: "Begging", m: 0 }),
+        ...every(.3, .6, 10, (t, i) => [k(t, "loud", { m: i % 2 ? 40 : 85, t: "Begging" }), i % 2 ? null : go(t, "loud", "bar"), k(t + .3, "bar", { m: 10 + i * 9 }), k(t + .3, "sbar", { m: 10 + i * 9 }), k(t + .3, "toy", { m: 8 + i * 3, t: "A little tease" })].filter(Boolean)).flat(),
+        k(6.3, "loud", { m: 0, t: "" }), go(6.3, "bar", "toy"), go(6.3, "bar", "pop"), k(6.8, "toy", { t: "Rewarded", m: 100, f: 1 }), k(6.8, "pop", { t: "Good job!", m: 100, f: 1 })] },
+    { name: "Kneel in time", line: "A partner's touch, three beeps, and four and a half seconds to kneel. Or else.", d: 9,
+      wires: [["touch", "timer"], ["timer", "shock"], ["pose", "warn"], ["warn", "shock"]],
+      ev: [k(0, "pose", { t: "Standing", m: 100 }),
+        k(.4, "touch", { m: 100, f: 1 }), go(.4, "touch", "timer"), k(.8, "touch", { m: 0 }),
+        ...every(.9, 1.1, 3, (t, i) => [k(t, "timer", { t: `${3 - i}`, m: 100 - i * 33, f: 1 }), go(t, "timer", "shock"), k(t + .4, "shock", { t: "Beep", f: 1 })]).flat(),
+        k(4.4, "timer", { t: "Time is up", m: 0 }), go(4.4, "pose", "warn"), k(4.8, "warn", { t: "Still standing", m: 100, f: 1 }),
+        go(5, "warn", "shock"), k(5.5, "shock", { t: "Vibrate", m: 100, f: 1 }), k(6.2, "shock", { m: 0 }),
+        k(6.8, "pose", { t: "Kneeling", m: 30 }), k(6.8, "warn", { t: "Good", m: 0 })] },
+    { name: "Silenced", line: "While the gag is on, talking gets one beep and two seconds to finish.", d: 9,
+      wires: [["gag", "warn"], ["loud", "warn"], ["warn", "shock"]],
+      ev: [k(.3, "gag", { t: "Gag on", m: 100, f: 1 }), go(.3, "gag", "warn"), k(.7, "warn", { t: "Listening", m: 20 }),
+        k(1.8, "loud", { m: 70, t: "Talking" }), go(1.8, "loud", "warn"), k(2.2, "warn", { t: "Warned", m: 50, f: 1 }), go(2.3, "warn", "shock"), k(2.7, "shock", { t: "Beep", f: 1 }),
+        k(2.5, "loud", { m: 40 }), k(3.2, "loud", { m: 85 }), go(3.2, "loud", "warn"), k(4.4, "warn", { t: "Still talking", m: 100, f: 1 }),
+        go(4.6, "warn", "shock"), k(5.1, "shock", { t: "Vibrate", m: 100, f: 1 }), k(5.3, "loud", { m: 0, t: "" }), k(5.8, "shock", { m: 0 }), k(6.5, "warn", { t: "Quiet now", m: 0 })] },
+    { name: "Marked", line: "Every spank leaves a mark on your avatar a little stronger, fading slowly when they stop.", d: 9,
+      wires: [["touch", "bar"], ["bar", "mark"], ["bar", "sbar"]],
+      ev: [k(0, "sbar", { t: "Marks", m: 0 }), k(0, "bar", { t: "Marks", m: 0 }),
+        ...every(.4, .8, 5, (t, i) => [k(t, "touch", { m: 100, f: 1, t: "Spank" }), go(t, "touch", "bar"), k(t + .3, "touch", { m: 0 }), k(t + .45, "bar", { m: 20 + i * 20 }), go(t + .45, "bar", "mark"), go(t + .45, "bar", "sbar"), k(t + .9, "mark", { m: 20 + i * 20, t: `Mark ${20 + i * 20}%`, f: 1 }), k(t + .9, "sbar", { m: 20 + i * 20 })]).flat(),
+        k(5.5, "touch", { t: "" }), k(6.5, "bar", { m: 70 }), k(6.5, "mark", { m: 70, t: "Fading" }), k(6.5, "sbar", { m: 70 }), k(8, "bar", { m: 45 }), k(8, "mark", { m: 45 }), k(8, "sbar", { m: 45 })] },
+    { name: "Shock roulette", line: "Every touch spins it. Most are safe.", d: 9,
+      wires: [["touch", "chance"], ["chance", "shock"]],
+      ev: [...every(.4, 1.6, 4, (t, i) => [k(t, "touch", { m: 100, f: 1 }), go(t, "touch", "chance"), k(t + .3, "touch", { m: 0 }),
+          k(t + .5, "chance", { t: "Spinning", m: 50 }), k(t + .9, "chance", { t: i === 3 ? "Zap" : "Safe", m: i === 3 ? 100 : 10, f: i === 3 })]).flat(),
+        go(5.6, "chance", "shock"), k(6.1, "shock", { t: "Vibrate", m: 100, f: 1 }), k(6.8, "shock", { m: 0 })] },
+    { name: "Edge and deny", line: "Deep for eight seconds and it all stops, until you've been left alone.", d: 9,
+      wires: [["sps", "held"], ["held", "toy"], ["held", "pop"]],
+      ev: [k(.2, "sps", { t: "Deep", m: 85 }), go(.2, "sps", "held"), go(.6, "held", "toy"), k(1, "toy", { t: "Building", m: 70 }),
+        ...every(.8, .9, 5, (t, i) => k(t, "held", { t: `${2 + i * 1.5 | 0} of 8 s`, m: 20 + i * 18 })),
+        k(1.6, "toy", { m: 85 }), k(3, "toy", { m: 95 }), k(5.3, "held", { t: "8 of 8 s", m: 100, f: 1 }),
+        go(5.3, "held", "toy"), go(5.3, "held", "pop"), k(5.7, "toy", { t: "Denied", m: 0, f: 1 }), k(5.7, "pop", { t: "Denied!", m: 100, f: 1 }),
+        k(7.8, "sps", { t: "", m: 0 }), k(7.8, "held", { t: "Left alone", m: 0 })] },
+    { name: "Loading tease", line: "Slow waves while a world loads.", d: 8,
+      wires: [["world", "pattern"], ["pattern", "toy"]],
+      ev: [k(.3, "world", { t: "Loading", m: 100, f: 1 }), go(.3, "world", "pattern"), k(.7, "pattern", { t: "Slow waves", m: 100 }), go(.8, "pattern", "toy"),
+        ...every(1.2, .5, 11, (t, i) => k(t, "toy", { t: "Waves", m: 25 + 55 * Math.abs(Math.sin(i * .6)) })),
+        k(6.8, "world", { t: "Loaded", m: 0 }), k(6.8, "pattern", { t: "", m: 0 }), k(6.8, "toy", { t: "", m: 0 })] },
+  ];
+
+  let cur = -1, t0 = 0, done = 0, seen = false, last = 0;
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rail = $("mrail");
+  R.forEach((r, i) => {
+    const b = document.createElement("button");
+    b.innerHTML = `${r.name}<i></i>`; b.onclick = () => start(i, performance.now());
+    rail.append(b);
+  });
+  const mid = (n, side) => {
+    const g = grid.getBoundingClientRect(), r = n.getBoundingClientRect();
+    return [side ? r.right - g.left : r.left - g.left, r.top + r.height / 2 - g.top];
+  };
+  const path = (a, b) => {
+    const [x1, y1] = mid(el[a], 1), [x2, y2] = mid(el[b], 0), m = (x2 - x1) / 2;
     return `M${x1},${y1} C${x1 + m},${y1} ${x2 - m},${y2} ${x2},${y2}`;
   };
-  const wire = () => {
-    last.forEach((el) => el.classList.remove("on"));
-    last = cols.map((c, i) => pick(c, last[i]));
-    last.forEach((el) => el.classList.add("on"));
-    svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])]
-      .map((d) => `<path d="${d}" pathLength="1"/>`).join("");
+  const drawWires = () => {
+    if (cur < 0) return;
+    svg.innerHTML = R[cur].wires.map(([a, b]) => `<path class="w" data-w="${a}-${b}" d="${path(a, b)}"/>`).join("");
   };
-  const run = () => {
-    clearInterval(timer);
-    if (seen && !still) timer = setInterval(wire, 2200);
+  const dot = (a, b) => {
+    if (still) return;
+    const d = path(a, b);
+    const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    c.setAttribute("r", "5"); c.setAttribute("class", "dot");
+    const m = document.createElementNS("http://www.w3.org/2000/svg", "animateMotion");
+    m.setAttribute("dur", "0.45s"); m.setAttribute("fill", "freeze"); m.setAttribute("begin", "indefinite"); m.setAttribute("path", d);
+    c.append(m); svg.append(c); m.beginElement();
+    setTimeout(() => c.remove(), 520);
   };
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }, { threshold: .3 }).observe(grid);
-  addEventListener("resize", () => last.length && (svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])].map((d) => `<path d="${d}" pathLength="1"/>`).join("")));
-  grid.addEventListener("mouseover", (e) => {
-    const li = e.target.closest("li");
-    if (!li) return;
-    const i = cols.findIndex((c) => c.includes(li));
-    if (i < 0) return;
-    last.forEach((el) => el.classList.remove("on"));
-    last = cols.map((c, j) => (j === i ? li : pick(c, last[j])));
-    last.forEach((el) => el.classList.add("on"));
-    svg.innerHTML = [curve(last[0], last[1]), curve(last[1], last[2])].map((d) => `<path d="${d}" pathLength="1"/>`).join("");
-    run();
-  });
-  wire();
+  function start(i, now) {
+    cur = i; t0 = now; done = 0;
+    const r = R[i], on = new Set(r.wires.flat());
+    for (const [id] of NODES) { el[id].classList.toggle("on", on.has(id)); set(id, { m: 0, t: "" }); }
+    $("mName").textContent = r.name; $("mLine").textContent = r.line;
+    const cap = $("mName").parentElement; cap.classList.remove("in"); void cap.offsetWidth; cap.classList.add("in");
+    [...rail.children].forEach((b, j) => b.classList.toggle("on", j === i));
+    r.ev.sort((a, b) => a.at - b.at);
+    drawWires();
+  }
+  const tick = (now) => {
+    const dt = now - last; last = now;
+    if (!seen) t0 += dt;
+    else if (cur >= 0) {
+      const r = R[cur], t = (now - t0) / 1000;
+      while (done < r.ev.length && r.ev[done].at <= t) {
+        const e = r.ev[done++];
+        if (e.go) dot(...e.go); else set(e.id, e.v);
+      }
+      rail.children[cur].style.setProperty("--f", Math.min(100, (t / r.d) * 100) + "%");
+      if (t >= r.d && !still) start((cur + 1) % R.length, now);
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(grid);
+  addEventListener("resize", drawWires);
+  start(0, performance.now()); last = performance.now(); requestAnimationFrame(tick);
 })();
 </script>
 {% endblock scripts %}

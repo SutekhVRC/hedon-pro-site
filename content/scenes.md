@@ -8,10 +8,7 @@ scenes_eyebrow = "Put it together"
 scenes_title = "Run as many as you like."
 scenes_lead = "Every graph runs at the same time. A few ways to mix them."
 wire_title = "Anything can start anything."
-wire_lead = "Wire any of these to any of those. Every template is built this way, and you can build your own."
-wire_from = ["A touch on your avatar", "A PhysBone grab or pull", "SPS or TPS", "How loud you are", "Being muted", "Your pose in SteamVR", "Your hands and hips", "How fast you move", "A world loading", "Any avatar parameter"]
-wire_mid = ["Held for a while", "Every Nth time", "A bar that fills", "Warn, then punish", "Chance", "A timer", "Not while AFK"]
-wire_to = ["Toys", "Shockers", "Your avatar's toggles", "Marks and counters on your avatar", "Stream overlay bars", "Pop-ups on stream", "Patterns you recorded"]
+wire_lead = "Wire what starts it, through what decides, to what it drives. Every template is built this way, and you can build your own."
 
 # Each scene: a few templates on at once, as a story. `clip` is a file in
 # static/videos (its poster the same name in static/images/clips); `uses`
