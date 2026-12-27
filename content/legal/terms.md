@@ -1,6 +1,6 @@
 +++
 title = "Terms of use"
-description = "The rules for using Hedon Pro, covering your licence, what you may not do, and the limits of our responsibility."
+description = "The rules for using Hedon Pro, covering your license, what you may not do, and the limits of our responsibility."
 weight = 2
 +++
 
@@ -15,14 +15,14 @@ If you don't agree, don't use it.
 You must be **18 or older**, and old enough where you live to agree to these
 terms and to use adult products.
 
-## Your licence
+## Your license
 
 Hedon Pro is only available to supporters on our
 [Patreon](https://www.patreon.com/SutekhVRC). Copies from anywhere else aren't licensed, and may be
 changed or unsafe.
 
 When you get it there, we give you a personal, non-exclusive,
-non-transferable licence that never ends to install it on computers you own
+non-transferable license that never ends to install it on computers you own
 or use, and to use it for yourself.
 
 You may **not**:
@@ -44,9 +44,9 @@ please don't.
 
 Hedon Pro is built on the free, open-source
 [Hedon](https://github.com/SutekhVRC/Hedon) (Apache-2.0) and on
-other open-source software. Those parts stay under their own licences, and
-nothing in these terms takes away the rights those licences give you. The
-licences come with the app.
+other open-source software. Those parts stay under their own licenses, and
+nothing in these terms takes away the rights those licenses give you. The
+licenses come with the app.
 
 ## Your graphs and settings
 
