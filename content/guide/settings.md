@@ -1,7 +1,7 @@
 +++
 title = "Settings"
 description = "Every setting on the Settings page, and where the log files are."
-weight = 2
+weight = 3
 [extra]
 group = "Using Hedon"
 +++

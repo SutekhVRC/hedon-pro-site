@@ -21,6 +21,10 @@ The newest command to a motor wins, so switch that feature off in the toy's
 own settings while a graph drives it. The box warns you when the feature is
 still on.
 
+A stroker's motor shows as **Stroker**. Wire a **Follow**, **Rhythm** or
+**Stroke** box into it (see [Strokers](@/guide/graphs-nodes-logic.md#strokers));
+anything else wired straight in is followed.
+
 ## Send avatar parameter
 
 Sends the level on **in** to VRChat as an avatar parameter, so your avatar

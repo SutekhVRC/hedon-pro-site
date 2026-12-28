@@ -52,7 +52,7 @@ What drives the motor:
 | **Frot** | Rubbing without going in (frot contacts on plugs and sockets) |
 
 - **Strongest wins.** The motor follows the strongest reading from any zone your Input Filter lets through.
-- **Linear toys** (strokers) follow depth only, since touch has no position to move to.
+- **Strokers** follow depth only, since touch has no position to move to. **Rhythm** plays your depth as whole strokes (see [Strokers](@/guide/strokers.md)).
 - **Touch speed.** On newer avatars, touch follows how fast the hand is moving (1 m/s is full power) instead of how close it is. A hand resting still gives 0. Use the `Raw` or `Smooth` [mode](@/guide/toy-options.md#modes) for this. The value is already a speed, so `Rate` would react to changes in speed instead, which feels odd.
 - **SPS 3 depth** is worked out from the plug's real length, so it goes from 0 at the tip to full power at the base. Hedon reads the plug length and socket size from VRChat automatically (see below).
 - **Haptics off.** If your avatar turns its SPS haptics off (`OGB/HapticsDisabled`), the motor drops to 0 (Idle Speed still applies).

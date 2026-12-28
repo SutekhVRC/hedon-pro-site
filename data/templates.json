@@ -519,6 +519,105 @@
       ]
     },
     {
+      "name": "Handjob",
+      "group": "Teasing",
+      "about": "Their hand on your SPS plug strokes you: the toy plays each stroke, in time with it.",
+      "tags": [
+        "stroker",
+        "handjob",
+        "sps"
+      ],
+      "slug": "handjob",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
+    {
+      "name": "Feel what you give",
+      "group": "Teasing",
+      "about": "Stroke their SPS plug with your hand and the toy strokes you the same way, in time.",
+      "tags": [
+        "stroker",
+        "handjob",
+        "sps"
+      ],
+      "slug": "feel-what-you-give",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
+    {
+      "name": "Thrust into it",
+      "group": "Teasing",
+      "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking doesn't count.",
+      "tags": [
+        "stroker",
+        "full body",
+        "movement"
+      ],
+      "slug": "thrust-into-it",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Thrust length",
+          "about": "How long a thrust plays as a full stroke, in metres",
+          "value": "0.15 m",
+          "along": 0.286
+        },
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
+    {
       "name": "Hold still",
       "group": "Rewards",
       "about": "Hold still for 3 seconds to be rewarded. Any movement stops it, in VR your head and hands too.",
@@ -864,6 +963,54 @@
       ]
     },
     {
+      "name": "Moan for it",
+      "group": "Rewards",
+      "about": "The louder you are, the faster it strokes. Go quiet and it slows to a stop.",
+      "tags": [
+        "stroker",
+        "voice"
+      ],
+      "slug": "moan-for-it",
+      "listens": [
+        "Mic level"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How strongly how loud you are turns into speed",
+          "value": "2",
+          "along": 0.333
+        },
+        {
+          "name": "Keeps going for",
+          "about": "How long it carries on after you go quiet",
+          "value": "3 s",
+          "along": 0.222
+        },
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Slowest",
+          "about": "Strokes a minute at the slowest",
+          "value": "20 a minute",
+          "along": 0.051
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
+    {
       "name": "Edge and deny",
       "group": "Edging and denial",
       "about": "Deep for 8 seconds and it all stops, until you've been left alone for 4.",
@@ -1003,6 +1150,56 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        }
+      ]
+    },
+    {
+      "name": "Edged",
+      "group": "Edging and denial",
+      "about": "Their hand on your SPS plug strokes you, in time. Every 40 strokes it stops dead for 15 seconds. The fifth time, it doesn't stop.",
+      "tags": [
+        "stroker",
+        "handjob",
+        "edging",
+        "sps"
+      ],
+      "slug": "edged",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Stop every",
+          "about": "This many of their strokes and it stops",
+          "value": "40 strokes",
+          "along": 0.179
+        },
+        {
+          "name": "Stopped for",
+          "about": "How long it stops each time",
+          "value": "15 s",
+          "along": 0.211
+        },
+        {
+          "name": "Finish on stop",
+          "about": "This stop doesn't happen: it keeps going",
+          "value": "5",
+          "along": 0.167
+        },
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
         }
       ]
     },
@@ -2795,6 +2992,105 @@
             "along": 0.769
           }
         ]
+      },
+      {
+        "name": "Handjob",
+        "group": "Teasing",
+        "about": "Their hand on your SPS plug strokes you: the toy plays each stroke, in time with it.",
+        "tags": [
+          "stroker",
+          "handjob",
+          "sps"
+        ],
+        "slug": "handjob",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Stroker"
+        ],
+        "knobs": [
+          {
+            "name": "Stroke top",
+            "about": "How far up the toy strokes",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Fastest",
+            "about": "Strokes a minute at the fastest",
+            "value": "180 a minute",
+            "along": 0.593
+          }
+        ]
+      },
+      {
+        "name": "Feel what you give",
+        "group": "Teasing",
+        "about": "Stroke their SPS plug with your hand and the toy strokes you the same way, in time.",
+        "tags": [
+          "stroker",
+          "handjob",
+          "sps"
+        ],
+        "slug": "feel-what-you-give",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Stroker"
+        ],
+        "knobs": [
+          {
+            "name": "Stroke top",
+            "about": "How far up the toy strokes",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Fastest",
+            "about": "Strokes a minute at the fastest",
+            "value": "180 a minute",
+            "along": 0.593
+          }
+        ]
+      },
+      {
+        "name": "Thrust into it",
+        "group": "Teasing",
+        "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking doesn't count.",
+        "tags": [
+          "stroker",
+          "full body",
+          "movement"
+        ],
+        "slug": "thrust-into-it",
+        "listens": [
+          "Your trackers (SteamVR)"
+        ],
+        "drives": [
+          "Stroker"
+        ],
+        "knobs": [
+          {
+            "name": "Thrust length",
+            "about": "How long a thrust plays as a full stroke, in metres",
+            "value": "0.15 m",
+            "along": 0.286
+          },
+          {
+            "name": "Stroke top",
+            "about": "How far up the toy strokes",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Fastest",
+            "about": "Strokes a minute at the fastest",
+            "value": "180 a minute",
+            "along": 0.593
+          }
+        ]
       }
     ],
     "Rewards": [
@@ -3142,6 +3438,54 @@
             "along": 1
           }
         ]
+      },
+      {
+        "name": "Moan for it",
+        "group": "Rewards",
+        "about": "The louder you are, the faster it strokes. Go quiet and it slows to a stop.",
+        "tags": [
+          "stroker",
+          "voice"
+        ],
+        "slug": "moan-for-it",
+        "listens": [
+          "Mic level"
+        ],
+        "drives": [
+          "Stroker"
+        ],
+        "knobs": [
+          {
+            "name": "Sensitivity",
+            "about": "How strongly how loud you are turns into speed",
+            "value": "2",
+            "along": 0.333
+          },
+          {
+            "name": "Keeps going for",
+            "about": "How long it carries on after you go quiet",
+            "value": "3 s",
+            "along": 0.222
+          },
+          {
+            "name": "Stroke top",
+            "about": "How far up the toy strokes",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Slowest",
+            "about": "Strokes a minute at the slowest",
+            "value": "20 a minute",
+            "along": 0.051
+          },
+          {
+            "name": "Fastest",
+            "about": "Strokes a minute at the fastest",
+            "value": "180 a minute",
+            "along": 0.593
+          }
+        ]
       }
     ],
     "Edging and denial": [
@@ -3285,6 +3629,56 @@
             "about": "How strong the toy goes at most",
             "value": "100%",
             "along": 1
+          }
+        ]
+      },
+      {
+        "name": "Edged",
+        "group": "Edging and denial",
+        "about": "Their hand on your SPS plug strokes you, in time. Every 40 strokes it stops dead for 15 seconds. The fifth time, it doesn't stop.",
+        "tags": [
+          "stroker",
+          "handjob",
+          "edging",
+          "sps"
+        ],
+        "slug": "edged",
+        "listens": [
+          "SPS / TPS"
+        ],
+        "drives": [
+          "Stroker"
+        ],
+        "knobs": [
+          {
+            "name": "Stop every",
+            "about": "This many of their strokes and it stops",
+            "value": "40 strokes",
+            "along": 0.179
+          },
+          {
+            "name": "Stopped for",
+            "about": "How long it stops each time",
+            "value": "15 s",
+            "along": 0.211
+          },
+          {
+            "name": "Finish on stop",
+            "about": "This stop doesn't happen: it keeps going",
+            "value": "5",
+            "along": 0.167
+          },
+          {
+            "name": "Stroke top",
+            "about": "How far up the toy strokes",
+            "value": "100%",
+            "along": 1
+          },
+          {
+            "name": "Fastest",
+            "about": "Strokes a minute at the fastest",
+            "value": "180 a minute",
+            "along": 0.593
           }
         ]
       },
@@ -5082,6 +5476,105 @@
         }
       ]
     },
+    "handjob": {
+      "name": "Handjob",
+      "group": "Teasing",
+      "about": "Their hand on your SPS plug strokes you: the toy plays each stroke, in time with it.",
+      "tags": [
+        "stroker",
+        "handjob",
+        "sps"
+      ],
+      "slug": "handjob",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
+    "feel-what-you-give": {
+      "name": "Feel what you give",
+      "group": "Teasing",
+      "about": "Stroke their SPS plug with your hand and the toy strokes you the same way, in time.",
+      "tags": [
+        "stroker",
+        "handjob",
+        "sps"
+      ],
+      "slug": "feel-what-you-give",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
+    "thrust-into-it": {
+      "name": "Thrust into it",
+      "group": "Teasing",
+      "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking doesn't count.",
+      "tags": [
+        "stroker",
+        "full body",
+        "movement"
+      ],
+      "slug": "thrust-into-it",
+      "listens": [
+        "Your trackers (SteamVR)"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Thrust length",
+          "about": "How long a thrust plays as a full stroke, in metres",
+          "value": "0.15 m",
+          "along": 0.286
+        },
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
     "hold-still": {
       "name": "Hold still",
       "group": "Rewards",
@@ -5427,6 +5920,54 @@
         }
       ]
     },
+    "moan-for-it": {
+      "name": "Moan for it",
+      "group": "Rewards",
+      "about": "The louder you are, the faster it strokes. Go quiet and it slows to a stop.",
+      "tags": [
+        "stroker",
+        "voice"
+      ],
+      "slug": "moan-for-it",
+      "listens": [
+        "Mic level"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Sensitivity",
+          "about": "How strongly how loud you are turns into speed",
+          "value": "2",
+          "along": 0.333
+        },
+        {
+          "name": "Keeps going for",
+          "about": "How long it carries on after you go quiet",
+          "value": "3 s",
+          "along": 0.222
+        },
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Slowest",
+          "about": "Strokes a minute at the slowest",
+          "value": "20 a minute",
+          "along": 0.051
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
+        }
+      ]
+    },
     "edge-and-deny": {
       "name": "Edge and deny",
       "group": "Edging and denial",
@@ -5567,6 +6108,56 @@
           "about": "How strong the toy goes at most",
           "value": "100%",
           "along": 1
+        }
+      ]
+    },
+    "edged": {
+      "name": "Edged",
+      "group": "Edging and denial",
+      "about": "Their hand on your SPS plug strokes you, in time. Every 40 strokes it stops dead for 15 seconds. The fifth time, it doesn't stop.",
+      "tags": [
+        "stroker",
+        "handjob",
+        "edging",
+        "sps"
+      ],
+      "slug": "edged",
+      "listens": [
+        "SPS / TPS"
+      ],
+      "drives": [
+        "Stroker"
+      ],
+      "knobs": [
+        {
+          "name": "Stop every",
+          "about": "This many of their strokes and it stops",
+          "value": "40 strokes",
+          "along": 0.179
+        },
+        {
+          "name": "Stopped for",
+          "about": "How long it stops each time",
+          "value": "15 s",
+          "along": 0.211
+        },
+        {
+          "name": "Finish on stop",
+          "about": "This stop doesn't happen: it keeps going",
+          "value": "5",
+          "along": 0.167
+        },
+        {
+          "name": "Stroke top",
+          "about": "How far up the toy strokes",
+          "value": "100%",
+          "along": 1
+        },
+        {
+          "name": "Fastest",
+          "about": "Strokes a minute at the fastest",
+          "value": "180 a minute",
+          "along": 0.593
         }
       ]
     },
