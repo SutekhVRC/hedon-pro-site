@@ -33,7 +33,7 @@ compare = [
   { what = "Themes", free = true },
   { what = "Panic stop", free = true },
   { what = "Windows and Linux, offline, no account", free = true },
-  { what = "Graphs and 56 templates", free = false },
+  { what = "Graphs and 55 templates", free = false },
   { what = "Avatar setup help that finds your zones and suggests a system", free = false },
   { what = "PhysBones as inputs, like grabbing a tail or ear", free = false },
   { what = "SteamVR tracking: poses and trackers", free = false },

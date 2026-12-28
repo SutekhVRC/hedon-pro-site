@@ -62,12 +62,13 @@ Copying a toy into a graph brings its stroker along with the box for each parame
 
 The [stroker templates](/templates/#handjob) are ready-made graphs for strokers:
 
-- **Handjob**, their hand on you strokes you, in time with it.
-- **Jerk it**, stroke the air with a hand low in front of you and the toy strokes with it.
+- **Handjob**, their hand on your SPS plug strokes you, in time with it.
+- **Feel what you give**, stroke their SPS plug with your hand and the toy strokes you the same way.
+- **Edged**, their hand strokes you, but every 40 strokes it stops dead for 15 seconds. The fifth time it doesn't stop.
 - **Thrust into it**, your hip thrusts play as strokes (a hip tracker).
-- **Hands off**, their hand strokes you, but touch yourself and it stops for 10 seconds.
-- **Edged**, their touch starts slow strokes that speed up. At full speed it stops, then starts slow again, and the fifth time it doesn't stop.
 - **Moan for it**, the louder you are, the faster it strokes.
+
+The SPS ones read only how deep, as a stroker's own settings do. If your avatar has sockets as well as a plug, add your plug's name as a filter in **Configure**.
 
 ## Recipes
 

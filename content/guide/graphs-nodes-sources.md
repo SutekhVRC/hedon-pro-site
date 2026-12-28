@@ -31,6 +31,8 @@ How deep or close an SPS or TPS touch is, read the same way as on a toy.
 - **Input filter**, only zones whose name contains this, such as Mouth.
   Empty listens to every zone. See
   [Avatar setup](@/guide/avatar-setup.md#sps-input-filter).
+- **Depth only**, only how deep, without touch, as a stroker reads it.
+  Turn it on when it feeds a stroker box.
 
 ## Toy level
 

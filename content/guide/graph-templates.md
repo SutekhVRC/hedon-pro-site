@@ -8,7 +8,7 @@ soon = true
 +++
 
 Templates are ready-made graphs to play with, or to change into something
-of your own. All 56 are on the
+of your own. All 55 are on the
 [Templates](@/templates.md) page, with what it listens to, what it drives
 and what you can tune.
 
@@ -43,7 +43,7 @@ toy would carry on while you're being denied.
 Templates that drive a shocker need it armed. Those that drive a stream
 bar need the [stream overlay](@/features/stream-overlay.md) on in OBS.
 
-Templates made for strokers, such as Handjob, Jerk it and Edged, drive a
+Templates made for strokers, such as Handjob, Feel what you give and Edged, drive a
 **Stroker**: pick your stroker's motor under **What it drives**. Search
 *stroker* to find them all. Their **Tune** has the stroke's top and its
 speeds; see [Strokers](@/guide/strokers.md) for how they move.
