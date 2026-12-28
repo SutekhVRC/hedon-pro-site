@@ -25,6 +25,9 @@ group = "Help"
 - **Pressing "Look for toys" only shows "Turn on Hedon first".**
   - Hedon needs to be on before it can search. Turn it on with **Power** (the ring) at the left of the status bar, or switch on **Auto-on** in **Settings > Toys** to have the button do it for you.
 
+- **Does Hedon work with The Handy or other strokers?**
+  - Yes. A stroker gets a page of its own with a stroke zone and speeds, and moves with whole strokes in time with your avatar. See [Strokers](@/guide/strokers.md).
+
 - **I can't find Idle speed, Flip input or the mode levels for a motor.**
   - Click **More** at the bottom of the motor's **Output** section. To keep it open by default, switch on **Open More** in **Settings > General**.
 

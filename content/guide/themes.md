@@ -1,7 +1,7 @@
 +++
 title = "Themes"
 description = "Changing how Hedon looks, and making your own theme."
-weight = 4
+weight = 5
 [extra]
 group = "Using Hedon"
 +++

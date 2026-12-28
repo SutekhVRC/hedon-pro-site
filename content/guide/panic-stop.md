@@ -1,7 +1,7 @@
 +++
 title = "Panic stop"
 description = "Stopping every toy at once, with the button, Ctrl + Alt + P, or from VRChat."
-weight = 3
+weight = 4
 [extra]
 group = "Using Hedon"
 +++

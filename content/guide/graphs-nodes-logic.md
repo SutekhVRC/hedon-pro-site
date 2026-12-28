@@ -39,6 +39,23 @@ A fixed **Level** (wireable) while the input is on, 0 while it's off.
 - Exactly 0 becomes **Idle** (wireable).
 - Anything else is kept between **Min** and **Max** (wireable).
 
+## Strokers
+
+Wire one of these into a stroker's **Toy motor** box to choose how it moves (see [How a stroker moves](@/guide/strokers.md#how-a-stroker-moves)). A stroker fed anything else follows it, with the defaults.
+
+- **Follow**, the level is where it goes in the stroke zone.
+- **Rhythm**, the level is where it goes, but back-and-forth movement plays as whole strokes in time with it. Best for depth.
+- **Stroke**, the level is how fast it strokes the zone. 0 stops it, or sends it to its idle position.
+
+Each has the same settings:
+
+- **Stroke zone**, its bottom and top (each wireable). Once one takes a wire, they show as two rows.
+- **Slowest** (Stroke only) and **Fastest**, in strokes a minute (wireable).
+- **Swap top and bottom**, for a toy mounted the other way up.
+- **Idle position**, where it goes at exactly 0. Off, it stays where it stopped.
+
+A wired setting changes as the stroker runs: the move under way finishes, and the next one uses it.
+
 ## Deciding on and off
 
 ### Compare

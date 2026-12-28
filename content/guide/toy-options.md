@@ -19,6 +19,8 @@ Open **Toys** in the sidebar and click a toy to open its page.
 - **The motor tabs** sit under the header, one per motor (*Vibrator 1*, *Rotator 1* and so on), each with its motor's icon. The icon is lit while that motor is on, and the number beside its name is how many parameters drive it. Hover a tab to see, while Hedon runs, how hard the motor is going. The motor's **On/Off** switch is at the right end of the tabs.
 - **Under the tabs** are the settings for the motor you picked, in two sections, **Input** and **Output**.
 
+A stroker (The Handy, the Lovense Solace Pro) has a page of its own, with a stroke zone and speeds instead of power. See [Strokers](@/guide/strokers.md).
+
 ![Toy page](/images/guide/toy_page.png)
 
 Every slider shows its number next to it. Click the number to type an exact value.
@@ -76,7 +78,7 @@ Each motor has its own settings, in two sections, **Input** (what drives the mot
 ### The motor switch and Test
 
 - **On/Off**, at the right end of the motor tabs, turns this motor on or off. A motor that's off ignores everything. Turning it off while it's running stops it straight away (a stroker returns to the bottom).
-- **Test**, in the header, runs the motor at a power you choose, so you can feel it without going into VRChat. Switch the test on, drag **Test power**, and it stops when you close the panel. Test is greyed out if the toy isn't connected or if **Idle speed** is above 0. Hover over it to see which. Test follows **Intensity** from [Settings > Toys](@/guide/settings.md#intensity), and does nothing while a [Panic stop](@/guide/panic-stop.md) is on.
+- **Test**, in the header, runs the motor at a power you choose, so you can feel it without going into VRChat. Switch the test on, drag **Test power**, and it stops when you close the panel. Test is greyed out if the toy isn't connected or if **Idle speed** is above 0. Hover over it to see which. A stroker's Test strokes its zone at **Test speed** instead. Test follows **Intensity** from [Settings > Toys](@/guide/settings.md#intensity), and does nothing while a [Panic stop](@/guide/panic-stop.md) is on.
 
 ### Input
 
@@ -133,7 +135,7 @@ If you left your SPS expression menu labels the way the SPS script made them, a 
 
 #### Modes
 
-A mode decides how an incoming value becomes motor power. The processor and every parameter each pick their own.
+A mode decides how an incoming value becomes motor power. The processor and every parameter each pick their own. A stroker picks a motion instead, Follow, Rhythm or Stroke (see [How a stroker moves](@/guide/strokers.md#how-a-stroker-moves)).
 
 | Mode | Feels like | Good for |
 |---|---|---|
@@ -160,10 +162,6 @@ The weakest and strongest the motor will go, from 0 to 100. Anything above the t
 **Intensity** in [Settings > Toys](@/guide/settings.md#intensity) applies on top of this, to every toy.
 
 If you see an arrows icon next to the name, **Flip input** is on.
-
-#### Linear speed
-
-Only for linear (stroker) motors, this is how quickly to ask the toy to move, in milliseconds (10 to 1000). It's a request, and the toy has the final say on how fast it actually moves.
 
 ### More
 
@@ -212,4 +210,4 @@ Click **More** at the bottom of **Output** to open these. To keep it open, switc
 
 **Speed, not depth.** Set the mode to `Rate`, then tune **Rate sensitivity** until your usual stroke speed feels right.
 
-**A stroker that glitches.** Lower **Update rate** in Toy settings.
+**A stroker that glitches.** Lower **Update rate** in Toy settings. More for strokers is on [Strokers](@/guide/strokers.md#recipes).
