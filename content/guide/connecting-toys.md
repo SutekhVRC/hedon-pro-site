@@ -8,6 +8,8 @@ group = "Getting started"
 
 > **No Bluetooth on your computer?** You can connect your toys to [Intiface Central](@/guide/intiface-central.md) on your phone instead, and Hedon drives them through it.
 
+Wondering whether your toy works? See [Supported toys](@/guide/supported-toys.md).
+
 Before buying a Bluetooth adapter, have a read of
 [Buttplug.io's Bluetooth hardware guide](https://how.do.i.get.buttplug.in/hardware/bluetooth.html#what-type-of-bluetooth-dongle-should-i-use).
 

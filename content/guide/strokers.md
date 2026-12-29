@@ -10,6 +10,14 @@ Strokers move to a position instead of vibrating. Hedon gives them a page of the
 
 A stroker's motor shows as **Stroker 1** in its toy page. Everything on [Toy options](@/guide/toy-options.md) about parameters, the processor and the input filter applies to it too. What's different is how a value moves it, and its **Output**.
 
+## Which strokers work
+
+- **The Handy 2**, Standard and Pro.
+- **{{<lovense url={config.extra.lovense.solace_pro} name="Lovense Solace Pro" />}}**.
+- Any other toy Intiface Central lists with a position output.
+
+Some toys thrust or stroke at a speed you set, but can't be sent to a position: the {{<lovense url={config.extra.lovense.solace} name="Lovense Solace" />}}, {{<lovense url={config.extra.lovense.gravity} name="Gravity" />}}, {{<lovense url={config.extra.lovense.sex_machine} name="Sex Machine" />}} and {{<lovense url={config.extra.lovense.mini_sex_machine} name="Mini Sex Machine" />}}. Hedon drives their speed like a vibrator's power, from a normal motor page, not as strokers. See [Supported toys](@/guide/supported-toys.md) for more.
+
 ## How a stroker moves
 
 A vibrator turns a value into power. A stroker needs to know where to go and how fast, so each parameter, and the processor, picks a **motion** instead of a mode.
@@ -83,3 +91,5 @@ The SPS ones read only how deep, as a stroker's own settings do. If your avatar 
 **It stutters or freezes.** Lower **Update rate** in [Toy settings](@/guide/toy-options.md#update-rate).
 
 **It's too fast.** Lower the fastest **Stroke speed**, or lower **Intensity** to slow everything down.
+
+{{<affiliate_note links={config.extra.lovense} />}}

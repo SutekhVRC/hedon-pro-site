@@ -4,7 +4,7 @@ description = "Hedon Pro runs on your PC and sends us nothing."
 weight = 3
 +++
 
-*Last updated: 24 December 2026*
+*Last updated: 29 December 2026*
 
 Questions about your data, or want something deleted? Email
 [sutekhvrcc@proton.me](mailto:sutekhvrcc@proton.me), or open a support
@@ -83,6 +83,10 @@ This site is hosted by GitHub Pages. It sets no cookies and has no
 analytics or trackers of ours. GitHub may log visitors' IP addresses to run
 and protect the service; see
 [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+Some links to Lovense toys are affiliate links. Following one takes you to
+Lovense's shop, which records that you came from here; Lovense's own privacy
+policy covers that. Nothing is tracked on this site.
 
 ## Other services
 
