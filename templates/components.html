@@ -8,4 +8,4 @@
 
 {#- The affiliate disclosure, shown once any Lovense link is set.
     Usage: {{<affiliate_note links={config.extra.lovense} />}} -#}
-{% component affiliate_note(links) %}{% set linked = [u for u in links | values if u] %}{% if linked %}<p class="affiliate-note">Lovense links on this page are affiliate links. Hedon earns a small commission if you buy through them, at no cost to you. Hedon is an independent project, not made or endorsed by Lovense.</p>{% endif %}{% endcomponent affiliate_note %}
+{% component affiliate_note(links) %}{% set linked = [u for u in links | values if u] %}{% if linked %}<p class="affiliate-note">Lovense links on this page are affiliate links. Hedon earns a small commission if you buy through us at no cost to you. Hedon is an independent project, not made or endorsed by Lovense.</p>{% endif %}{% endcomponent affiliate_note %}
