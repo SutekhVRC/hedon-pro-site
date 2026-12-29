@@ -18,19 +18,22 @@ Strokers move to a position instead of vibrating, and get a page of their own in
 
 ## Lovense
 
-Lovense toys connect over Bluetooth, or through Lovense's USB dongle. They include:
+Lovense toys connect over Bluetooth, or through Lovense's USB dongle. Each motor shows on the toy's page in Hedon, to drive on its own.
 
-- **{{<lovense url={config.extra.lovense.lush} name="Lovense Lush" />}}** and **{{<lovense url={config.extra.lovense.hush} name="Hush" />}}**
-- **{{<lovense url={config.extra.lovense.edge} name="Lovense Edge" />}}**
+- **{{<lovense url={config.extra.lovense.lush} name="Lovense Lush" />}}**, also {{<lovense url={config.extra.lovense.lush_anal} name="Lush Anal" />}}
+- **{{<lovense url={config.extra.lovense.hush} name="Lovense Hush" />}}**
+- **{{<lovense url={config.extra.lovense.edge} name="Lovense Edge" />}}**, two vibration motors
 - **{{<lovense url={config.extra.lovense.domi} name="Lovense Domi" />}}**
-- **{{<lovense url={config.extra.lovense.nora} name="Lovense Nora" />}}**, its vibration and rotation as separate motors
-- **{{<lovense url={config.extra.lovense.max} name="Lovense Max" />}}**
-- **{{<lovense url={config.extra.lovense.gush} name="Lovense Gush" />}}**
+- **{{<lovense url={config.extra.lovense.nora} name="Lovense Nora" />}}**, vibration and rotation
+- **{{<lovense url={config.extra.lovense.max} name="Lovense Max" />}}**, vibration and squeeze
 - **{{<lovense url={config.extra.lovense.ferri} name="Lovense Ferri" />}}**
-- **{{<lovense url={config.extra.lovense.osci} name="Lovense Osci" />}}**
+- **{{<lovense url={config.extra.lovense.osci} name="Lovense Osci" />}}**, two vibration motors on the Osci 3
+- **{{<lovense url={config.extra.lovense.gush} name="Lovense Gush" />}}**, vibration only (Hedon can't drive the Gush 2's motion yet)
 - **{{<lovense url={config.extra.lovense.solace} name="Lovense Solace" />}}**, its stroke speed set like a vibrator's power
 
-Most other Lovense toys work too. Check the IoST Index for yours.
+Also {{<lovense url={config.extra.lovense.ambi} name="Ambi" />}}, {{<lovense url={config.extra.lovense.calor} name="Calor" />}}, {{<lovense url={config.extra.lovense.diamo} name="Diamo" />}}, {{<lovense url={config.extra.lovense.dolce} name="Dolce" />}}, {{<lovense url={config.extra.lovense.flexer} name="Flexer" />}}, {{<lovense url={config.extra.lovense.gemini} name="Gemini" />}}, {{<lovense url={config.extra.lovense.gravity} name="Gravity" />}}, {{<lovense url={config.extra.lovense.hyphy} name="Hyphy" />}}, {{<lovense url={config.extra.lovense.lapis} name="Lapis" />}}, {{<lovense url={config.extra.lovense.mission} name="Mission 2" />}}, {{<lovense url={config.extra.lovense.ridge} name="Ridge" />}}, {{<lovense url={config.extra.lovense.spinel} name="Spinel" />}}, {{<lovense url={config.extra.lovense.velvo} name="Velvo" />}} and {{<lovense url={config.extra.lovense.vulse} name="Vulse" />}}, and the {{<lovense url={config.extra.lovense.sex_machine} name="Sex Machine" />}} and {{<lovense url={config.extra.lovense.mini_sex_machine} name="Mini Sex Machine" />}}, whose speed is set like a vibrator's power.
+
+Not every Lovense toy is supported yet. Check the IoST Index for yours before buying.
 
 ## Other brands
 
