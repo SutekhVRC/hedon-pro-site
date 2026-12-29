@@ -1,0 +1,11 @@
+{#- Components for content pages (Zola 0.23 / Tera 2). They can't read the
+    site config themselves, so pages pass in what they need. -#}
+
+{#- A Lovense toy's name, linked to its affiliate link from config.toml
+    ([extra.lovense]), or plain text while that link is empty.
+    Usage: {{<lovense url={config.extra.lovense.solace_pro} name="Lovense Solace Pro" />}} -#}
+{% component lovense(url: string, name: string) %}{% if url %}<a href="{{ url }}" rel="sponsored noopener" target="_blank">{{ name }}</a>{% else %}{{ name }}{% endif %}{% endcomponent lovense %}
+
+{#- The affiliate disclosure, shown once any Lovense link is set.
+    Usage: {{<affiliate_note links={config.extra.lovense} />}} -#}
+{% component affiliate_note(links) %}{% set linked = [u for u in links | values if u] %}{% if linked %}<p class="affiliate-note">Lovense links on this page are affiliate links. Hedon earns a small commission if you buy through them, at no cost to you. Hedon is an independent project, not made or endorsed by Lovense.</p>{% endif %}{% endcomponent affiliate_note %}

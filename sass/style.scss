@@ -596,6 +596,7 @@ body.pg-doc {
   .pages a b { color: var(--text); font-size: 1.15em; }
   .pages a:hover b { color: var(--pink); }
   .soon-note { margin-top: 3em; color: var(--muted); }
+  .affiliate-note { margin-top: 2em; font-size: .85em; color: var(--muted); }
   .pro-card { margin-top: 3em; padding: calc(22px * var(--k)) calc(24px * var(--k)); border-radius: 14px; background: var(--raised); display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; justify-content: space-between; }
   .pro-card p { margin: 0; flex: 1 1 320px; color: var(--muted); font-size: .95em; }
   .pro-card p b { color: var(--text); }

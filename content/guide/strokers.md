@@ -52,7 +52,7 @@ Click **More** under the speed for:
 
 ## The Lovense Solace Pro
 
-The Solace Pro can stroke by itself as well as move to a position. Hedon only moves it by position, so it shows one stroker, and its own stroking never starts and fights the moves Hedon sends.
+The {{<lovense url={config.extra.lovense.solace_pro} name="Solace Pro" />}} can stroke by itself as well as move to a position. Hedon only moves it by position, so it shows one stroker, and its own stroking never starts and fights the moves Hedon sends.
 
 ## In graphs
 
@@ -83,3 +83,5 @@ The SPS ones read only how deep, as a stroker's own settings do. If your avatar 
 **It stutters or freezes.** Lower **Update rate** in [Toy settings](@/guide/toy-options.md#update-rate).
 
 **It's too fast.** Lower the fastest **Stroke speed**, or lower **Intensity** to slow everything down.
+
+{{<affiliate_note links={config.extra.lovense} />}}
