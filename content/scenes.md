@@ -23,11 +23,6 @@ story = ["Kneel and bow your head for two seconds to be rewarded. Then stay down
 uses = ["Bow down", "Stay down", "Hands behind your head", "Shocker"]
 
 [[extra.scenes]]
-name = "Edging, live"
-story = ["The Arousal bar fills while you're used and your toy follows it, with \"On the edge!\" for chat.", "When they pull out after a while, three fading pulses."]
-uses = ["Arousal meter", "Afterglow", "SPS", "Stream overlay"]
-
-[[extra.scenes]]
 name = "Marked"
 story = ["Every spank leaves a mark on your avatar, a little stronger each time, fading slowly when they stop.", "Being touched takes a piece of clothing off every 20 seconds."]
 uses = ["Marked", "Strip tease", "Avatar toggles"]
