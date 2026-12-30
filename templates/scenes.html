@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {#
   Scenes: a few templates running together, told as a story. The site's
-  feature switcher (big names, the story beside them; clips come later), then what can
+  feature switcher (big names, one clip, the story under it), then what can
   start something, decide and drive it. The words are in content/scenes.md.
 #}
 {% block title %}{{ page.title }} · {{ config.title }}{% endblock title %}
@@ -17,6 +17,9 @@
 <div class="feats scn" id="scn">
   <ul class="fnames" id="snames">{% for sc in page.extra.scenes %}<li><button data-i="{{ loop.index0 }}">{{ sc.name }}<i></i></button></li>{% endfor %}</ul>
   <div class="fshow">
+    <div class="fclips">{% for sc in page.extra.scenes %}
+      <div class="fclip"><video src="{{ get_url(path='videos/scene-' ~ sc.clip ~ '.mp4') }}" poster="{{ get_url(path='images/clips/scene-' ~ sc.clip ~ '.jpg') }}" muted playsinline preload="none" aria-label="{{ sc.name }}"></video></div>{% endfor %}
+    </div>
     {% for sc in page.extra.scenes %}
     <div class="fdetail" hidden>{% for line in sc.story %}<p>{{ line }}</p>{% endfor %}<p class="suses">{% for u in sc.uses %}<span>{{ u }}</span>{% endfor %}</p></div>
     {% endfor %}
@@ -46,15 +49,20 @@
 const $ = (id) => document.getElementById(id);
 
 /* Scenes: one at a time; a click or hover picks one, and it moves on by
-   itself every 9 s while on screen and not pointed at */
+   itself when its clip ends (9 s until the clip's length is known), while
+   on screen and not pointed at */
 (() => {
   const names = [...document.querySelectorAll("#snames button")];
+  const clips = [...document.querySelectorAll("#scn .fclip")];
+  const videos = clips.map((c) => c.querySelector("video"));
   const details = [...document.querySelectorAll("#scn .fdetail")];
   const EVERY = 9000, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let cur = -1, t0 = 0, held = false, seen = false, hover;
   const show = (i) => {
     if (i === cur) return; cur = i; t0 = performance.now();
     names.forEach((b, j) => b.classList.toggle("on", j === i));
+    clips.forEach((c, j) => c.classList.toggle("on", j === i));
+    videos.forEach((v, j) => { if (j === i) { v.preload = "auto"; v.currentTime = 0; if (!still) v.play().catch(() => {}); } else v.pause(); });
     details.forEach((d, j) => { d.hidden = j !== i; if (j === i) { d.classList.remove("in"); void d.offsetWidth; d.classList.add("in"); } });
   };
   names.forEach((b, i) => {
@@ -67,10 +75,19 @@ const $ = (id) => document.getElementById(id);
   box.addEventListener("mouseleave", () => { held = false; t0 = performance.now(); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .4 }).observe(box);
   const tick = (now) => {
-    const f = Math.min(1, (now - t0) / EVERY);
+    const v = videos[cur];
+    const timed = v && v.duration > 0 && isFinite(v.duration);
+    const f = timed ? Math.min(1, v.currentTime / v.duration) : Math.min(1, (now - t0) / EVERY);
     if (names[cur]) names[cur].style.setProperty("--f", (still ? 0 : f * 100) + "%");
-    if (held || !seen || still) t0 = now - f * EVERY;
-    else if (f >= 1) show((cur + 1) % names.length);
+    const wait = held || !seen || still;
+    if (v) {
+      // Pointed at: the clip loops; off screen: it pauses
+      v.loop = wait;
+      if (!seen) v.pause();
+      else if (v.paused && !v.ended && !still) v.play().catch(() => {});
+    }
+    if (wait) { if (!timed) t0 = now - f * EVERY; }
+    else if (timed ? v.ended : f >= 1) show((cur + 1) % names.length);
     requestAnimationFrame(tick);
   };
   show(0); requestAnimationFrame(tick);
