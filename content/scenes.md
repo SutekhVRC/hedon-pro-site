@@ -26,10 +26,10 @@ story = ["Kneel and bow your head for two seconds to be rewarded. Then stay down
 uses = ["Bow down", "Stay down", "Hands behind your head", "Shocker"]
 
 [[extra.scenes]]
-name = "Marked"
-clip = "marked"
-story = ["Every spank leaves a mark on your avatar, a little stronger each time, fading slowly when they stop.", "Being touched takes a piece of clothing off every 20 seconds."]
-uses = ["Marked", "Strip tease", "Avatar toggles"]
+name = "Spank and strip"
+clip = "spank-strip"
+story = ["Every spank is stronger than the last, full on the fourth, then it starts over.", "Being touched takes a piece of clothing off every 20 seconds."]
+uses = ["Stronger each touch", "Strip tease", "Avatar toggles"]
 
 [[extra.scenes]]
 name = "Quiet time"
