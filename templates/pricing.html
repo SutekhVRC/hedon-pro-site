@@ -26,6 +26,7 @@
     {% if x.price %}
     <p class="price">{{ x.price }}</p>
     <p class="per">a month, on Patreon</p>
+    {% if x.price_note %}<p class="note">{{ x.price_note }}</p>{% endif %}
     {% else %}
     <p class="price">On Patreon.</p>
     <p class="per">For supporters</p>
