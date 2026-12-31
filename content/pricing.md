@@ -5,11 +5,13 @@ template = "pricing.html"
 
 # The Pro half shows `price` (e.g. "$5") over "a month, on Patreon", and a
 # box for each tier. Left empty, it says "On Patreon." and shows no tiers.
+# `price_note` shows in pink under the price; leave it out to hide it.
 [extra]
-price = "$9.95"
+price = "$7.95"
+price_note = "Early supporter price for the first two weeks, then $9.95. Join early and keep $7.95 for as long as you support."
 tiers = [
   { name = "Donation", price = "$5", gets = "The \"Lovely Bean\" role in the Discord." },
-  { name = "Hedon Pro", price = "$9.95", gets = "Hedon Pro, and the \"Hedon Pro\" Discord role." },
+  { name = "Hedon Pro", price = "$7.95", gets = "Hedon Pro, and the \"Hedon Pro\" Discord role." },
   { name = "You love Hedon!", price = "$15", gets = "Hedon Pro, your name in the app's supporters list, and the \"Hedon Lover\" Discord role." },
   { name = "Buy me pizza <3", price = "$45", gets = "Hedon Pro, your name in the app's supporters list, the \"Pizza Delivery Bean\" Discord role, and priority for your feature ideas." },
   { name = "Crazy Unconditional Support", price = "$100", gets = "Hedon Pro, your name in the app's supporters list, the \"Hedonistic\" Discord role, priority for your feature ideas, and a graph made just for you when you join!" },
