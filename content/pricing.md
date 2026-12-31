@@ -8,7 +8,7 @@ template = "pricing.html"
 # `price_note` shows in pink under the price; leave it out to hide it.
 [extra]
 price = "$7.95"
-price_note = "Early supporter price for the first two weeks, then $9.95. Join early and keep $7.95 for as long as you support."
+price_note = "Early supporter price for the first two weeks, then $10. Join early and keep $7.95 for as long as you support."
 tiers = [
   { name = "Donation", price = "$5", gets = "The \"Lovely Bean\" role in the Discord." },
   { name = "Hedon Pro", price = "$7.95", gets = "Hedon Pro, and the \"Hedon Pro\" Discord role." },
