@@ -11,7 +11,7 @@ tiers = [
   { name = "Donation", price = "$5", gets = "The \"Lovely Bean\" role in the Discord." },
   { name = "Hedon Pro", price = "$8.50", gets = "Hedon Pro, and the \"Hedon Pro\" Discord role." },
   { name = "Hedon Lover", price = "$15", gets = "Hedon Pro, your name in the app's supporters list, and the \"Hedon Lover\" Discord role." },
-  { name = "Buy me pizza <3", price = "$45", gets = "Hedon Pro, your name in the app's supporters list, and the \"Pizza Delivery Bean\" Discord role." },
+  { name = "Buy me pizza <3", price = "$45", gets = "Hedon Pro, your name in the app's supporters list, the \"Pizza Delivery Bean\" Discord role, and priority for your feature ideas." },
   { name = "Crazy Unconditional Support", price = "$100", gets = "Hedon Pro, your name in the app's supporters list, the \"Hedonistic\" Discord role, priority for your feature ideas, and a graph made just for you when you join!" },
 ]
 
