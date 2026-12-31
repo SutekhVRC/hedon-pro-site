@@ -25,8 +25,9 @@ Hedon builds on the work of these projects:
 
 The clips and photos on this site were recorded in VRChat.
 
-- **Avatar:** The Fox moth base by Darbi is used in the avatar.
-- **Worlds:** Delta by Artsy Glitch, and Avatar Testing Chamber by Ziggor.
+- **Avatars:** The Fox moth base by Darbi, and Snezha_ by Larens.
+- **Worlds:** Delta by Artsy Glitch, Avatar Testing Chamber by Ziggor,
+  and Within by Pururut̵.
 
 ## Avatar systems
 
