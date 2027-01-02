@@ -64,11 +64,14 @@ group = "Help"
 - **A toy's battery shows a waiting icon ("Reading the battery").**
   - Toys show up as soon as they connect, and Hedon reads the battery a few seconds later. If it stays that way, the toy didn't answer; Hedon tries again regularly while it's connected.
 
-- **Hedon said my settings couldn't be read, and there's a `.bad` file.**
-  - Hedon found a settings file it couldn't make sense of (it may have been cut short by a crash or a full disk). Rather than delete it, it renamed it, adding `.bad` on the end, and started over with default settings:
-    - `Config.json.bad` is your old app settings. Hedon now uses the defaults, so set things up again in Settings.
-    - `<toy name>.json.bad` (in the `ToyConfigs` folder) is a toy's old settings. That toy now starts with default settings.
-  - The files are in `~/.config/com.hedon` on Linux and `%APPDATA%\com.hedon` on Windows. You can delete them once you don't need them, or send one with a bug report if this keeps happening.
+- **Hedon said some settings couldn't be read, and there's a `.bad` file.**
+  - Hedon found a settings file it couldn't fully make sense of. It may have been cut short by a crash or a full disk, edited by hand, or saved by a newer version of Hedon. Rather than lose it, Hedon kept a copy, named after the file with `.bad-` and the date and time on the end, like `Config.json.bad-2027-01-01-120000`. Older copies are never overwritten.
+  - If only part of it couldn't be read, everything else still loads. The warning says what was left out:
+    - `Config.json` is your app settings. A setting that couldn't be read goes back to its default.
+    - `<toy name>.json` (in the `ToyConfigs` folder) is a toy's settings. Whatever couldn't be read goes back to its default.
+    - `Pro.json` is Hedon Pro's graphs, outputs, shockers and settings. A graph, output or shocker that couldn't be read is left out whole, so nothing half-read runs, and the rest loads.
+  - If none of it could be read, Hedon starts over on that file's defaults.
+  - The files are in `~/.config/com.hedon` on Linux and `%APPDATA%\com.hedon` on Windows. You can delete the copies once you don't need them, or send one with a bug report so we can see what went wrong.
 
 - **Hedon stopped receiving anything from VRChat, even after restarting Hedon.**
   - If nothing is listening on Hedon's port for a moment while VRChat is running (for example when you close Hedon and start another OSC app, or the other way round), VRChat can give up and stop sending OSC for the rest of the session. Its log then says "OSC sending failed too often". Restart VRChat to fix it. Start Hedon (or your other OSC app) before VRChat, and avoid swapping them while VRChat is open. To check what VRChat sends, use [Diagnostics](@/guide/diagnostics.md) instead of a separate OSC tool. This happens most on Linux (Proton).
