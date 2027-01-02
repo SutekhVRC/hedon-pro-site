@@ -424,14 +424,15 @@
     {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around doesn't count. Every 30th thrust is 5 seconds at full.",
+      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around, sitting down, standing up or nodding doesn't count. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
       ],
       "slug": "thrust",
       "listens": [
-        "Your trackers (SteamVR)"
+        "Your trackers (SteamVR)",
+        "Your pose (SteamVR)"
       ],
       "drives": [
         "Toy"
@@ -440,8 +441,8 @@
         {
           "name": "Sensitivity",
           "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-          "value": "3.5",
-          "along": 0.545
+          "value": "4.5",
+          "along": 0.727
         },
         {
           "name": "Burst every",
@@ -466,6 +467,18 @@
           "about": "How closely it follows each thrust. Lower pulses with every thrust, higher holds a steady level",
           "value": "0.15 s",
           "along": 0.105
+        },
+        {
+          "name": "Ignore small moves",
+          "about": "Hip movement under this doesn't count, so shifting your weight or nodding stays quiet",
+          "value": "0.04",
+          "along": 0.2
+        },
+        {
+          "name": "Forward only",
+          "about": "Only the push of each thrust counts, not pulling back",
+          "value": "1",
+          "along": 1
         }
       ]
     },
@@ -583,7 +596,7 @@
     {
       "name": "Thrust into it",
       "group": "Teasing",
-      "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking doesn't count.",
+      "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking around, sitting down or standing up doesn't count.",
       "tags": [
         "stroker",
         "full body",
@@ -591,7 +604,8 @@
       ],
       "slug": "thrust-into-it",
       "listens": [
-        "Your trackers (SteamVR)"
+        "Your trackers (SteamVR)",
+        "Your pose (SteamVR)"
       ],
       "drives": [
         "Stroker"
@@ -614,6 +628,12 @@
           "about": "Strokes a minute at the fastest",
           "value": "180 a minute",
           "along": 0.593
+        },
+        {
+          "name": "Ignore small moves",
+          "about": "Hip movement under this doesn't count, so shifting your weight or nodding stays quiet",
+          "value": "0.04",
+          "along": 0.2
         }
       ]
     },
@@ -2899,14 +2919,15 @@
       {
         "name": "Hip thrusts",
         "group": "Teasing",
-        "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around doesn't count. Every 30th thrust is 5 seconds at full.",
+        "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around, sitting down, standing up or nodding doesn't count. Every 30th thrust is 5 seconds at full.",
         "tags": [
           "full body",
           "movement"
         ],
         "slug": "thrust",
         "listens": [
-          "Your trackers (SteamVR)"
+          "Your trackers (SteamVR)",
+          "Your pose (SteamVR)"
         ],
         "drives": [
           "Toy"
@@ -2915,8 +2936,8 @@
           {
             "name": "Sensitivity",
             "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-            "value": "3.5",
-            "along": 0.545
+            "value": "4.5",
+            "along": 0.727
           },
           {
             "name": "Burst every",
@@ -2941,6 +2962,18 @@
             "about": "How closely it follows each thrust. Lower pulses with every thrust, higher holds a steady level",
             "value": "0.15 s",
             "along": 0.105
+          },
+          {
+            "name": "Ignore small moves",
+            "about": "Hip movement under this doesn't count, so shifting your weight or nodding stays quiet",
+            "value": "0.04",
+            "along": 0.2
+          },
+          {
+            "name": "Forward only",
+            "about": "Only the push of each thrust counts, not pulling back",
+            "value": "1",
+            "along": 1
           }
         ]
       },
@@ -3058,7 +3091,7 @@
       {
         "name": "Thrust into it",
         "group": "Teasing",
-        "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking doesn't count.",
+        "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking around, sitting down or standing up doesn't count.",
         "tags": [
           "stroker",
           "full body",
@@ -3066,7 +3099,8 @@
         ],
         "slug": "thrust-into-it",
         "listens": [
-          "Your trackers (SteamVR)"
+          "Your trackers (SteamVR)",
+          "Your pose (SteamVR)"
         ],
         "drives": [
           "Stroker"
@@ -3089,6 +3123,12 @@
             "about": "Strokes a minute at the fastest",
             "value": "180 a minute",
             "along": 0.593
+          },
+          {
+            "name": "Ignore small moves",
+            "about": "Hip movement under this doesn't count, so shifting your weight or nodding stays quiet",
+            "value": "0.04",
+            "along": 0.2
           }
         ]
       }
@@ -5382,14 +5422,15 @@
     "thrust": {
       "name": "Hip thrusts",
       "group": "Teasing",
-      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around doesn't count. Every 30th thrust is 5 seconds at full.",
+      "about": "Pulses with each thrust, stronger the harder you go, whichever way you face, even lying down. Walking around, sitting down, standing up or nodding doesn't count. Every 30th thrust is 5 seconds at full.",
       "tags": [
         "full body",
         "movement"
       ],
       "slug": "thrust",
       "listens": [
-        "Your trackers (SteamVR)"
+        "Your trackers (SteamVR)",
+        "Your pose (SteamVR)"
       ],
       "drives": [
         "Toy"
@@ -5398,8 +5439,8 @@
         {
           "name": "Sensitivity",
           "about": "How strongly your thrusting turns into strength. Higher reaches full with gentler thrusts",
-          "value": "3.5",
-          "along": 0.545
+          "value": "4.5",
+          "along": 0.727
         },
         {
           "name": "Burst every",
@@ -5424,6 +5465,18 @@
           "about": "How closely it follows each thrust. Lower pulses with every thrust, higher holds a steady level",
           "value": "0.15 s",
           "along": 0.105
+        },
+        {
+          "name": "Ignore small moves",
+          "about": "Hip movement under this doesn't count, so shifting your weight or nodding stays quiet",
+          "value": "0.04",
+          "along": 0.2
+        },
+        {
+          "name": "Forward only",
+          "about": "Only the push of each thrust counts, not pulling back",
+          "value": "1",
+          "along": 1
         }
       ]
     },
@@ -5541,7 +5594,7 @@
     "thrust-into-it": {
       "name": "Thrust into it",
       "group": "Teasing",
-      "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking doesn't count.",
+      "about": "Thrust and the toy strokes with your hips, in time, whichever way you face. Walking around, sitting down or standing up doesn't count.",
       "tags": [
         "stroker",
         "full body",
@@ -5549,7 +5602,8 @@
       ],
       "slug": "thrust-into-it",
       "listens": [
-        "Your trackers (SteamVR)"
+        "Your trackers (SteamVR)",
+        "Your pose (SteamVR)"
       ],
       "drives": [
         "Stroker"
@@ -5572,6 +5626,12 @@
           "about": "Strokes a minute at the fastest",
           "value": "180 a minute",
           "along": 0.593
+        },
+        {
+          "name": "Ignore small moves",
+          "about": "Hip movement under this doesn't count, so shifting your weight or nodding stays quiet",
+          "value": "0.04",
+          "along": 0.2
         }
       ]
     },
