@@ -14,11 +14,13 @@
 <h1 class="sr">Hedon pricing, free or Pro on Patreon</h1>
 <div class="halves">
   <div class="half free">
+    <div class="stay">
     <h2 class="name">Hedon</h2>
     <p class="price">Free.</p>
     <p class="per">Open source, for good.</p>
     <p class="says">{{ x.free_line }}</p>
     <div class="acts"><a class="key" href="{{ config.extra.free_app }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Get Hedon</a><a class="link" href="{{ config.extra.github }}">Source on GitHub</a></div>
+    </div>
   </div>
   <div class="half pro">
     <video src="{{ get_url(path='videos/calm.mp4') }}" poster="{{ get_url(path='images/clips/calm.jpg') }}" muted loop playsinline data-auto aria-hidden="true"></video>
